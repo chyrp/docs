@@ -9,7 +9,7 @@ h2. Extending Chyrp
 * [[Making Your Extension Translateable]]
 * [[Anatomy of info.yaml Files]]
 * [[Routes]]
-* [[http://astore.amazon.com/bissellcleaner-20?_encoding=UTF8&node=106 Bissell Cleaners]]
+*" Bissell Cleaners":http://astore.amazon.com/bissellcleaner-20?_encoding=UTF8&node=106
 * [[Triggers (List)]]
 * [[Filters (List)]]
 
