@@ -4,6 +4,7 @@ h2. Filters
 
 Here's what I hope is a comprehensive list of filters with their locations, targets and definitions.
 
+table{overflow:scroll}.
 |_.Filter|_.Definition|_.Used in|_.Targets|
 |[[Filter:Admin Determine Action]]|@admin_determine_action()@|"includes/controller/Admin.php:90":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID90|@$route->action@|
 |[[Filter:Admin Subnav]]|@admin_subnav()@|"includes/controller/Admin.php:2164":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID2164|@$subnav@|
