@@ -89,3 +89,10 @@ h3. Defining IDs & Class Names
 
 "misterbrandt said:":http://chyrp.net/community/comments.php?DiscussionID=905&page=1#Comment_5522 In order to display certain tags as legal id's or class names you will need to sanitize them using the following format:
 @${ post.user.login | escape | replace("foo", "bar") }@
+
+h3. Custom Tag Page Content
+
+"To call custom content on a tag page:":http://chyrp.net/community/comments.php?DiscussionID=795&page=1#Item_5
+
+# In the includes/config.yaml.php, under routes, add a value after the desired tag e.g. @freelance: tag;name=freelance;foo=true@
+# In theme/pages/tag.twig add @{% if GET.foo %}<p>Custom content goes here</p>{% endif %}
