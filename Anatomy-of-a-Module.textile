@@ -14,29 +14,40 @@ Modules are very simple - they're just a class named by the folder, camelized (f
 
 See: "Triggers":/vito/chyrp/wikis/triggers
 
-h2. Module-specific Functions
+h1. Module Functions
 
-There are a few functions that the "@Module@":http://chyrp.net/docs/class/Module-php.html class provides to Modules, mainly to be used in the __construct() function.
+All of these functions are optional.
 
-# @addAlias@ is used for aliasing a Trigger to a different function name in your module:
-  <pre>function __construct() {
-	$this->addAlias("markup_post_text", "foo_bar");
-}</pre>
-# @setPriority@ is used for setting a priority for a Trigger in your module. The default priority is 10 (which is also set even if this function is not called). A typical use of this function is making sure your Module's function is called before another. For example, a Markup module that supports external references (typically at the bottom of your post) might be cut off/truncated by a Read More module. To prevent this from happening, simply set the priority of the filter function for the Markup module (typically "markup_post_text" or some variation thereof) to something higher, like 8:
-  <pre>function __construct() {
-	$this->setPriority("markup_post_text", 8);
-}</pre>
-
-h1. @__init()@
+h2. @__init()@
 
 @__init()@ is exactly like the __construct() function, but it's only called after all of the Modules and Feathers are instantiated. It exists because otherwise, calling other Triggers in __construct() would be problematic because not every Module/Feather is ready to react.
 
-h1. @__install()@
+h2. @__install()@
 
 @__install()@ is called when the Module is enabled. Use this for setting up configuration settings, creating database tables, adding group permissions, whatever you want.
 
-h1. @__uninstall($confirm = false)@
+h2. @__uninstall($confirm = false)@
 
 @__uninstall()@ is called when the Module is disabled. There is one possible argument, and that's if your Module has a "confirm" YAML setting; the argument will be a @boolean@ of whether or not they confirmed the dialogue.
 
 In typical usage, __uninstall() drops any database tables (unless @$confirm@ is true, but that's up to you), removes configuration settings, and removes group permissions that the Module added.
+
+h1. Module Construct Functions
+
+There are a few functions that the "@Module@":http://chyrp.net/docs/class/Module-php.html class provides to Modules, mainly to be used in the __construct() function.
+
+h2. @addAlias@
+
+This function is used for aliasing a Trigger to a different function name in your module:
+<pre>function __construct() {
+	$this->addAlias("markup_post_text", "foo_bar");
+}</pre>
+
+h2. @setPriority@
+
+This function is used for setting a priority for a Trigger in your module. The default priority is 10 (which is also set even if this function is not called).
+
+A typical use of this function is making sure your Module's function is called before another. For example, a Markup module that supports external references (typically at the bottom of your post) might be cut off/truncated by a Read More module. To prevent this from happening, simply set the priority of the filter function for the Markup module (typically "markup_post_text" or some variation thereof) to something higher, like 8:
+<pre>function __construct() {
+	$this->setPriority("markup_post_text", 8);
+}</pre>
