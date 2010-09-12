@@ -1,6 +1,6 @@
 This is surprisingly hard to describe. As such, here's the IRC log of us bickering over what the hell to say about them. I figure this should do until we have something more typical here.
 
-<pre style="word-wrap: break-word">10:47 (hrabbit_) AlexSuraci: are you looking for a human document on how a feather works?
+<pre style="word-wrap: soft">10:47 (hrabbit_) AlexSuraci: are you looking for a human document on how a feather works?
 10:48 (AlexSuraci) not really how they work
 10:48 (AlexSuraci) just wtf they are
 10:48 (tnl) i'd love to read that
