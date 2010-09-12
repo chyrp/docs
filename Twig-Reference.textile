@@ -44,7 +44,7 @@ h3. Default Filters
 |=. @numberformat@      | Apply number formatting on the string.  This may or may not use local specific rules. |
 |=. @moneyformat@       | Like @numberformat@ but for money. |
 |=. @filesizeformat@    | Takes a number of bytes and displays it as KB/MB/GB. |
-|=. @format@            | Applies @sprintf@ formatting on the string: @${ "%s %2f" \| format(string, float) }@ |
+|=. @format@            | Applies @sprintf@ formatting on the string. |
 |=. @even@              | Is the number even? |
 |=. @odd@               | Is the number odd? |
 |=. @escape@            | Apply HTML escaping on a string. This also has to convert @"@ to @&quot;@  but leave @'@ unmodified. |
