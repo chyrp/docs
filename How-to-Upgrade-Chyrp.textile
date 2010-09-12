@@ -8,9 +8,9 @@ h3. Disable Old Modules & Feathers
 
 Modules and Feathers are version specific and leaving them enabled could cause your Chyrp installation to become unstable.
 
-h3. Copy your YAML Files
+h3. Copy your Configuration File
 
-Make a copy of config.yaml.php and database.yaml.php and put them in a different directory.
+Make a copy of config.yaml.php and put it in a different directory.
 
 h3. Delete Old Directories & Files
 
