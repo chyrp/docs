@@ -18,7 +18,7 @@ h2. Terminology
 
 h2. Syntax
 
-Here's a basic overview of the syntax used in Twig for various functions.
+Here's a basic overview of the syntax used by Twig for performing various functions.
 
 <pre><!DOCTYPE HTML>
 {# This is a comment #}
