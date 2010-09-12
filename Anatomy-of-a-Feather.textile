@@ -77,25 +77,25 @@ Tasks to be completed here:
 # Create the post.
 # Redirect to either the bookmarklet "Done!" page or to the post's URL, depending on where they submitted from.
 
-h2. @update()@
+h2. @update($post)@
 
 This function handles updating the post. That is the only task.
 
-h2. @title()@
+h2. @title($post)@
 
 This should return the most logical title for the post. If there is no obvious title field, use @$post->title_from_excerpt()@.
 
-h2. @excerpt()@
+h2. @excerpt($post)@
 
 This returns the *source* for the excerpt. You do not need to do any truncated, it's handled automatically by wherever it was called from.
 
-h2. @feed_content()@
+h2. @feed_content($post)@
 
 This returns the content for the feed entry.
 
 h1. Feather Construct Functions
 
-There are a few functions that the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class provides to Feathers, mainly to be used in the @__construct()@ function.
+There are a few functions that the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class provides to Feathers, mainly to be used in the @__construct()@ or @__init()@ function.
 
 h2. "@$this->setField()@":http://chyrp.net/docs/class/Feather-php.html#Feather.setField
 
