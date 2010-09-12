@@ -77,7 +77,7 @@ Tasks to be completed here:
 # Create the post.
 # Redirect to either the bookmarklet "Done!" page or to the post's URL, depending on where they submitted from.
 
-h2. @update($post)@
+h2. @update()@
 
 This function handles updating the post. That is the only task.
 
