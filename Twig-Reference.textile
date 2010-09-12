@@ -129,7 +129,7 @@ If neither are @true@, I'll show up and be all mopey about it.
 
 h3. Expressions
 
-Expressions can be used in @{% blocks %}@ and @${ expression | filter("arguments") }@.
+Expressions can be used in @{% blocks %}@ and @${ expressions }@.
 
 |_. Operator  |_. Description |
 |=. @==@      | Does the left expression equal the right expression? |
