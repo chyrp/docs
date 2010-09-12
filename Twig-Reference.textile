@@ -26,15 +26,15 @@ There aren't any articles!
 {% endblock %}
 </article></pre>
 
-h2. Variable Output
+h2. Variables and Attributes
 
-To simply output the value of a variable using Twig, you use @$foo_variable@. Use a @.@ to access attributes of that variable or call a function of that name, e.g. @$foo.bar.baz@.
+To simply output the value of a variable using Twig, you use @$foo@. Use a @.@ to access attributes of that variable or call a function of that name, e.g. @$foo.bar.baz@. Be careful when using a variable at the end of a sentence where a "." would occur. In that case, you may want to wrap it in the filtering syntax, a-lá "@this is an ${ example }.@".
+
+A good example of the flexibility of the magical @.@ is when checking group permissions: @{% if visitor.group.can("do_something") %}@.
 
 h2. Filters
 
-Filters are used to manipulate a variable and return the result. They do not write to the variable itself. The only possible way of a variable being manipulated during rendering of the template is if a method of the variable was called.
-
-The most basic form of an expression in Twig is by "piping" the data to a "@filter@". For example, @${ post.title | lower }@ would return the title, converted to lowercase.
+Filters are used to manipulate a value and return the result. The most basic form of an expression in Twig is by "piping" the data to a "@filter@". For example, @${ post.title | lower }@ would return the title of the post, converted to lowercase.
 
 h3. Default Filters
 
@@ -118,7 +118,7 @@ You may want to split your theme into multiple files. To "drop in" a Twig file, 
 
 h2. @if@ Conditions
 
-An @if@ statement is as easy as any other block operation.
+An @if@ statement checks if something evaluates to @true@. If it is, the contents of the block up to the (mandatory) @{% endif %}@ is processed. @{% elseif foo %}@ is also available for further expressions. For example:
 
 <pre>{% if condition %}
 If @condition@ evaluates to @true@, you'll see me!
@@ -150,24 +150,24 @@ For more complex operations, it may be best to wrap individual expressions in pa
 
 h2. @for@ Loops
 
-@for@ loops are used to traverse arrays. The syntax is very simple:
+@for@ loops are used to traverse arrays. @{% else %}@ may be used if the array is empty. The syntax is very simple:
 
 <pre>{% for page in pages %}
- ... 
+Page #$page.id
+{% else %}
+There aren't any pages!
 {% endfor %}</pre>
+
+For iterating over keys and values of an associative array, use the syntax @{% for key, val in arr | items %}@ (note the @items@ filter). This is the equivalent of @foreach ($arr as $key => $val):@ in PHP.
 
 h2. Comments
 
-To make a comment in your template file, simply surround it with {# ... #} and it will be ignored by the lexer.
+To make a comment in your template file, simply surround it with @{# these #}@ and it will be ignored by the lexer.
 
 h2. Variable Origin
 
-[to do]
+Variables are passed as a "context" array upon the loading of the template file. [todo: list common/global context variables]
 
-h2. Root File System
+h2. Paths
 
-The file system is relative to the directory that Twig was initiated to read from (for themes, @/themes/yourtheme@), not the file itself.
-
-h2. See Also:
-
-There is a twig spec document at: @/includes/class/Twig/spec.html@
+The paths used in @{% include %}@, @{% extends %}@, etc., relative to the directory that the Twig lexer was initiated to read from (for themes, @/themes/yourtheme@).
