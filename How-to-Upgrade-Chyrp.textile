@@ -25,7 +25,7 @@ NOTE: If you are installing from git you may also want to move the modules and f
 
 h3. Put the New Files in Place
 
-You need to replace th files you just deleted:
+You need to replace the files you just deleted:
 
   * includes/
   * admin/
