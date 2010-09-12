@@ -15,5 +15,4 @@ If you plan on providing a Model with your module, there are a few guidelines to
 * If it's one model, name it @model.Foo.php@.
 ** If it's more than one, name them @/models/Foo.php@
 * Stick as close to the Model class as possible.
-* When it makes sense, please provide simple functions for quick access to any other Models that yours relates to.
-  For example, if your model has a @user_id@ attribute, please add a function "@user()@" which returns "@new User($this->user_id)@".
+* When it makes sense, please provide appropriate has_many, belongs_to, and has_one relationships.
