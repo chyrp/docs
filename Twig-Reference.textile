@@ -1,4 +1,10 @@
-Twig is the Chyrp templating engine.
+Twig is the Chyrp templating engine. It is authored by **Armin Ronacher**, who has a "knack for writing templating engines":http://jinja.pocoo.org/. The syntax in general is "similar to the Genshi text templates which in turn were inspired by django which also inspired Jinja (all three of them python template engines) which inspired the Twig runtime environment."
+
+h2. Twig's Purpose
+
+A language independent and simple template engine is useful for applications that use code which is written in more than one programming language.  Good Examples are portal systems which use a blog written in Ruby, a forum software written in PHP and a planet system written in Python.
+
+While it was written for Chyrp exclusively, you should fairly easily be able to use it in any other system you want to use it in. Currently there is only one implementation, and that is in PHP. If you want to port it to another language, a spec sheet can be found in @/includes/class/Twig/spec.html@.
 
 h2. Terminology
 
