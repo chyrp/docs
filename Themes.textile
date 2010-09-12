@@ -5,3 +5,45 @@ Themes can not act like Modules or Feathers by responding to Triggers, and can n
 h3. See Also
 
 [[Twig Reference]]
+
+
+*Theme structure*
+p. The common structure of a theme is:
+* theme_name [the main theme folder]
+** content [folder]
+*** comment.twig [template for comments]
+*** post.twig [template for post loop]
+*** sidebar.twig [template for the sidebar]
+** feathers [folder]
+*** text.twig [template for all posts written as text, when you install new feathers their twigs will show up here]
+** forms [folder]
+*** comment [folder]
+**** new.twig [template for writing a new comment]
+*** post [folder]
+**** edit.twig [template for editing a post ]
+*** user [folder]
+**** controls.twig [template for the 'profile'-page, where users can edit there info ]
+**** login.twig [template for the login page ]
+**** lost_password.twig  [template for the lost password page ]
+**** register.twig  [template for the register page ]
+** images [folder]
+** javascripts [folder]
+*** theme.js.php
+** layouts [folder]
+*** default.twig  [template for the index page ]
+** locale [folder]
+*** en_US.po [language files (English in this case) ]
+** pages [folder]
+*** 404.twig [template for 404 page ]
+*** archive.twig [template for archive page ]
+*** drafts.twig [template for drafts page ]
+*** feather.twig
+*** index.twig
+*** page.twig [template for a page ]
+*** search.twig [template for search page ]
+*** view.twig
+** stylesheets [folder]
+*** print.css [stylesheet used for printing ]
+*** screen.css [stylesheet used for screen display ]
+** info.yaml  [some info about the theme for use on backend > extend > themes ] 
+** screenshot.png [a screenshot for use on backend > extend > themes ] 
