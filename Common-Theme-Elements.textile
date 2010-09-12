@@ -84,3 +84,8 @@ Include a Twig into your theme
 @{% endif %}@
 
 Include a Twig that only displays on the Index or Home page.
+
+h3. Defining IDs & Class Names
+
+"misterbrandt said:":http://chyrp.net/community/comments.php?DiscussionID=905&page=1#Comment_5522 In order to display certain tags as legal id's or class names you will need to sanitize them using the following format:
+@${ post.user.login | escape | replace("foo", "bar") }@
