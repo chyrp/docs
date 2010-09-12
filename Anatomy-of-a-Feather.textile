@@ -49,7 +49,7 @@ It'll be easier to just paste the entire source of the Text feather. Here you go
 
 </pre>
 
-Much like Modules, Feathers are simply a class that extends the "@Feathers@":http://chyrp.net/docs/class/Feathers-php.html class. It also "implements" the "@Feather@":
+Much like Modules, Feathers are simply a class that extends the "@Feathers@":http://chyrp.net/docs/class/Feathers-php.html class. Feathers also implement the "@Feather@" interface, to ensure that all Feathers provide the correct structure.
 
 h1. Feather Functions
 
