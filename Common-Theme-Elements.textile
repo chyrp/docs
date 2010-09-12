@@ -1,0 +1,86 @@
+h3. Blocks
+
+@{% block content %}...{% endblock %}@
+Display the content of the post or page
+
+h3. Displaying Content
+
+@$post.title@
+Display the title of the Text post
+
+@$post.name@
+Display the name of a Link post
+
+@$post.url@
+Display the URL to the post
+
+@$post.body@
+Display the body of the Text feather
+
+@${ post.body | read_more }@
+Display the body of the Text feather separated at the @<!--more-->@ break point
+
+@$post.description@
+Display the description of the Link or Audio feathers
+
+@${ post.description | read_more }@
+Display the description of the Link or Audio feathers separated at the @<!--more-->@ break point
+
+@$post.caption@
+Display the description of the Video or Photo feathers
+
+@${ post.caption | read_more }@
+Display the description of the Video or Photo feathers separated at the @<!--more-->@ break point
+
+@$post.status@
+Display the post status
+
+@$page.clean@
+Display the title of the page in a dirified format
+
+@$posts.prev_link@
+Display a link to the previous paginated page
+
+@$posts.next_link@
+Display a link to the next paginated page
+
+@$post.audio_player@
+Display the audio player for Audio feather
+
+@$post.dialogue@
+Display the dialogue from the Chat feather
+
+h3. Tags
+
+@$tag.name@
+Display the tag name
+
+@$tag.popularity@
+Display the number of posts with the assigned tag
+
+@${ post.tags | join(" ") }@
+Display a list of tags separated by spaces
+
+h3. Users & Registration
+
+@{% if visitor.logged_in %}...{% endif %}@
+Display the following if the user is logged in
+
+@$post.user.login@
+Display the post author username
+
+@$post.user.group.name@
+Display the post author's group
+
+h3. Includes
+
+@{% include "content/sidebar.twig" %}@
+Include a Twig into your theme
+
+@{% if route.action == "index" %}@
+@    {% include "content/home-sidebar.twig" %}@
+@    {% else %}@
+@    {% include "content/other-sidebar.twig" %}@
+@{% endif %}@
+
+Include a Twig that only displays on the Index or Home page.
