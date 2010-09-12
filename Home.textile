@@ -4,12 +4,32 @@ Please contribute in any way you can to help increase our documentation beyond t
 
 h2. Extending chyrp
 
-* [[Twig Reference]] - Twig is the Chyrp templating engine, and [[Themes]] are written in Twig.
-* [[Themes]] - Themes control the way a Chyrp installation looks and behaves.
-** [[Anatomy of a Theme]]
-* [[Feathers]] - Feathers define the creation and display logic for specific types of content (for example, you might have specialized feathers for text posts, image posts, video posts, quotes, and so on).
-** [[Anatomy of a Feather]]
-* [[Modules]] - Modules add new functionality to Chyrp.
-** [[Anatomy of a Module]]
 * [[Making Your Extension Translateable]]
 * [[Anatomy of info.yaml Files]]
+
+h3. Twig
+
+Twig is the Chyrp templating engine, and [[Themes]] are written in Twig.
+
+* [[Twig Reference]]
+
+h3. Themes
+
+Themes control the way a Chyrp installation looks and behaves.
+
+* [[Themes]]
+** [[Anatomy of a Theme]]
+
+h3. Feathers
+
+Feathers define the creation and display logic for specific types of content (for example, you might have specialized feathers for text posts, image posts, video posts, quotes, and so on).
+
+* [[Feathers]]
+** [[Anatomy of a Feather]]
+
+h3. Modules
+
+Modules add new functionality to Chyrp.
+
+* [[Modules]]
+** [[Anatomy of a Module]]
