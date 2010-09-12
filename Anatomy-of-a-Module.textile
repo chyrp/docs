@@ -12,7 +12,7 @@ class CamelizedFolderName extends Modules { # Camelization accepts foo-bar and f
 </pre>
 Modules are very simple - they're just a class named by the folder, camelized (foo_bar to FooBar), with functions corresponding to @Trigger@ "@calls@":http://chyrp.net/docs/class/Trigger-php.html#Trigger.call and "@filters@":http://chyrp.net/docs/class/Trigger-php.html#Trigger.call.
 
-See: "Triggers":/vito/chyrp/wikis/triggers
+See: [[Triggers]]
 
 h1. Module Functions
 
