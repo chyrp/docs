@@ -1,3 +1,5 @@
+Chyrp works almost perfectly on any server as long as it can execute .PHP files. The only catch is @.htaccess@/@mod_rewrite@ support, but the extend of Chyrp's requirement of that ends with redirecting nonexistant files to Chyrp's @index.php@. Below are the respective configurations for other servers on how to accomplish this (if you have another, please add it!).
+
 h2. nginx
 
 Enable clean URL rewrites:
