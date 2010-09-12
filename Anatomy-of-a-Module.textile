@@ -1,5 +1,5 @@
 <pre>
-class CamelizedFolderName extends Module { # Camelization accepts foo-bar and foo_bar
+class CamelizedFolderName extends Modules { # Camelization accepts foo-bar and foo_bar
 	function this_is_a_callback($arg) {
 		# Do your thing
 	}
