@@ -2,6 +2,6 @@ Themes change the visual appearance of your Chyrp installation. They use the ver
 
 Themes can not act like Modules or Feathers by responding to Triggers, and can not execute any PHP code. They can, however, call functions from within the Twig engine.
 
-h4. See Also
+h3. See Also
 
 [[Twig Reference]]
