@@ -2,6 +2,6 @@
 
 You'll notice that the default Chyrp install is rather vanilla. It's bland. You need [Modules](http://chyrp.net/extend/browse/modules). Go get them. Now.
 
-What are they? Modules are things that plug into Chyrp and extends its functionality. Modules are not [[Feathers]]. Feathers are not Modules.
+What are they? Modules are things that plug into Chyrp and extends its functionality. Modules are not [[Feathers]]. [[Feathers]] are not Modules.
 
-Modules are the most powerful and general-purpose of the three types of extensions. (Modules, Feathers, and [[Themes]]).
+Modules are the most powerful and general-purpose of the three types of extensions. (Modules, [[Feathers]], and [[Themes]]).
