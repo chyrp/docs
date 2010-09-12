@@ -16,6 +16,7 @@ It'll be easier to just paste the entire source of the Text feather. Here you go
 			                      "bookmarklet" => "selection"));
 
 			$this->setFilter("body", "markup_post_text");
+			$this->setFilter("title", "markup_post_title");
 		}
 		public function submit() {
 			if (empty($_POST['body']))
@@ -23,12 +24,10 @@ It'll be easier to just paste the entire source of the Text feather. Here you go
 
 			fallback($_POST['slug'], sanitize($_POST['title']));
 
-			$post = Post::add(array("title" => $_POST['title'],
+			return Post::add(array("title" => $_POST['title'],
 			                        "body" => $_POST['body']),
-			                  $_POST['slug'],
-			                  Post::check_url($_POST['slug']));
-
-			redirect($post->redirect);
+			                 $_POST['slug'],
+			                 Post::check_url($_POST['slug']));
 		}
 		public function update() {
 			if (empty($_POST['body']))
