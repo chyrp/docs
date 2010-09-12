@@ -38,52 +38,52 @@ Filters are used to manipulate a value and return the result. The most basic for
 
 h3. Default Filters
 
-|_. Name                |_. Description
-|=. @date@              | Format the timestamp using the PHP date formatting rules. This may sound like a nonstandard way of formatting dates but it's a way very popular among template designers and also used by django.
-|=. @strftime@          | Format the timestamp using standard strftime rules.
-|=. @numberformat@      | Apply number formatting on the string.  This may or may not use local specific rules.
-|=. @moneyformat@       | Like @numberformat@ but for money.
-|=. @filesizeformat@    | Takes a number of bytes and displays it as KB/MB/GB
-|=. @format@            | Applies @sprintf@ formatting on the string::     ${ "%s %2f" | format(string, float) }
-|=. @even@              | Is the number even?
-|=. @odd@               | Is the number odd?
-|=. @escape@            | Apply HTML escaping on a string.  This also has to convert @"@ to @&quot;  but leave @'@ unmodified.
-|=. @e@                 | Alias for @escape@.
-|=. @urlencode@         | URL encode the string.  If the second parameter is true this function should encode for path sections, otherwise for query strings.
-|=. @quotes@            | Escape quotes (\', \", etc.)
-|=. @title@             | Make the string lowercase and upper case the first characters of all words.
-|=. @capitalize@        | Like @title@ but capitalizes only the first char of the whole string.
-|=. @upper@             | Convert the string to uppercase.
-|=. @lower@             | Convert the string to lowercase.
-|=. @strip@             | Trim leading and trailing whitespace.
-|=. @lstrip@            | Trim leading whitespace.
-|=. @rstrip@            | Trim trailing whitespace.
-|=. @translate@         | Translate the string using either the "theme" domain or the "chyrp" domain if in Admin. (Chyrp-specific)
-|=. @translate_plural@  | Translate the (singular) string, or the plural string if the number passed is not 1.
-|=. @normalize@         | Convert all excessive whitespace (including linebreaks) into a single space.
-|=. @truncate@          | Truncate a string, providing ellipsis, if it is longer than the passed length. Keeps words in tact by default, but with a second boolean parameter will be strict.
-|=. @replace@           | Replaces the occurrence of the first argument with the second argument in the string.
-|=. @linebreaks@        | Convert linebreaks to <br />'s.
-|=. @camelize@          | Convert string to camelcase.
-|=. @strip_tags@        | Strip HTML from the string.
-|=. @pluralize@         | Return the pluralization of a string, or if a number is passed and it is 1, don't pluralize.
-|=. @sanitize@          | Remove special characters from a string.
-|=. @join@              | Concatenate the array items and join them with the string provided (or commas by default).
-|=. @split@             | Split a string into an array at the given breakpoints.
-|=. @first@             | First entry of an Array.
-|=. @offset@            | Entry at Array[offset].
-|=. @last@              | Last entry of an Array.
-|=. @reverse@           | Reverse the Array items.
-|=. @count@             | Count the number of items in an array or string characters.
-|=. @length@            | Alias for @count@.
-|=. @default@           | If the value is @none@ the first argument is returned
-|=. @keys@              | Keys of an Array.
-|=. @items@             | Items of an Array.
-|=. @inspect@           | Dumps the variable or value.
-|=. @fallback@          | If the value is empty or @none@, return this value.
-|=. @selected@          | If the first argument is the same as the value, output @class="selected"@, or @selected@ if the second argument is @true@.
-|=. @option_selected@   | Same as @selected@, but for @selected="selected"@.
-|=. @checked@           | Same as @selected@, but for @checked="checked"@.
+|_. Name                |_. Description |
+|=. @date@              | Format the timestamp using the PHP date formatting rules. This may sound like a nonstandard way of formatting dates but it's a way very popular among template designers and also used by django. |
+|=. @strftime@          | Format the timestamp using standard strftime rules. |
+|=. @numberformat@      | Apply number formatting on the string.  This may or may not use local specific rules. |
+|=. @moneyformat@       | Like @numberformat@ but for money. |
+|=. @filesizeformat@    | Takes a number of bytes and displays it as KB/MB/GB. |
+|=. @format@            | Applies @sprintf@ formatting on the string: @${ "%s %2f" | format(string, float) }@ |
+|=. @even@              | Is the number even? |
+|=. @odd@               | Is the number odd? |
+|=. @escape@            | Apply HTML escaping on a string. This also has to convert @"@ to @&quot;@  but leave @'@ unmodified. |
+|=. @e@                 | Alias for @escape@. |
+|=. @urlencode@         | URL encode the string.  If the second parameter is true this function should encode for path sections, otherwise for query strings. |
+|=. @quotes@            | Escape quotes (\', \", etc.) |
+|=. @title@             | Make the string lowercase and upper case the first characters of all words. |
+|=. @capitalize@        | Like @title@ but capitalizes only the first char of the whole string. |
+|=. @upper@             | Convert the string to uppercase. |
+|=. @lower@             | Convert the string to lowercase. |
+|=. @strip@             | Trim leading and trailing whitespace. |
+|=. @lstrip@            | Trim leading whitespace. |
+|=. @rstrip@            | Trim trailing whitespace. |
+|=. @translate@         | Translate the string using either the "theme" domain or the "chyrp" domain if in Admin. |
+|=. @translate_plural@  | Translate the (singular) string, or the plural string if the number passed is not 1. |
+|=. @normalize@         | Convert all excessive whitespace (including linebreaks) into a single space. |
+|=. @truncate@          | Truncate a string, providing ellipsis, if it is longer than the passed length. Keeps words in tact by default, but with a second boolean parameter will be strict. |
+|=. @replace@           | Replaces the occurrence of the first argument with the second argument in the string. |
+|=. @linebreaks@        | Convert linebreaks to @<br />@'s. |
+|=. @camelize@          | Convert string to camelcase. |
+|=. @strip_tags@        | Strip HTML from the string. |
+|=. @pluralize@         | Return the pluralization of a string, or if a number is passed and it is 1, don't pluralize. |
+|=. @sanitize@          | Remove special characters from a string. |
+|=. @join@              | Concatenate the array items and join them with the string provided (or commas by default). |
+|=. @split@             | Split a string into an array at the given breakpoints. |
+|=. @first@             | First entry of an Array. |
+|=. @offset@            | Entry at Array[offset]. |
+|=. @last@              | Last entry of an Array. |
+|=. @reverse@           | Reverse the Array items. |
+|=. @count@             | Count the number of items in an array or string characters. |
+|=. @length@            | Alias for @count@. |
+|=. @default@           | If the value is @none@ the first argument is returned |
+|=. @keys@              | Keys of an Array. |
+|=. @items@             | Items of an Array. |
+|=. @inspect@           | Dumps the variable or value. |
+|=. @fallback@          | If the value is empty or @none@, return this value. |
+|=. @selected@          | If the first argument is the same as the value, output @class="selected"@, or @selected@ if the second argument is @true@. |
+|=. @option_selected@   | Same as @selected@, but for @selected="selected"@. |
+|=. @checked@           | Same as @selected@, but for @checked="checked"@. |
 
 If an unknown filter is used, it will fall back to using @Trigger->filter()@ on the value. This makes it extremely easy for Modules to provide custom filters - they simply have to provide a @filter@ function callback.
 
@@ -132,17 +132,17 @@ h3. Expressions
 
 Expressions can be used in @{% blocks %}@ and @${ expression | filter("arguments") }@.
 
-|_. Operator  |_. Description
-|=. @==@      | Does the left expression equal the right expression?
-|=. @+@       | Convert both arguments into a number and add them.
-|=. @-@       | Convert both arguments into a number and substract them.
-|=. @*@       | Convert both arguments into a number and multiply them.
-|=. @/@       | Convert both arguments into a number and divide them.
-|=. @%@       | Convert both arguments into a number and calculate the rest of the integer division.
-|=. @~@       | Convert both arguments into a string and concatenate them.
-|=. @or@      | True if the left or the right expression is true.
-|=. @and@     | True if the left and the right expression is true.
-|=. @not@     | Negate the expression.
+|_. Operator  |_. Description |
+|=. @==@      | Does the left expression equal the right expression? |
+|=. @+@       | Convert both arguments into a number and add them. |
+|=. @-@       | Convert both arguments into a number and substract them. |
+|=. @*@       | Convert both arguments into a number and multiply them. |
+|=. @/@       | Convert both arguments into a number and divide them. |
+|=. @%@       | Convert both arguments into a number and calculate the rest of the integer division. |
+|=. @~@       | Convert both arguments into a string and concatenate them. |
+|=. @or@      | True if the left or the right expression is true. |
+|=. @and@     | True if the left and the right expression is true. |
+|=. @not@     | Negate the expression. |
 
 For more complex operations, it may be best to wrap individual expressions in parentheses to avoid confusion:
 
