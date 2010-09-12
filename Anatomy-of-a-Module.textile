@@ -22,7 +22,7 @@ There are a few functions that the @Module@ class provides to Modules, mainly to
   <pre>function __construct() {
 	$this->addAlias("markup_post_text", "foo_bar");
 }</pre>
-# @setPriority@ is used for setting a priority for a Trigger in your module. For example, a Markup module that supports external references (typically at the bottom of your post) might be cut off/truncated by a Read More module. To prevent this from happening, simply set the priority of the filter function for the Markup module (typically "markup_post_text" or some variation thereof) to something higher, like 8:
+# @setPriority@ is used for setting a priority for a Trigger in your module. The default priority is 10 (which is also set even if this function is not called). A typical use of this function is making sure your Module's function is called before another. For example, a Markup module that supports external references (typically at the bottom of your post) might be cut off/truncated by a Read More module. To prevent this from happening, simply set the priority of the filter function for the Markup module (typically "markup_post_text" or some variation thereof) to something higher, like 8:
   <pre>function __construct() {
 	$this->setPriority("markup_post_text", 8);
 }</pre>
