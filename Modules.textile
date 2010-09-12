@@ -1,0 +1,5 @@
+*Disclaimer: I'm writing this after an all-nighter so if it sounds like I was high while writing it, uh, apparently I'm really weird when I'm tired.*
+
+You'll notice that the default Chyrp install is rather vanilla. It's bland. You need [Modules](http://chyrp.net/extend/browse/modules). Go get them. Now.
+
+What are they? Modules are things that plug into Chyrp and extends its functionality. Modules are not [[Feathers]]. Feathers are not Modules.
