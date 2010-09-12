@@ -86,7 +86,7 @@ This should return the most logical title for the post. If there is no obvious t
 
 h2. @excerpt($post)@
 
-This returns the *source* for the excerpt. You do not need to do any truncated, it's handled automatically by wherever it was called from.
+This returns the *source* for the excerpt. You do not need to do any truncation, it's handled automatically by wherever it was called from.
 
 h2. @feed_content($post)@
 
