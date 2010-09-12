@@ -22,7 +22,9 @@ Another way to extend your twig is to include other files.  For example: ${ "fea
 
 h2. If Conditions
 
-An if statement is as easy as any other block operation. {% if condition %} contents {% endif %} However, the core difference with if statements is the else which is simply {% else %}. By nesting ifs you can create amazingly dynamic template. You can also create complex conditions using parentheses: {% if (visitor.group.can("view_own_draft") and visitor.group.can("view_draft")) or visitor.group.can("add_post") %} But normally you want to stay away from complex logic in twigs.
+An if statement is as easy as any other block operation. {% if condition %} contents {% endif %} However, the core difference with if statements is the else which is simply {% else %}. You can also chain if statements using {% elseif condition %}.
+
+By nesting ifs you can create amazingly dynamic template. You can also create complex conditions using parentheses: {% if (visitor.group.can("view_own_draft") and visitor.group.can("view_draft")) or visitor.group.can("add_post") %} But normally you want to stay away from complex logic in twigs.
 
 h2. And/Or
 
