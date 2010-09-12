@@ -2,7 +2,7 @@ h1. Callbacks
 
 A @callback@ is simply a function called at a certain point in time, with an optional set of arguments. There is no return value.
 
-See: "Trigger->call":http://chyrp.net/docs/class/Trigger-php.html#Trigger.call
+See: "Trigger->call":http://chyrp.net/docs/class/Trigger-php.html#Trigger.call and [[Triggers (List)]]
 
 h1. Filters
 
