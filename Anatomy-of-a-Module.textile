@@ -33,8 +33,10 @@ h1. @__init()@
 
 h1. @__install()@
 
-@__install()@ is called when the Module is enabled.
+@__install()@ is called when the Module is enabled. Use this for setting up configuration settings, creating database tables, adding group permissions, whatever you want.
 
 h1. @__uninstall($confirm = false)@
 
 @__uninstall()@ is called when the Module is disabled. There is one possible argument, and that's if your Module has a "confirm" YAML setting; the argument will be a @boolean@ of whether or not they confirmed the dialogue.
+
+In typical usage, __uninstall() drops any database tables (unless @$confirm@ is true, but that's up to you), removes configuration settings, and removes group permissions that the Module added.
