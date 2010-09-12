@@ -1,5 +1,3 @@
-It'll be easier to just paste the entire source of the Text feather. Here you go:
-
 <pre>
 class Text extends Feather {
 	public function __construct() {
