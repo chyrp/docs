@@ -44,7 +44,7 @@ h2. Variable Origin
 
 h2. Root File System
 
-The file system is relative to the PHP file that loaded the twig NOT the twig itself.
+The file system is relative to the directory that Twig was initiated to read from (for themes, @/themes/yourtheme@), not the file itself.
 
 h2. See Also:
 
