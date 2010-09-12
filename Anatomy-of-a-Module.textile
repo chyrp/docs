@@ -34,7 +34,7 @@ In typical usage, __uninstall() drops any database tables (unless @$confirm@ is 
 
 h1. Module Construct Functions
 
-There are a few functions that the "@Module@":http://chyrp.net/docs/class/Module-php.html class provides to Modules, mainly to be used in the __construct() function.
+There are a few functions that the "@Modules@":http://chyrp.net/docs/class/Module-php.html class provides to Modules, mainly to be used in the __construct() function.
 
 h2. "@$this->addAlias()@":http://chyrp.net/docs/class/Module-php.html#Module.addAlias
 
