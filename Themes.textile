@@ -43,7 +43,6 @@ p. The common structure of a theme is:
 *** _screen.css_ [stylesheet used for screen display ]
 ** _info.yaml_  [some info about the theme for use on backend > extend > themes ]
 ** _screenshot.png_ [a screenshot for use on backend > extend > themes ]
-
 h3. See Also
 
 [[Twig Reference]]
