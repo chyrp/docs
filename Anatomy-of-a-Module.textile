@@ -16,7 +16,7 @@ See: "Triggers":/vito/chyrp/wikis/triggers
 
 h2. Module-specific Functions
 
-There are a few functions that the @Module@ class provides to Modules, mainly to be used in the __construct() function.
+There are a few functions that the "@Module@":http://chyrp.net/docs/class/Module-php.html class provides to Modules, mainly to be used in the __construct() function.
 
 # @addAlias@ is used for aliasing a Trigger to a different function name in your module:
   <pre>function __construct() {
