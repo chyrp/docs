@@ -50,15 +50,15 @@ It'll be easier to just paste the entire source of the Text feather. Here you go
 
 </pre>
 
-Much like Modules, Feathers are simply a class that extends the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class.
+Much like Modules, Feathers are simply a class that extends the "@Feathers@":http://chyrp.net/docs/class/Feathers-php.html class. It also "implements" the "@Feather@":
 
 h1. Feather Functions
 
-@__init()@, @__install()@, @__uninstall()@, and even @__construct()@ are all optional, but the rest are necessary.
+@__init()@, @__install()@, and @__uninstall()@ are optional, but the rest are necessary.
 
 h2. @__init()@
 
-@__init()@ is exactly like the __construct() function, but it's only called after all of the Modules and Feathers are instantiated. It exists because otherwise, calling other Triggers in __construct() would be problematic because not every Module/Feather is ready to react.
+@__init()@ is exactly like the @__construct()@ function, but it's only called after all of the Modules and Feathers are instantiated. It exists because otherwise, calling other Triggers in @__construct()@ would be problematic because not every Module/Feather is ready to react.
 
 h2. @__install()@
 
