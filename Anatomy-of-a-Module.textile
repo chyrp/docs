@@ -36,14 +36,14 @@ h1. Module Construct Functions
 
 There are a few functions that the "@Module@":http://chyrp.net/docs/class/Module-php.html class provides to Modules, mainly to be used in the __construct() function.
 
-h2. @addAlias@
+h2. "@$this->addAlias()@":http://chyrp.net/docs/class/Module-php.html#Module.addAlias
 
 This function is used for aliasing a Trigger to a different function name in your module:
 <pre>function __construct() {
 	$this->addAlias("markup_post_text", "foo_bar");
 }</pre>
 
-h2. @setPriority@
+h2. "@$this->setPriority()@":http://chyrp.net/docs/class/Module-php.html#Module.setPriority
 
 This function is used for setting a priority for a Trigger in your module. The default priority is 10 (which is also set even if this function is not called).
 
