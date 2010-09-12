@@ -2,7 +2,7 @@ Welcome to the Chyrp wiki!
 
 Please contribute in any way you can to help increase our documentation beyond the technical details provided on the "Chyrp: Docs":http://chyrp.net/docs section.
 
-h2. Extending chyrp
+h2. Extending Chyrp
 
 * [[Making Your Extension Translateable]]
 * [[Anatomy of info.yaml Files]]
