@@ -10,13 +10,11 @@ First you must install Chyrp to /chyrp. After it's installed and ready, set your
 
 h1. Editing Files
 
-Now that that's set up, copy the @index.php@ file from your @chyrp@ directory to wherever you set your Alternate URL to.
+Now that that's set up, create a @index.php@ in your alternate location, and put this in it:
 
-Find this line:
-
-<pre>	require_once "includes/common.php";</pre>
-
-And change it to point to wherever your @common.php@ file is. In most cases it's just @chyrp/includes/common.php@, but, again, it just depends on how you have this all laid out.
+<pre><?php
+	require "path/to/chyrp/index.php";
+?></pre>
 
 Now, edit your @.htaccess@ file's @RewriteBase@ line to point to the directory that your @index.php@ file is in.
 
