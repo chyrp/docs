@@ -43,3 +43,17 @@ routes:
 This would seemingly conflict with the "(url)", since "http://example.com/this-is-a-tag" and "http://example.com/this-is-a-post" are essentially one and the same, in terms of appearance – it's ambiguous.
 
 So what Route does is toss them both in the "try" queue. It loops through that queue and calls the appropriate methods or controller actions. It will stop at the first action that doesn't return "false" (indicating failure or a suboptimal route, e.g. a post or tag wasn't found). (The method/controller action is responsible for displaying the page, so all Route has to do is stop.)
+
+<hr>
+
+Additional comments from Alex:
+
+<pre>
+alexsuraci: the main_xxxx (for the main controller), admin_xxxx (for the admin controller, in /admin), and route_xxxx (general, responds to everything) actions are called before the "official" controller methods
+alexsuraci: the main_xxxx and admin_xxxx are named after their controllers dynamically (MainController and AdminController)
+alexsuraci: it's best to think of Chyrp as a framework
+alexsuraci: anyway, if you want to override an "official" controller method, your function should just return "true" and it won't try them
+alexsuraci: but you don't have to since it's your own route anyway
+alexsuraci: but you'd want to do that if you wanted to override "/drafts" with main_drafts, for example
+alexsuraci: if any of this makes sense :P
+</pre>
