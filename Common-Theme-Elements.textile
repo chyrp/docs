@@ -95,4 +95,4 @@ h3. Custom Tag Page Content
 "To call custom content on a tag page:":http://chyrp.net/community/comments.php?DiscussionID=795&page=1#Item_5
 
 # In the includes/config.yaml.php, under routes, add a value after the desired tag e.g. @freelance: tag;name=freelance;foo=true@
-# In theme/pages/tag.twig add @{% if GET.foo %}<p>Custom content goes here</p>{% endif %}
+# In theme/pages/tag.twig add @{% if GET.foo %}<p>Custom content goes here</p>{% endif %}@
