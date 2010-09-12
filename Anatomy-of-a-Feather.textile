@@ -92,13 +92,24 @@ h2. Feather Construct Functions
 
 There are a few functions that the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class provides to Feathers, mainly to be used in the @__construct()@ function.
 
-# "@setFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.setFilter is used for applying a filter to a given attribute:
-  <pre>function __construct() {
+h3. "@setField@":http://chyrp.net/docs/class/Feather-php.html#Feather.setField
+
+This sets a field for your Feather, for use on Write/Edit pages.
+
+h3. "@setFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.setFilter
+
+This function is used for applying a filter to a given attribute:
+<pre>function __construct() {
 	$this->setFilter("body", "markup_post_text");
 }</pre>
-# "@customFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.customFilter is like @setFilter@, but the function passed as the second argument is a function your Feather provides.
-# "@respondTo@":http://chyrp.net/docs/class/Feather-php.html#Feather.respondTo sets your Feather up to respond to a Trigger like a Module would. See: "Triggers":/vito/chyrp/wikis/triggers
-# "@setField@":http://chyrp.net/docs/class/Feather-php.html#Feather.setField sets a field for your Feather, for use on Write/Edit pages.
+
+h3. "@customFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.customFilter
+
+Much like like @setFilter@, but the function passed as the second argument is a function your Feather provides.
+
+h3. "@respondTo@":http://chyrp.net/docs/class/Feather-php.html#Feather.respondTo
+
+Calling this sets your Feather up to respond to a Trigger like a Module would. See: "Triggers":/vito/chyrp/wikis/triggers
 
 h1. @__init()@
 
