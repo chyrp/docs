@@ -6,7 +6,7 @@ h1. General
 ** Use @Config::current()->uploads_path@ for uploads.
 ** Use "@Config::current()->set()@":http://chyrp.net/docs/config-php.html#Config.set (on install) and "@Config::current()->remove()@":http://chyrp.net/docs/config-php.html#Config.remove (on uninstall) for storing configuration.
 # Please try to keep the "conflicts" setting in the @info.yaml@ file updated.
-# Whenever possible, use @LEFT JOIN@s to keep the load on the server down, *especially* for things that extend the Post model.
+# Whenever possible, use a @LEFT JOIN@ to keep the load on the server down, *especially* for things that extend the Post model.
 
 h1. Models
 
