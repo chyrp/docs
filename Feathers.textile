@@ -15,7 +15,7 @@ This is surprisingly hard to describe. As such, here's the IRC log of us bickeri
 10:50 (tnl) >:7
 10:50 (AlexSuraci) Don't want the tumblr pack to be confused with something that is like, close to the metal of chyrp
 10:50 (AlexSuraci) they're just feathers like any other
-10:50 (hrabbit_) I wasn't going to actually mention the work tumblr in it
+10:50 (hrabbit_) I wasn't going to actually mention the word tumblr in it
 10:51 (hrabbit_) just the basic usage and how they.. hmm.. I see your problem now
 10:51 (hrabbit_) Intro: A feather is a small code snippet that allows for a very specific type of information to be displayed on your Chyrp page.
 10:52 (hrabbit_) maybe without the mention of code snippet..
@@ -36,7 +36,7 @@ This is surprisingly hard to describe. As such, here's the IRC log of us bickeri
 10:59 (AlexSuraci) I'd say so
 10:59 (AlexSuraci) http://github.com/vito/chyrp/wikis/modules
 10:59 (AlexSuraci) I'm just putting up scraps at the moment
-11:00 (hrabbit_) okay, I could say something like.. "Modules manipulate data behind the scenes. Feathers display a prticular data type to the viewer"
+11:00 (hrabbit_) okay, I could say something like.. "Modules manipulate data behind the scenes. Feathers display a particular data type to the viewer"
 11:01 (hrabbit_) It's a post with a specific content type
 11:02 (AlexSuraci) hrm
 11:02 (AlexSuraci) "Feathers aid in presenting your content."
@@ -46,18 +46,16 @@ This is surprisingly hard to describe. As such, here's the IRC log of us bickeri
 11:03 (AlexSuraci) blagh
 11:03 (hrabbit_) haha.. love ya work :P
 11:04 (AlexSuraci) "Feathers allow you to more quickly add a specific type of content to your website, and present them in different ways."
-11:05 (hrabbit_) remove "more"
-11:05 (hrabbit_) :P
+11:05 (hrabbit_) remove "more" :P
 11:05 (AlexSuraci) "The concept is most commonly associated with tumblelogs." would be good to have in there
 11:05 (AlexSuraci) you're the editor here, not me :P
 11:05 (hrabbit_) A feather is a post containing a very specific type of information to be displayed in your Chyrp blog.
 11:05 (AlexSuraci) well, a feather isn't a post
-11:05 (hrabbit_) oh, damn, just chopped that line too :P
+11:05 (hrabbit_) oh, damn :P
 11:05 (AlexSuraci) a feather specifies the...
 11:05 (AlexSuraci) genre? of the post
 11:05 (AlexSuraci) and lets you add it quicker
 11:06 (AlexSuraci) (I don't want to say category because that has its own implications.)
-11:06 (hrabbit_) I understand
 11:07 (hrabbit_) A feather is an installable extension to allow for quickly adding and displaying a specific type of information your Chyrp blog.
 11:08 (hrabbit_) s/your/in your/
 11:08 (tnl) +as a single post in itself, because you have nothing else to tie into it
@@ -80,9 +78,9 @@ This is surprisingly hard to describe. As such, here's the IRC log of us bickeri
 11:14 (tnl) genre is the wrong word
 11:15 (tnl) binary file format :X
 11:15 (AlexSuraci) this is for humans
-11:15 (AlexSuraci) and not all of have file uploads
+11:15 (AlexSuraci) and not all of them have file uploads
 11:16 (tnl) damn humans, always interfering with my plans!
-11:18 (hrabbit_) I suppose a feather (other than text) is the difference between a tumblog and a blog
+11:18 (hrabbit_) I suppose a feather (other than text) is the difference between a tumblelog and a blog
 11:20 (hrabbit_) maybe independent should be replaced with standalone
 11:21 (hrabbit_) but that sounds like there is nothing else being presented
 11:21 (hrabbit_) grrr
