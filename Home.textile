@@ -1,1 +1,3 @@
-Welcome to the chyrp wiki!
+Welcome to the Chyrp wiki!
+
+Please contribute in any way you can to help increase our documentation beyond the technical details provided on the "Chyrp: Docs":http://chyrp.net/docs section.
