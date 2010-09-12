@@ -1,0 +1,87 @@
+It'll be easier to just paste the entire source of the Text feather. Here you go:
+
+<pre>
+class Text extends Feather {
+	public function __construct() {
+		$this->setField(array("attr" => "title",
+		                      "type" => "text",
+		                      "label" => __("Title", "text"),
+		                      "optional" => true,
+		                      "bookmarklet" => "title"));
+		$this->setField(array("attr" => "body",
+		                      "type" => "text_block",
+		                      "label" => __("Body", "text"),
+		                      "preview" => true,
+		                      "bookmarklet" => "selection"));
+		$this->setFilter("body", "markup_post_text");
+	}
+	static function submit() {
+		if (empty($_POST['body']))
+			error(__("Error"), __("Body can't be blank."));
+
+		$values = array("title" => $_POST['title'], "body" => $_POST['body']);
+		$clean = (!empty($_POST['slug'])) ? $_POST['slug'] : sanitize($_POST['title']) ;
+		$url = Post::check_url($clean);
+
+		$post = Post::add($values, $clean, $url);
+
+		# Send any and all pingbacks to URLs in the body
+		$config = Config::current();
+		if ($config->send_pingbacks)
+			send_pingbacks($_POST['body'], $post->id);
+
+		$route = Route::current();
+		if (isset($_POST['bookmarklet']))
+			redirect($route->url("bookmarklet/done/"));
+		else
+			redirect($post->url());
+	}
+	static function update() {
+		$post = new Post($_POST['id']);
+
+		if (empty($_POST['body']))
+			error(__("Error"), __("Body can't be blank."));
+
+		$values = array("title" => $_POST['title'], "body" => $_POST['body']);
+
+		$post->update($values);
+	}
+	static function title($post) {
+		return fallback($post->title, $post->title_from_excerpt(), true);
+	}
+	static function excerpt($post) {
+		return $post->body;
+	}
+	static function feed_content($post) {
+		return $post->body;
+	}
+}
+</pre>
+
+Much like Modules, Feathers are simply a class that extends the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class.
+
+See: "Triggers":/vito/chyrp/wikis/triggers
+
+h2. Feather-specific Functions
+
+There are a few functions that the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class provides to Feathers, mainly to be used in the @__construct()@ function.
+
+# "@setFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.setFilter is used for applying a filter to a given attribute:
+  <pre>function __construct() {
+	$this->setFilter("body", "markup_post_text");
+}</pre>
+# "@customFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.customFilter is like @setFilter@, but the function passed as the second argument is a function your Feather provides.
+# "@respondTo@":http://chyrp.net/docs/class/Feather-php.html#Feather.respondTo sets your Feather up to respond to a Trigger like a Module would. See: "Triggers":/vito/chyrp/wikis/triggers
+# "@setField@":http://chyrp.net/docs/class/Feather-php.html#Feather.setField sets a field for your Feather, for use on Write/Edit pages.
+
+h1. @__init()@
+
+@__init()@ is exactly like the __construct() function, but it's only called after all of the Modules and Feathers are instantiated. It exists because otherwise, calling other Triggers in __construct() would be problematic because not every Module/Feather is ready to react.
+
+h1. @__install()@
+
+@__install()@ is called when the Feather is enabled.
+
+h1. @__uninstall($confirm = false)@
+
+@__uninstall()@ is called when the Feather is disabled. There is one possible argument, and that's if your Feather has a "confirm" YAML setting; the argument will be a @boolean@ of whether or not they confirmed the dialogue.
