@@ -40,7 +40,7 @@ If you need to make a comment in your twig, and we suggest you should, you only 
 
 h2. Variable Origin
 
-We're still trying to figure out where variables come from and how you know what variables you have...
+[to do]
 
 h2. Root File System
 
