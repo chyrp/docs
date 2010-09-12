@@ -1,8 +1,8 @@
 h1. General Rules
 
-1. While it is not necessary, please provide as much documentation for your module as possible, in the form of "NaturalDocs":http://naturaldocs.org/.
-2. Do not store any information in the module's directory unless it is absolutely necessary to do so.
-3. Please try to keep the "conflicts" setting in the @info.yaml@ file updated.
+# While it is not necessary, please provide as much documentation for your module as possible, in the form of "NaturalDocs":http://naturaldocs.org/.
+# Do not store any information in the module's directory unless it is absolutely necessary to do so.
+# Please try to keep the "conflicts" setting in the @info.yaml@ file updated.
 
 h1. Models
 
