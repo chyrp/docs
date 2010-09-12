@@ -1,4 +1,5 @@
 h2. Filters
+
 @Filters@ are a particularly useful form of [[Triggers]]; they're used mostly to modify - or filter - a given object (i.e.: the current post object).
 
 Here's what I hope is a comprehensive list of filters with their locations, targets and definitions.
@@ -26,7 +27,7 @@ Here's what I hope is a comprehensive list of filters with their locations, targ
 |[[Filter:Page Export Url]]|@page_export_url(Page $page)@|"includes/controller/Admin.php:955":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID955|@$url@|
 |[[Filter:Pages Export]]|@pages_export(Page $page)@|"includes/controller/Admin.php:970":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID970|@$pages_atom@|
 |[[Filter:Parse Urls]]|@parse_urls()@|"includes/class/Route.php:144":http://github.com/vito/chyrp/tree/master/includes/class/Route.php#LID144|@$urls@|
-|[[Filter:Post]]|@post()@|includes/model/Post.php:93":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID93|@Post $this@|
+|[[Filter:Post]]|@post()@|"includes/model/Post.php:93":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID93|@Post $this@|
 |[[Filter:Post Export Url]]|@post_export_url(Post $post)@|"includes/controller/Admin.php:893":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID893|@$url@|
 |[[Filter:Post Url Token]]|@post_url_token()@|"includes/model/Post.php:692":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID692|@$tokens@|
 |[[Filter:Posts Export]]|@posts_export(Post $post)|"includes/controller/Admin.php:912":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID912|@$posts_atom@|
