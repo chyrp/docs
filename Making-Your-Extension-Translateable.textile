@@ -13,6 +13,7 @@ As well as the "name", "description", "plural", "notifications", and "confirm" e
 
 Here's the help info for @gettext.rb@:
 
+<pre>
     Usage: gettext.rb [directory] [OPTIONS]
     Scans [directory] recursively for various forms of Gettext translations and outputs to a .po file.
 
@@ -24,3 +25,4 @@ Here's the help info for @gettext.rb@:
             --keys=[val1,val2]           A list of YAML keys for which to generate translations.
 
         -h, --help                       Show this help message.
+</pre>
