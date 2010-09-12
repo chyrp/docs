@@ -23,7 +23,3 @@ Now, edit your @.htaccess@ file's @RewriteBase@ line to point to the directory t
 If Chyrp is installed to @/chyrp/@ and you're moving to @/@, change it to that:
 
 <pre>RewriteBase /</pre>
-
-h1. You're done!
-
-That should be all it takes.
