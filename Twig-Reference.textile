@@ -1,5 +1,15 @@
 Twig is the Chyrp templating engine.
 
+h2. Terminology
+
+* @{% this is a block %}@
+* @${ this is an expression }@
+* @$this_is_a_variable@
+* @${ this_is_also_a_variable }@
+* @${ variable | this_is_a_filter("and", "these are", arguments) }@
+* @$variable.these.are.attributes@
+* @this == is + an ~ "expression"@
+
 h2. Syntax
 
 Here's a basic overview of the syntax used in Twig for various functions.
