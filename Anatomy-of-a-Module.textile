@@ -26,3 +26,15 @@ There are a few functions that the @Module@ class provides to Modules, mainly to
 }</pre>
 
 See: "Triggers":/vito/chyrp/wikis/triggers
+
+h1. @__init()@
+
+@__init()@ is exactly like the __construct() function, but it's only called after all of the Modules and Feathers are instantiated. It exists because otherwise, calling other Triggers in __construct() would be problematic because not every Module/Feather is ready to react.
+
+h1. @__install()@
+
+@__install() is called when the Module is enabled.
+
+h1. @__uninstall($confirm = false)@
+
+@__uninstall()@ is called when the Module is disabled. There is one possible argument, and that's if your Module has a "confirm" YAML setting; the argument will be a @boolean@ of whether or not they confirmed the dialogue.
