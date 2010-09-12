@@ -2,11 +2,11 @@ In Chyrp's git repository, there is a humble Ruby file called @gettext.rb@. What
 
 It will catch all of the following occurences anywhere in the directory you told it to start at (assuming you passed @--domain=mymodule@):
 
-* <?php echo __("Foo", "mymodule"); ?>
-* <?php echo _f("Foo %s bar", array($buzz), "mymodule"); ?>
-* <?php echo _p("%s foo", "%s foos", array($number), "mymodule"); ?>
-* ${ "Foo" | translate("mymodule") }
-* ${ "Foo %s" | translate("mymodule") | format(bar) }
-* ${ "%s foo" | translate_plural("%s foos", number, "mymodule") }
+* @<?php echo __("Foo", "mymodule"); ?>@
+* @<?php echo _f("Foo %s bar", array($buzz), "mymodule"); ?>@
+* @<?php echo _p("%s foo", "%s foos", array($number), "mymodule"); ?>@
+* @${ "Foo" | translate("mymodule") }@
+* @${ "Foo %s" | translate("mymodule") | format(bar) }@
+* @${ "%s foo" | translate_plural("%s foos", number, "mymodule") }@
 
 As well as the "name", "description", "plural", "notifications", and "confirm" entries in your info.yaml file.
