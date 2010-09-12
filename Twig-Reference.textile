@@ -1,42 +1,164 @@
-Twig is the Chyrp template engine. It's syntax is a hybrid between shell scripting and php and meant to be quick add easy.
+Twig is the Chyrp templating engine.
 
-h2. ${ } String Output
+h2. Syntax
 
-Any time you want to output a string and/or manipulate the output you use the ${ } construct. For example: ${ "something" } or ${ variable }. For simple variables you can simply use $variable. For more complex cases and for piping you will want to use ${ }. If you want to concatenate several things you can use the tilde ~ for concatenation. Such as: ${ "my variable: " ~ variable }. This is more useful in block operations as we'll see later.
+Here's a basic overview of the syntax used in Twig for various functions.
 
-h2. Piping and Manipulation
+<pre><!DOCTYPE HTML>
+{# This is a comment #}
+<title>{% block title %}Page Title Goes Here{% endblock %}</title>
+{% if show_navigation %}
+<nav>
+  <ul>
+  {% for item in navigation %}
+    <li><a href="${ item.href | escape }">$item.caption</a></li>
+  {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+<article>
+{% block body %}
+{% for article in articles %}
+$article.title
+{% else %}
+There aren't any articles!
+{% endfor %}
+{% endblock %}
+</article></pre>
 
-Sometimes you will want to do different manipulation on variables such as: ${ array | length } or ${ "Default text" | translate("module") }. Piping can be a very powerful feature that allows you to chain functions together to produce a wonderful output.
+h2. Variable Output
+
+To simply output the value of a variable using Twig, you use @$foo_variable@. Use a @.@ to access attributes of that variable or call a function of that name, e.g. @$foo.bar.baz@.
+
+h2. Filters
+
+Filters are used to manipulate a variable and return the result. They do not write to the variable itself. The only possible way of a variable being manipulated during rendering of the template is if a method of the variable was called.
+
+The most basic form of an expression in Twig is by "piping" the data to a "@filter@". For example, @${ post.title | lower }@ would return the title, converted to lowercase.
+
+h3. Default Filters
+
+|_. Name                |_. Description
+|=. @date@              | Format the timestamp using the PHP date formatting rules. This may sound like a nonstandard way of formatting dates but it's a way very popular among template designers and also used by django.
+|=. @strftime@          | Format the timestamp using standard strftime rules.
+|=. @numberformat@      | Apply number formatting on the string.  This may or may not use local specific rules.
+|=. @moneyformat@       | Like @numberformat@ but for money.
+|=. @filesizeformat@    | Takes a number of bytes and displays it as KB/MB/GB
+|=. @format@            | Applies @sprintf@ formatting on the string::     ${ "%s %2f" | format(string, float) }
+|=. @even@              | Is the number even?
+|=. @odd@               | Is the number odd?
+|=. @escape@            | Apply HTML escaping on a string.  This also has to convert @"@ to @&quot;  but leave @'@ unmodified.
+|=. @e@                 | Alias for @escape@.
+|=. @urlencode@         | URL encode the string.  If the second parameter is true this function should encode for path sections, otherwise for query strings.
+|=. @quotes@            | Escape quotes (\', \", etc.)
+|=. @title@             | Make the string lowercase and upper case the first characters of all words.
+|=. @capitalize@        | Like @title@ but capitalizes only the first char of the whole string.
+|=. @upper@             | Convert the string to uppercase.
+|=. @lower@             | Convert the string to lowercase.
+|=. @strip@             | Trim leading and trailing whitespace.
+|=. @lstrip@            | Trim leading whitespace.
+|=. @rstrip@            | Trim trailing whitespace.
+|=. @translate@         | Translate the string using either the "theme" domain or the "chyrp" domain if in Admin. (Chyrp-specific)
+|=. @translate_plural@  | Translate the (singular) string, or the plural string if the number passed is not 1.
+|=. @normalize@         | Convert all excessive whitespace (including linebreaks) into a single space.
+|=. @truncate@          | Truncate a string, providing ellipsis, if it is longer than the passed length. Keeps words in tact by default, but with a second boolean parameter will be strict.
+|=. @replace@           | Replaces the occurrence of the first argument with the second argument in the string.
+|=. @linebreaks@        | Convert linebreaks to <br />'s.
+|=. @camelize@          | Convert string to camelcase.
+|=. @strip_tags@        | Strip HTML from the string.
+|=. @pluralize@         | Return the pluralization of a string, or if a number is passed and it is 1, don't pluralize.
+|=. @sanitize@          | Remove special characters from a string.
+|=. @join@              | Concatenate the array items and join them with the string provided (or commas by default).
+|=. @split@             | Split a string into an array at the given breakpoints.
+|=. @first@             | First entry of an Array.
+|=. @offset@            | Entry at Array[offset].
+|=. @last@              | Last entry of an Array.
+|=. @reverse@           | Reverse the Array items.
+|=. @count@             | Count the number of items in an array or string characters.
+|=. @length@            | Alias for @count@.
+|=. @default@           | If the value is @none@ the first argument is returned
+|=. @keys@              | Keys of an Array.
+|=. @items@             | Items of an Array.
+|=. @inspect@           | Dumps the variable or value.
+|=. @fallback@          | If the value is empty or @none@, return this value.
+|=. @selected@          | If the first argument is the same as the value, output @class="selected"@, or @selected@ if the second argument is @true@.
+|=. @option_selected@   | Same as @selected@, but for @selected="selected"@.
+|=. @checked@           | Same as @selected@, but for @checked="checked"@.
+
+If an unknown filter is used, it will fall back to using @Trigger->filter()@ on the value. This makes it extremely easy for Modules to provide custom filters - they simply have to provide a @filter@ function callback.
+
+When filters are called, they pass the result of the preceding expression as the first argument, and any arguments passed to the filter itself (@${ example | like("this") }@) after it. A complex example:
+
+<pre>    ${ 42 | foo(1, 2) | bar | baz }
+#        =>  baz(bar(foo(42, 1, 2)))</pre>
 
 h2. Formatting Blocks
 
-Format blocks can define a block of text and ultimately be extended by another twig file. Blocks are defined using the syntax: {% block name %} {% endblock %}. These blocks can be place holders for markup contained in other files. You can also nest blocks for more interesting results.
+Blocks define a block of content that can ultimately be extended by another twig file, or display its own content if it is not extended. Blocks are defined like so: 
 
-h2. Extending Twigs
+<pre>{% block myblock %} 
+Here's some default content!
+{% endblock %}</pre>
 
-Each twig file can call another to extend it in a similar way to classes. For example: {% extends "layout/default.twig" %}. You can then add a block with the same name as the block used in the other file. Such as: {% block content %}My extra content{% endblock %}
+h2. Extending Templates
+
+In Twig, there is a basic hierarchy system in place that uses @{% block foo %}@ to "define" separate parts of your layout. You can then "extend" the originating template using the @{% extends "foo.twig" %}@ construct. Using it will load the @foo.twig@ template, and overwrite its @{% block %}@s with anything you define afterwards. For example:
+
+<pre>{% extends "layouts/whatever.twig" %}
+{% block content %}
+This is the content!
+{% endblock %}
+</pre>
+
+When overriding a @block@, you can use @{% super %}@ to output the original @block@'s content.
 
 h2. Including Files
 
-Another way to extend your twig is to include other files.  For example: ${ "feathers/" ~ post.feather ~ ".twig" }. When you uses these inside of conditionals it becomes very easy to create complex templates.
+You may want to split your theme into multiple files. To "drop in" a Twig file, use @{% include "path/to/file.twig" %}@.
 
-h2. If Conditions
+h2. @if@ Conditions
 
-An if statement is as easy as any other block operation. {% if condition %} contents {% endif %} However, the core difference with if statements is the else which is simply {% else %}. You can also chain if statements using {% elseif condition %}.
+An @if@ statement is as easy as any other block operation.
 
-By nesting ifs you can create amazingly dynamic template. You can also create complex conditions using parentheses: {% if (visitor.group.can("view_own_draft") and visitor.group.can("view_draft")) or visitor.group.can("add_post") %} But normally you want to stay away from complex logic in twigs.
+<pre>{% if condition %}
+If @condition@ evaluates to @true@, you'll see me!
+{% elseif condition2 %}
+If @condition1@ is evaluates to @false@, but @condition2@ evaluates to @true@, you'll see me!
+{% else %}
+If neither are @true@, I'll show up and be all mopey about it.
+{% endif %}</pre>
 
-h2. And/Or
+h3. Expressions
 
-To chain conditions such as and/or you simply use the words "and" and "or". {% if condition1 and condition2 %} {% if condition3 or condition4 %}. This gives you basic logic to add to your templates. 
+Expressions can be used in @{% blocks %}@ and @${ expression | filter("arguments") }@.
 
-h2. For Loops
+|_. Operator  |_. Description
+|=. @==@      | Does the left expression equal the right expression?
+|=. @+@       | Convert both arguments into a number and add them.
+|=. @-@       | Convert both arguments into a number and substract them.
+|=. @*@       | Convert both arguments into a number and multiply them.
+|=. @/@       | Convert both arguments into a number and divide them.
+|=. @%@       | Convert both arguments into a number and calculate the rest of the integer division.
+|=. @~@       | Convert both arguments into a string and concatenate them.
+|=. @or@      | True if the left or the right expression is true.
+|=. @and@     | True if the left and the right expression is true.
+|=. @not@     | Negate the expression.
 
-For loops are managed very easily by a basic for/in construct: {% for page in pages %} ... {% endfor %}. This is the main way that you traverse arrays.
+For more complex operations, it may be best to wrap individual expressions in parentheses to avoid confusion:
+
+@{% if (foo and bar) or (fizz and (foo + bar == 3)) %}@
+
+h2. @for@ Loops
+
+@for@ loops are used to traverse arrays. The syntax is very simple:
+
+<pre>{% for page in pages %}
+ ... 
+{% endfor %}</pre>
 
 h2. Comments
 
-If you need to make a comment in your twig, and we suggest you should, you only need to surround your text with {# ... #} and it will be ignored by the lexer.
+To make a comment in your template file, simply surround it with {# ... #} and it will be ignored by the lexer.
 
 h2. Variable Origin
 
@@ -48,4 +170,4 @@ The file system is relative to the directory that Twig was initiated to read fro
 
 h2. See Also:
 
-There is a twig spec document at: yourchyrp.com/includes/class/Twig/spec.html
+There is a twig spec document at: @/includes/class/Twig/spec.html@
