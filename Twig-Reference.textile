@@ -50,24 +50,24 @@ A good example of the flexibility of the magical @.@ is when checking group perm
 
 h2. Filters
 
-Filters are used to manipulate a value and return the result. The most basic form of an expression in Twig is by "piping" the data to a "@filter@". For example, @${ post.title | lower }@ would return the title of the post, converted to lowercase.
+Filters are used to manipulate a value and return the result. The most basic form of an expression in Twig is by "piping" the data to a "@filter@". For example, @${ post.title | lower | truncate(40) }@ would return the title of the post, converted to lowercase, and truncated to 40 characters.
 
 h3. Default Filters
 
 |_. Name                |_. Description |
-|=. @date@              | Format the timestamp using the PHP date formatting rules. This may sound like a nonstandard way of formatting dates but it's a way very popular among template designers and also used by django. |
-|=. @strftime@          | Format the timestamp using standard strftime rules. |
+|=. @date@              | Format the timestamp using the PHP "date formatting rules":http://php.net/date. |
+|=. @strftime@          | Format the timestamp using standard "strftime rules":http://php.net/strftime. |
 |=. @numberformat@      | Apply number formatting on the string.  This may or may not use local specific rules. |
 |=. @moneyformat@       | Like @numberformat@ but for money. |
 |=. @filesizeformat@    | Takes a number of bytes and displays it as KB/MB/GB. |
 |=. @format@            | Applies @sprintf@ formatting on the string. |
 |=. @even@              | Is the number even? |
 |=. @odd@               | Is the number odd? |
-|=. @escape@ or @e@     | Apply HTML escaping on a string. This also has to convert @"@ to @&quot;@  but leave @'@ unmodified. |
-|=. @urlencode@         | URL encode the string.  If the second parameter is true this function should encode for path sections, otherwise for query strings. |
+|=. @escape@ or @e@     | Escape HTML in the string. |
+|=. @urlencode@         | URL encode the string.  If the second parameter is true this function will encode for path sections, otherwise for query strings. |
 |=. @quotes@            | Escape quotes (\', \", etc.) |
-|=. @title@             | Make the string lowercase and upper case the first characters of all words. |
-|=. @capitalize@        | Like @title@ but capitalizes only the first char of the whole string. |
+|=. @title@             | Make the string lowercase, then upper case the first characters of all words. |
+|=. @capitalize@        | Like @title@, but capitalizes only the first character of the whole string. |
 |=. @upper@             | Convert the string to uppercase. |
 |=. @lower@             | Convert the string to lowercase. |
 |=. @strip@             | Trim leading and trailing whitespace. |
@@ -77,7 +77,7 @@ h3. Default Filters
 |=. @translate_plural@  | Translate the (singular) string, or the plural string if the number passed is not 1. |
 |=. @normalize@         | Convert all excessive whitespace (including linebreaks) into a single space. |
 |=. @truncate@          | Truncate a string, providing ellipsis, if it is longer than the passed length. Keeps words in tact by default, but with a second boolean parameter will be strict. |
-|=. @replace@           | Replaces the occurrence of the first argument with the second argument in the string. |
+|=. @replace@           | Replaces the occurrence of the first argument with the second argument in the string. If the third argument is @true@, it will use regular expressions. |
 |=. @linebreaks@        | Convert linebreaks to @<br />@'s. |
 |=. @camelize@          | Convert string to camelcase. |
 |=. @strip_tags@        | Strip HTML from the string. |
