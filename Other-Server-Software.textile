@@ -8,15 +8,20 @@ Enable clean URL rewrites:
 <code>
 server {
 
-        ; snipped        
+        # snipped        
 
         if (!-e $request_filename) {
                 rewrite ^/.*$ /index.php last;
         }
-        rewrite ^/.+\.twig$ /index.php last;
+
+        # prevent twig files from being downloaded directly
+        location ~ .*\.twig$ {
+                deny all;
+        }
+
 
         location ~.*\.php$ {
-                ; snipped - don't put the rewrite rule here!
+                # snipped - don't put the rewrite rule here!
         }
 }
 </code>
