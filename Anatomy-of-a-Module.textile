@@ -4,9 +4,9 @@ class CamelizedFolderName extends Modules { # Camelization accepts foo-bar and f
 		# Do your thing
 	}
 
-	public function this_is_a_filter($target, $arg) { # You may choose to take $target by reference and not return a value.
-		# Do your thing
-		return $target;
+	public function this_is_a_filter($target, $arg) {
+		# Do your thing to $target
+		return $target; # You may also take $target by reference and not have to return it.
 	}
 }
 </pre>
