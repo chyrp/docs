@@ -7,6 +7,6 @@ It will catch all of the following occurences anywhere in the directory you told
 * @<?php echo _p("%s foo", "%s foos", array($number), "mymodule"); ?>@
 * @${ "Foo" | translate("mymodule") }@
 * @${ "Foo %s" | translate("mymodule") | format(bar) }@
-* @${ "%s foo" | translate_plural("%s foos", number, "mymodule") }@
+* @${ "%s foo" | translate_plural("%s foos", number, "mymodule") | format(number) }@
 
 As well as the "name", "description", "plural", "notifications", and "confirm" entries in your info.yaml file.
