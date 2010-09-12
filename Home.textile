@@ -9,6 +9,7 @@ h2. Extending Chyrp
 * [[Making Your Extension Translateable]]
 * [[Anatomy of info.yaml Files]]
 * [[Routes]]
+* [[Triggers (List)]]
 
 h3. Twig
 
