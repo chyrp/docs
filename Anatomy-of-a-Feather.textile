@@ -62,6 +62,8 @@ Much like Modules, Feathers are simply a class that extends the "@Feather@":http
 
 h1. Feather Functions
 
+@__init()@, @__install()@, @__uninstall()@, and even @__construct()@ are all optional, but the rest are necessary.
+
 h2. @__init()@
 
 @__init()@ is exactly like the __construct() function, but it's only called after all of the Modules and Feathers are instantiated. It exists because otherwise, calling other Triggers in __construct() would be problematic because not every Module/Feather is ready to react.
