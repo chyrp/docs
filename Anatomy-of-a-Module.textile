@@ -16,7 +16,10 @@ h2. Module-specific Functions
 
 There are a few functions that the @Module@ class provides to Modules, mainly to be used in the __construct() function.
 
-# @addAlias@ is used for aliasing a Trigger to a different function name in your module.
+# @addAlias@ is used for aliasing a Trigger to a different function name in your module:
+  <pre>function __construct() {
+	$this->addAlias("markup_post_text", "foo_bar");
+}</pre>
 # @setPriority@ is used for setting a priority for a Trigger in your module. For example, a Markup module that supports external references (typically at the bottom of your post) might be cut off/truncated by a Read More module. To prevent this from happening, simply set the priority of the filter function for the Markup module (typically "markup_post_text" or some variation thereof) to something higher, like 8:
   <pre>function __construct() {
 	$this->setPriority("markup_post_text", 8);
