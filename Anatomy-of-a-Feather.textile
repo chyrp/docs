@@ -60,9 +60,21 @@ class Text extends Feather {
 
 Much like Modules, Feathers are simply a class that extends the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class.
 
-h2. Feather Functions
+h1. Feather Functions
 
-h3. @submit()@
+h2. @__init()@
+
+@__init()@ is exactly like the __construct() function, but it's only called after all of the Modules and Feathers are instantiated. It exists because otherwise, calling other Triggers in __construct() would be problematic because not every Module/Feather is ready to react.
+
+h2. @__install()@
+
+@__install()@ is called when the Feather is enabled.
+
+h2. @__uninstall($confirm = false)@
+
+@__uninstall()@ is called when the Feather is disabled. There is one possible argument, and that's if your Feather has a "confirm" YAML setting; the argument will be a @boolean@ of whether or not they confirmed the dialogue.
+
+h2. @submit()@
 
 This is the function called when submitting a post. Note that this controls the entirety of adding posts.
 
@@ -72,53 +84,41 @@ Tasks to be completed here:
 # Send any pingbacks from the most logical location.
 # Redirect to either the bookmarklet "Done!" page or to the post's URL, depending on where they submitted from.
 
-h3. @update()@
+h2. @update()@
 
 This function handles updating the post. That is the only task.
 
-h3. @title()@
+h2. @title()@
 
 This should return the most logical title for the post. If there is no obvious title field, use @$post->title_from_excerpt()@.
 
-h3. @excerpt()@
+h2. @excerpt()@
 
 This returns the *source* for the excerpt. You do not need to do any truncated, it's handled automatically by wherever it was called from.
 
-h3. @feed_content()@
+h2. @feed_content()@
 
 This returns the content for the feed entry.
 
-h2. Feather Construct Functions
+h1. Feather Construct Functions
 
 There are a few functions that the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class provides to Feathers, mainly to be used in the @__construct()@ function.
 
-h3. "@setField@":http://chyrp.net/docs/class/Feather-php.html#Feather.setField
+h2. "@setField@":http://chyrp.net/docs/class/Feather-php.html#Feather.setField
 
 This sets a field for your Feather, for use on Write/Edit pages.
 
-h3. "@setFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.setFilter
+h2. "@setFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.setFilter
 
 This function is used for applying a filter to a given attribute:
 <pre>function __construct() {
 	$this->setFilter("body", "markup_post_text");
 }</pre>
 
-h3. "@customFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.customFilter
+h2. "@customFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.customFilter
 
 Much like like @setFilter@, but the function passed as the second argument is a function your Feather provides.
 
-h3. "@respondTo@":http://chyrp.net/docs/class/Feather-php.html#Feather.respondTo
+h2. "@respondTo@":http://chyrp.net/docs/class/Feather-php.html#Feather.respondTo
 
 Calling this sets your Feather up to respond to a Trigger like a Module would. See: "Triggers":/vito/chyrp/wikis/triggers
-
-h1. @__init()@
-
-@__init()@ is exactly like the __construct() function, but it's only called after all of the Modules and Feathers are instantiated. It exists because otherwise, calling other Triggers in __construct() would be problematic because not every Module/Feather is ready to react.
-
-h1. @__install()@
-
-@__install()@ is called when the Feather is enabled.
-
-h1. @__uninstall($confirm = false)@
-
-@__uninstall()@ is called when the Feather is disabled. There is one possible argument, and that's if your Feather has a "confirm" YAML setting; the argument will be a @boolean@ of whether or not they confirmed the dialogue.
