@@ -46,7 +46,7 @@ This would seemingly conflict with the "(url)", since "http://example.com/this-i
 
 So what Route does is toss them both in the "try" queue. It loops through that queue and calls the appropriate methods or controller actions. It will stop at the first action that doesn't return "false" (indicating failure or a suboptimal route, e.g. a post or tag wasn't found). (The method/controller action is responsible for displaying the page, so all Route has to do is stop.)
 
-<hr>
+<hr/>
 
 Additional comments from Alex:
 
@@ -59,3 +59,10 @@ alexsuraci: but you don't have to since it's your own route anyway
 alexsuraci: but you'd want to do that if you wanted to override "/drafts" with main_drafts, for example
 alexsuraci: if any of this makes sense :P
 </pre>
+
+<hr/>
+
+Clarifications from Jon:
+
+* If you want to define custom routes, that should happen in includes/config.yaml.php.
+* If you do NOT configure custom routes, default processing will still happen.  Modifying routes in config.yaml.php is only for advanced stuff.
