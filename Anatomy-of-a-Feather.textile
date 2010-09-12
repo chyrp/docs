@@ -3,7 +3,7 @@ It'll be easier to just paste the entire source of the Text feather. Here you go
 <pre>
 <?php
 	class Text extends Feathers implements Feather {
-		public function __construct() {
+		public function __init() {
 			$this->setField(array("attr" => "title",
 			                      "type" => "text",
 			                      "label" => __("Title", "text"),
@@ -29,11 +29,10 @@ It'll be easier to just paste the entire source of the Text feather. Here you go
 			                 $_POST['slug'],
 			                 Post::check_url($_POST['slug']));
 		}
-		public function update() {
+		public function update($post) {
 			if (empty($_POST['body']))
 				error(__("Error"), __("Body can't be blank."));
 
-			$post = new Post($_POST['id']);
 			$post->update(array("title" => $_POST['title'],
 			                    "body" => $_POST['body']));
 		}
