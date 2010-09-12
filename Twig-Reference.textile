@@ -1,0 +1,51 @@
+Twig is the Chyrp template engine. It's syntax is a hybrid between shell scripting and php and meant to be quick add easy.
+
+h2. ${ } String Output
+
+Any time you want to output a string and/or manipulate the output you use the ${ } construct. For example: ${ "something" } or ${ variable }
+
+If you want to concatenate several things you can use the tilde ~ for concatenation. Such as: ${ "my variable: " ~ variable }. This is more useful in block operations as we'll see later.
+
+h2. Piping and Manipulation
+
+Sometimes you will want to do different manipulation on variables such as: ${ array | length } or ${ "Default text" | translate("module") }. Piping can be a very powerful feature that allows you to chain functions together to produce a wonderful output.
+
+h2. Formatting Blocks
+
+Format blocks can define a block of text and ultimately be extended by another twig file. Blocks are defined using the syntax: {% block name %} {% endblock %}. These blocks can be place holders for markup contained in other files. You can also nest blocks for more interesting results.
+
+h2. Extending Twigs
+
+Each twig file can call another to extend it in a similar way to classes. For example: {% extends "layout/default.twig" %}. You can then add a block with the same name as the block used in the other file. Such as: {% block content %}My extra content{% endblock %}
+
+h2. Including Files
+
+Another way to extend your twig is to include other files.  For example: ${ "feathers/" ~ post.feather ~ ".twig" }. When you uses these inside of conditionals it becomes very easy to create complex templates.
+
+h2. If Conditions
+
+An if statement is as easy as any other block operation. {% if condition %} contents {% endif %} However, the core difference with if statements is the else which is simply {% else %}. By nesting ifs you can create amazingly dynamic template.
+
+h2. And/Or
+
+To chain conditions such as and/or you simply use the words "and" and "or". {% if condition1 and condition2 %} {% if condition3 or condition4 %}. This gives you basic logic to add to your templates. 
+
+h2. For Loops
+
+For loops are managed very easily by a basic for/in construct: {% for page in pages %} ... {% endfor %}. This is the main way that you traverse arrays.
+
+h2. Comments
+
+If you need to make a comment in your twig, and we suggest you should, you only need to surround your text with {# ... #} and it will be ignored by the lexer.
+
+h2. Variable Origin
+
+We're still trying to figure out where variables come from and how you know what variables you have...
+
+h2. Root File System
+
+We're still trying to figure out where the root file system is for a given twig. There is some logic there but it's in Alex's mind not ours.
+
+h2. See Also:
+
+There is a twig spec document at: yourchyrp.com/includes/class/Twig/spec.html
