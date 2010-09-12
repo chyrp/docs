@@ -42,7 +42,6 @@ h1. Themes
 <pre>name: Chyrp Theme
 url: http://foobar.com/
 version: 1.0
-description: Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
 author:
   name: Testy McTesticles
   url: http://mysite.com/
