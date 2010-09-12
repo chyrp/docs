@@ -2,7 +2,7 @@ These instructions work for both official releases and the current git. It only 
 
 h3. Make a Backup
 
-We don't expect that any thing will go wrong in the upgrade but backups are alwas a good idea in these cases. Just zip up your Chyrp director and set that file aside somewhere. You probably won't need it...
+We don't expect that any thing will go wrong in the upgrade but backups are always a good idea in these cases. Just zip up your Chyrp director and set that file aside somewhere. You probably won't need it...
 
 h3. Disable Old Modules & Feathers
 
