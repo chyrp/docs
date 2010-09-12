@@ -148,17 +148,17 @@ h3. Expressions
 
 Expressions can be used in @{% blocks %}@ and @${ expressions }@.
 
-|_. Operator  |_. Description |
-|=. @==@      | Does the left expression equal the right expression? |
-|=. @+@       | Convert both arguments into a number and add them. |
-|=. @-@       | Convert both arguments into a number and substract them. |
-|=. @*@       | Convert both arguments into a number and multiply them. |
-|=. @/@       | Convert both arguments into a number and divide them. |
-|=. @%@       | Convert both arguments into a number and calculate the rest of the integer division. |
-|=. @~@       | Convert both arguments into a string and concatenate them. |
-|=. @or@      | True if the left or the right expression is true. |
-|=. @and@     | True if the left and the right expression is true. |
-|=. @not@     | Negate the expression. |
+|_. Operator |_. Description |
+|=. @==@     | Does the left expression equal the right expression? |
+|=. @+@      | Convert both arguments into a number and add them. |
+|=. @-@      | Convert both arguments into a number and substract them. |
+|=. @*@      | Convert both arguments into a number and multiply them. |
+|=. @/@      | Convert both arguments into a number and divide them. |
+|=. @%@      | Convert both arguments into a number and calculate the rest of the integer division. |
+|=. @~@      | Convert both arguments into a string and concatenate them. |
+|=. @or@     | True if the left or the right expression is true. |
+|=. @and@    | True if the left and the right expression is true. |
+|=. @not@    | Negate the expression. |
 
 For more complex operations, it may be best to wrap individual expressions in parentheses to avoid confusion:
 
@@ -175,6 +175,17 @@ There aren't any pages!
 {% endfor %}</pre>
 
 For iterating over keys and values of an associative array, use the syntax @{% for key, val in arr | items %}@ (note the @items@ filter). This is the equivalent of @foreach ($arr as $key => $val):@ in PHP.
+
+Using loops provides a "@loop@" variable that is available to anything within the @for@. Its values are as follows:
+
+|_. Variable         |_. Description |
+|=. @loop.first@     | Is this the first item in the loop? |
+|=. @loop.last@      | Convert both arguments into a number and add them. |
+|=. @loop.index@     | Offset of the current loop from the beginning, starting at 1. |
+|=. @loop.index0@    | Offset of the current loop from the beginning, starting at 0. |
+|=. @loop.revindex@  | Offset of the current loop from the end, ending at 1. |
+|=. @loop.revindex0@ | Offset of the current iteration from the end, ending at 0. |
+|=. @loop.parent@    | If the loop is nested within another loop, the loop "above" this one. |
 
 h2. Comments
 
