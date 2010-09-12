@@ -4,7 +4,7 @@ h2. Filters
 
 Here's what I hope is a comprehensive list of filters with their locations, targets and definitions.
 
-|_.Filter|_.Definition|_.Used in|Targets|
+|_.Filter|_.Definition|_.Used in|_.Targets|
 |[[Filter:Admin Determine Action]]|@admin_determine_action()@|"includes/controller/Admin.php:90":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID90|@$route->action@|
 |[[Filter:Admin Subnav]]|@admin_subnav()@|"includes/controller/Admin.php:2164":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID2164|@$subnav@|
 |[[Filter:Bookmarklet Submit Options]]|@bookmarklet_submit_options()@|"includes/model/Post.php:210":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID210|@$options@|
@@ -15,7 +15,7 @@ Here's what I hope is a comprehensive list of filters with their locations, targ
 |[[Filter:Feed Content]]|@feed_content(Post $post)@|"includes/model/Post.php:576":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID576|@$feed_content@|
 |[[Filter:Feed Url]]|@feed_url(Post $post)@|"includes/feed.php:33":http://github.com/vito/chyrp/tree/master/includes/feed.php#LID33|@$url@|
 |[[Filter:Filter Post]]|@filter_post()@|"includes/model/Post.php:636":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID636|@Post $this@|
-|[[Filter:Flash Message]]|@flash_message($redirect_to)|"includes/class/Flash.php:63":http://github.com/vito/chyrp/tree/master/includes/class/Flash.php#LID63|@$message@|
+|[[Filter:Flash Message]]|@flash_message($redirect_to)@|"includes/class/Flash.php:63":http://github.com/vito/chyrp/tree/master/includes/class/Flash.php#LID63|@$message@|
 |[[Filter:Flash Notice Message]]|@flash_notice_message($redirect_to)@|"includes/class/Flash.php:80":http://github.com/vito/chyrp/tree/master/includes/class/Flash.php#LID80|@$message@|
 |[[Filter:Flash Warning Message]]|@flash_warning_message($redirect_to)@|"includes/class/Flash.php:100":http://github.com/vito/chyrp/tree/master/includes/class/Flash.php#LID100|@$message@|
 |[[Filter:Group]]|@group()@|"includes/model/Group.php:30":http://github.com/vito/chyrp/tree/master/includes/model/Group.php#LID30|@Group $this@|
@@ -30,10 +30,10 @@ Here's what I hope is a comprehensive list of filters with their locations, targ
 |[[Filter:Post]]|@post()@|"includes/model/Post.php:93":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID93|@Post $this@|
 |[[Filter:Post Export Url]]|@post_export_url(Post $post)@|"includes/controller/Admin.php:893":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID893|@$url@|
 |[[Filter:Post Url Token]]|@post_url_token()@|"includes/model/Post.php:692":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID692|@$tokens@|
-|[[Filter:Posts Export]]|@posts_export(Post $post)|"includes/controller/Admin.php:912":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID912|@$posts_atom@|
+|[[Filter:Posts Export]]|@posts_export(Post $post)@|"includes/controller/Admin.php:912":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID912|@$posts_atom@|
 |[[Filter:Scripts]]|@scripts()@|"includes/class/Theme.php:241":http://github.com/vito/chyrp/tree/master/includes/class/Theme.php#LID241|@$javascripts@|
 |[[Filter:Send Mail]]|@send_mail()@|"includes/helpers.php:1577":http://github.com/vito/chyrp/tree/master/includes/helpers.php#LID1577|@$function@|
-|[[Filter:Settings Nav]]|@settings_nav()|"includes/controller/Admin.php:2143":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID2143|@$subnav["settings"]@|
+|[[Filter:Settings Nav]]|@settings_nav()@|"includes/controller/Admin.php:2143":http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID2143|@$subnav["settings"]@|
 |[[Filter:Stylesheets]]|@stylesheets()@|"includes/class/Theme.php:179":http://github.com/vito/chyrp/tree/master/includes/class/Theme.php#LID179|@$stylesheets@|
 |[[Filter:Title]]|@title(Post $post)@|"includes/model/Post.php:542":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID542|@$title@|
 |[[Filter:Title From Excerpt]]|@title_from_excerpt()@|"includes/model/Post.php:517":http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID517|@$excerpt@|
