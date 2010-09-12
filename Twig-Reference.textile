@@ -88,8 +88,8 @@ If an unknown filter is used, it will fall back to using @Trigger->filter()@ on 
 
 When filters are called, they pass the result of the preceding expression as the first argument, and any arguments passed to the filter itself (@${ example | like("this") }@) after it. A complex example:
 
-<pre>    ${ 42 | foo(1, 2) | bar | baz }
-#        =>  baz(bar(foo(42, 1, 2)))</pre>
+<pre>${ 42 | foo(1, 2) | bar | baz }
+    =>  baz(bar(foo(42, 1, 2)))</pre>
 
 h2. Formatting Blocks
 
