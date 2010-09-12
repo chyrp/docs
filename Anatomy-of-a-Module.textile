@@ -1,0 +1,15 @@
+<pre>
+class CamelizedFolderName extends Module { # Camelization accepts foo-bar and foo_bar
+	function this_is_a_callback($arg) {
+		# Do your thing
+	}
+
+	function this_is_a_filter($target, $arg) {
+		# Do your thing
+		return $target;
+	}
+}
+</pre>
+Modules are very simple - they're just a class named by the folder, camelized (foo_bar to FooBar), with functions corresponding to @Trigger@ "@calls@":http://chyrp.net/docs/class/Trigger-php.html#Trigger.call and "@filters@":http://chyrp.net/docs/class/Trigger-php.html#Trigger.call.
+
+See "Triggers":/vito/chyrp/wikis/triggers
