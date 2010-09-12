@@ -11,6 +11,9 @@ Display the title of the Text post
 @$post.name@
 Display the name of a Link post
 
+@$post.id@
+Display the unique ID of the post
+
 @$post.url@
 Display the URL to the post
 
