@@ -15,7 +15,7 @@ h2. Terminology
 * @${ variable | this_is_a_filter("and", "these are", arguments) }@
 * @$variable.these.are.attributes@
 * @this == is + an ~ "expression"@
-* @{# this is a comment, and is removed when the template is build. #}@
+* @{# this is a comment, and is removed when the template is built #}@
 
 h2. Syntax
 
