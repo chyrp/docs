@@ -10,6 +10,7 @@ h2. Extending Chyrp
 * [[Anatomy of info.yaml Files]]
 * [[Routes]]
 * [[Triggers (List)]]
+* [[Filters (List)]]
 
 h3. Twig
 
