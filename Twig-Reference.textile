@@ -47,8 +47,7 @@ h3. Default Filters
 |=. @format@            | Applies @sprintf@ formatting on the string. |
 |=. @even@              | Is the number even? |
 |=. @odd@               | Is the number odd? |
-|=. @escape@            | Apply HTML escaping on a string. This also has to convert @"@ to @&quot;@  but leave @'@ unmodified. |
-|=. @e@                 | Alias for @escape@. |
+|=. @escape@ or @e@     | Apply HTML escaping on a string. This also has to convert @"@ to @&quot;@  but leave @'@ unmodified. |
 |=. @urlencode@         | URL encode the string.  If the second parameter is true this function should encode for path sections, otherwise for query strings. |
 |=. @quotes@            | Escape quotes (\', \", etc.) |
 |=. @title@             | Make the string lowercase and upper case the first characters of all words. |
