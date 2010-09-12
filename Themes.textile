@@ -2,48 +2,48 @@ Themes change the visual appearance of your Chyrp installation. They use the ver
 
 Themes can not act like Modules or Feathers by responding to Triggers, and can not execute any PHP code. They can, however, call functions from within the Twig engine.
 
+h3. Theme structure
+
+p. The common structure of a theme is:
+* _stardust_ [the main theme folder]
+** content [folder]
+*** _comment.twig_ [template for comments]
+*** _post.twig_ [template for post loop]
+*** _sidebar.twig_ [template for the sidebar]
+** feathers [folder]
+*** _text.twig_ [template for all posts written as text, when you install new feathers their twigs will show up here]
+** forms [folder]
+*** comment [folder]
+**** _new.twig_ [template for writing a new comment]
+*** post [folder]
+**** _edit.twig_ [template for editing a post ]
+*** user [folder]
+**** _controls.twig_ [template for the 'profile'-page, where users can edit there info ]
+**** _login.twig_ [template for the login page ]
+**** _lost_password.twig_  [template for the lost password page ]
+**** _register.twig_  [template for the register page ]
+** images [folder]
+** javascripts [folder]
+*** _theme.js.php_
+** layouts [folder]
+*** _default.twig_  [template for the index page ]
+** locale [folder]
+*** _en_US.po_ [language files (English in this case) ]
+** pages [folder]
+*** _404.twig_ [template for 404 page ]
+*** _archive.twig_ [template for archive page ]
+*** _drafts.twig_ [template for drafts page ]
+*** _feather.twig_
+*** _index.twig_
+*** _page.twig_ [template for a page ]
+*** _search.twig_ [template for search page ]
+*** __view.twig_
+** stylesheets [folder]
+*** _print.css_ [stylesheet used for printing ]
+*** _screen.css_ [stylesheet used for screen display ]
+** _info.yaml_  [some info about the theme for use on backend > extend > themes ]
+** _screenshot.png_ [a screenshot for use on backend > extend > themes ]
+
 h3. See Also
 
 [[Twig Reference]]
-
-
-*Theme structure*
-p. The common structure of a theme is:
-* theme_name [the main theme folder]
-** content [folder]
-*** comment.twig [template for comments]
-*** post.twig [template for post loop]
-*** sidebar.twig [template for the sidebar]
-** feathers [folder]
-*** text.twig [template for all posts written as text, when you install new feathers their twigs will show up here]
-** forms [folder]
-*** comment [folder]
-**** new.twig [template for writing a new comment]
-*** post [folder]
-**** edit.twig [template for editing a post ]
-*** user [folder]
-**** controls.twig [template for the 'profile'-page, where users can edit there info ]
-**** login.twig [template for the login page ]
-**** lost_password.twig  [template for the lost password page ]
-**** register.twig  [template for the register page ]
-** images [folder]
-** javascripts [folder]
-*** theme.js.php
-** layouts [folder]
-*** default.twig  [template for the index page ]
-** locale [folder]
-*** en_US.po [language files (English in this case) ]
-** pages [folder]
-*** 404.twig [template for 404 page ]
-*** archive.twig [template for archive page ]
-*** drafts.twig [template for drafts page ]
-*** feather.twig
-*** index.twig
-*** page.twig [template for a page ]
-*** search.twig [template for search page ]
-*** view.twig
-** stylesheets [folder]
-*** print.css [stylesheet used for printing ]
-*** screen.css [stylesheet used for screen display ]
-** info.yaml  [some info about the theme for use on backend > extend > themes ] 
-** screenshot.png [a screenshot for use on backend > extend > themes ] 
