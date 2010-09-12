@@ -44,7 +44,7 @@ We're still trying to figure out where variables come from and how you know what
 
 h2. Root File System
 
-We're still trying to figure out where the root file system is for a given twig. There is some logic there but it's in Alex's mind not ours.
+The file system is relative to the PHP file that loaded the twig NOT the twig itself.
 
 h2. See Also:
 
