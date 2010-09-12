@@ -2,9 +2,7 @@ Twig is the Chyrp template engine. It's syntax is a hybrid between shell scripti
 
 h2. ${ } String Output
 
-Any time you want to output a string and/or manipulate the output you use the ${ } construct. For example: ${ "something" } or ${ variable }
-
-If you want to concatenate several things you can use the tilde ~ for concatenation. Such as: ${ "my variable: " ~ variable }. This is more useful in block operations as we'll see later.
+Any time you want to output a string and/or manipulate the output you use the ${ } construct. For example: ${ "something" } or ${ variable }. For simple variables you can simply use $variable. For more complex cases and for piping you will want to use ${ }. If you want to concatenate several things you can use the tilde ~ for concatenation. Such as: ${ "my variable: " ~ variable }. This is more useful in block operations as we'll see later.
 
 h2. Piping and Manipulation
 
