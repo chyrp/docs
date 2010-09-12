@@ -60,9 +60,35 @@ class Text extends Feather {
 
 Much like Modules, Feathers are simply a class that extends the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class.
 
-See: "Triggers":/vito/chyrp/wikis/triggers
+h2. Feather Functions
 
-h2. Feather-specific Functions
+h3. @submit()@
+
+This is the function called when submitting a post. Note that this controls the entirety of adding posts.
+
+Tasks to be completed here:
+
+# Create the post.
+# Send any pingbacks from the most logical location.
+# Redirect to either the bookmarklet "Done!" page or to the post's URL, depending on where they submitted from.
+
+h3. @update()@
+
+This function handles updating the post. That is the only task.
+
+h3. @title()@
+
+This should return the most logical title for the post. If there is no obvious title field, use @$post->title_from_excerpt()@.
+
+h3. @excerpt()@
+
+This returns the *source* for the excerpt. You do not need to do any truncated, it's handled automatically by wherever it was called from.
+
+h3. @feed_content()@
+
+This returns the content for the feed entry.
+
+h2. Feather Construct Functions
 
 There are a few functions that the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class provides to Feathers, mainly to be used in the @__construct()@ function.
 
