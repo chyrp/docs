@@ -1,0 +1,29 @@
+Alternate URLs allow you to have Chyrp installed in its own directory, while only having the index.php and .htaccess file at your sites directory. It keeps the directory structure of your website a little cleaner - here's what it will look like:
+
+* chyrp.
+* install.php
+* .htaccess
+
+h1. Configuration
+
+First you must install Chyrp to /chyrp. After it's installed and ready, set your "Alternate URL" to whatever you like. If your "Chyrp URL" is @http://example.com/chyrp@, your best bet is to set it to @http://example.com@. It doesn't really matter though, you can set it to whatever you like.
+
+h1. Editing Files
+
+Now that that's set up, copy the @index.php@ file from your @chyrp@ directory to wherever you set your Alternate URL to.
+
+Find this line:
+
+<pre>	require_once "includes/common.php";</pre>
+
+And change it to point to wherever your @common.php@ file is. In most cases it's just @chyrp/includes/common.php@, but, again, it just depends on how you have this all laid out.
+
+Now, edit your @.htaccess@ file's @RewriteBase@ line to point to the directory that your @index.php@ file is in.
+
+If Chyrp is installed to @/chyrp/@ and you're moving to @/@, change it to that:
+
+<pre>RewriteBase /</pre>
+
+h1. You're done!
+
+That should be all it takes.
