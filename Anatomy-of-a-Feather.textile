@@ -1,3 +1,5 @@
+It'll be easier to just paste the entire source of the Text feather. Here you go:
+
 <pre>
 class Text extends Feather {
 	public function __construct() {
@@ -104,21 +106,21 @@ h1. Feather Construct Functions
 
 There are a few functions that the "@Feather@":http://chyrp.net/docs/class/Feather-php.html class provides to Feathers, mainly to be used in the @__construct()@ function.
 
-h2. "@setField@":http://chyrp.net/docs/class/Feather-php.html#Feather.setField
+h2. "@$this->setField()@":http://chyrp.net/docs/class/Feather-php.html#Feather.setField
 
 This sets a field for your Feather, for use on Write/Edit pages.
 
-h2. "@setFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.setFilter
+h2. "@$this->setFilter()@":http://chyrp.net/docs/class/Feather-php.html#Feather.setFilter
 
 This function is used for applying a filter to a given attribute:
 <pre>function __construct() {
 	$this->setFilter("body", "markup_post_text");
 }</pre>
 
-h2. "@customFilter@":http://chyrp.net/docs/class/Feather-php.html#Feather.customFilter
+h2. "@$this->customFilter()@":http://chyrp.net/docs/class/Feather-php.html#Feather.customFilter
 
 Much like like @setFilter@, but the function passed as the second argument is a function your Feather provides.
 
-h2. "@respondTo@":http://chyrp.net/docs/class/Feather-php.html#Feather.respondTo
+h2. "@$this->respondTo()@":http://chyrp.net/docs/class/Feather-php.html#Feather.respondTo
 
 Calling this sets your Feather up to respond to a Trigger like a Module would. See: "Triggers":/vito/chyrp/wikis/triggers
