@@ -13,6 +13,7 @@ server {
         if (!-e $request_filename) {
                 rewrite ^/.*$ /index.php last;
         }
+        rewrite ^/.+\.twig$ /index.php last;
 
         location ~.*\.php$ {
                 ; snipped - don't put the rewrite rule here!
