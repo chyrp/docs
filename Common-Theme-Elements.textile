@@ -1,3 +1,20 @@
+h3. Inheritance
+
+@{% extends "layouts/default.twig" %}@
+Extends and inherits stuff from parent file
+
+h3. Includes
+
+@{% include "content/sidebar.twig" %}@
+Include a Twig into your theme
+
+<pre><code>{% if route.action == "index" %}
+    {% include "content/home-sidebar.twig" %}
+    {% else %}
+    {% include "content/other-sidebar.twig" %}
+{% endif %}</code></pre>
+Include a Twig that only displays on the Index or Home page.
+
 h3. Blocks
 
 @{% block content %}...{% endblock %}@
@@ -102,18 +119,6 @@ Display the name of the current theme's author
 
 @$theme.author.url@
 Display the URL of the current theme's author site
-
-h3. Includes
-
-@{% include "content/sidebar.twig" %}@
-Include a Twig into your theme
-
-<pre><code>{% if route.action == "index" %}
-    {% include "content/home-sidebar.twig" %}
-    {% else %}
-    {% include "content/other-sidebar.twig" %}
-{% endif %}</code></pre>
-Include a Twig that only displays on the Index or Home page.
 
 h3. Defining IDs & Class Names
 
