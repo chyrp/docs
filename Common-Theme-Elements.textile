@@ -3,6 +3,23 @@ h3. Blocks
 @{% block content %}...{% endblock %}@
 Display the content of the post or page
 
+h3. Displaying Site Info
+
+@$site.name@
+Display the name of the Site
+
+@$site.description@
+Display the description of the Site
+
+@$site.url@
+Display the URL of the Site
+
+@$site.chyrp_url@
+Display the installation specific URL
+
+@$site.email@
+Display the email of the Site
+
 h3. Displaying Content
 
 @$post.title@
