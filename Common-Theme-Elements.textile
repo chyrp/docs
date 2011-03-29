@@ -80,12 +80,11 @@ h3. Includes
 @{% include "content/sidebar.twig" %}@
 Include a Twig into your theme
 
-@{% if route.action == "index" %}@
-@    {% include "content/home-sidebar.twig" %}@
-@    {% else %}@
-@    {% include "content/other-sidebar.twig" %}@
-@{% endif %}@
-
+<pre><code>{% if route.action == "index" %}
+    {% include "content/home-sidebar.twig" %}
+    {% else %}
+    {% include "content/other-sidebar.twig" %}
+{% endif %}</code></pre>
 Include a Twig that only displays on the Index or Home page.
 
 h3. Defining IDs & Class Names
