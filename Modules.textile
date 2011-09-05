@@ -5,3 +5,6 @@ You'll notice that the default Chyrp install is rather vanilla. It's bland. You 
 What are they? Modules are things that plug into Chyrp and extends its functionality. Modules are not [[Feathers]]. [[Feathers]] are not Modules.
 
 Modules are the most powerful and general-purpose of the three types of extensions. (Modules, [[Feathers]], and [[Themes]]).
+
+Modules generally hook into triggers or filters, and then either modify the data that was sent via the call, or get the info from the call and do something with that.
+You can submit modules that you make to the extend section to allow others to use them at "Chyrp: Add your Own":http://chyrp.net/extend/new_extension/module/.
