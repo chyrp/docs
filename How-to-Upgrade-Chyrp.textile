@@ -1,7 +1,9 @@
-h1. How to upgrade
 h2. Automatic
+
 If you are using chyrp v2.2 or greater, there is a new feature which will automatically download and upgrade your site. It also provides dashboard notifications about new version releases.
+
 h2. Manual Upgrade
+
 If you are on a version prior to 2.2 or upgrading to 2.2, you need to do a manual upgrade.
 
 h3. Make a Backup
