@@ -81,8 +81,8 @@ Restart Lighttpd and enjoy.
 
 Note: Apparently there's a bug with lighttpd in loading CSS and Images, you might want to read this: http://redmine.lighttpd.net/boards/2/topics/1484
 
-<pre><code>
-fixed it
+And here's how *drahnr* got his Chyrp site hosted on lighttpd, managed to get it working.
+<pre><code>fixed it
 mimetype.assign = (".html" => "text/html",
                    ".txt" => "text/plain",
                    ".jpg" => "image/jpeg",
