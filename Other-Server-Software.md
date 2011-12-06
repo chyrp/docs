@@ -49,7 +49,7 @@ function removePrefix(str, prefix)
 end
 
 <notextile>-- prefix without the trailing slash --</notextile> **change it as needed!**
-local prefix = ''
+local prefix = '/'
 
 <notextile>-- the magic ;)</notextile>
 if (not file_exists(lighty.env["physical.path"])) then
