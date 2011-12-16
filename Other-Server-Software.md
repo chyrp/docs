@@ -2,7 +2,33 @@ Chyrp works almost perfectly on any server as long as it can execute .PHP files.
 
 h2. nginx
 
-Enable clean URL rewrites:
+Enable clean URL rewrites, preferred method with try_files:
+
+<pre>
+<code>
+server {
+
+        # snipped        
+
+        location / {
+                index   index.php;
+                try_files $uri $uri/ /index.php;
+        }
+
+        # prevent twig files from being downloaded directly
+        location ~ .*\.twig$ {
+                deny all;
+        }
+
+
+        location ~.*\.php$ {
+                # snipped - don't put the rewrite rule here!
+        }
+}
+</code>
+</pre>
+
+Or Enable clean URL rewrites, with If statements:
 
 <pre>
 <code>
