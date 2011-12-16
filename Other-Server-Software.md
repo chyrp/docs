@@ -2,6 +2,8 @@ Chyrp works almost perfectly on any server as long as it can execute .PHP files.
 
 h2. nginx
 
+Nginx supports URL rewrites, using either try_files or IF statements.  The Nginx author says it is best to avoid IF statements, if at all possible.  These two examples should be functionally equivalent, the first one using try_files is preferred.  try_files should execute faster, and is considered more reliable.
+
 Enable clean URL rewrites, preferred method with try_files:
 
 <pre>
@@ -28,7 +30,7 @@ server {
 </code>
 </pre>
 
-Or Enable clean URL rewrites, with If statements:
+Or Enable clean URL rewrites, with IF statements:
 
 <pre>
 <code>
