@@ -1,6 +1,6 @@
 Chyrp works almost perfectly on any server as long as it can execute .PHP files. The only catch is @.htaccess@/@mod_rewrite@ support provided by Apache, but the extend of Chyrp's requirement of that ends with redirecting requests that do not point to a file to Chyrp's @index.php@. Below are the respective configurations for other servers on how to accomplish this (if you have another, please add it!).
 
-h2. nginx
+h2. Nginx
 
 Nginx supports URL rewrites, using either try_files or IF statements.  The Nginx author says it is best to avoid IF statements, if at all possible.  These two examples should be functionally equivalent, the first one using try_files is preferred.  try_files should execute faster, and is considered more reliable.
 
@@ -55,7 +55,7 @@ server {
 </code>
 </pre>
 
-h2. lighttpd
+h2. Lighttpd
 
 The easiest way is to use @mod_magnet@, which makes it possible to use a Lua script to rewrite URLs. This is necessary since the regular @mod_rewrite@ is not handle to check whether a file exists or not.
 
