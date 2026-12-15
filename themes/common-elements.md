@@ -1,133 +1,138 @@
-h3. Inheritance
+# Common Theme Elements
 
-@{% extends "layouts/default.twig" %}@
+## Inheritance
+
+`{% extends "layouts/default.twig" %}`  
 Extends and inherits stuff from parent file
 
-h3. Includes
+## Includes
 
-@{% include "content/sidebar.twig" %}@
+`{% include "content/sidebar.twig" %}`  
 Include a Twig into your theme
 
-<pre><code>{% if route.action == "index" %}
+```twig
+{% if route.action == "index" %}
     {% include "content/home-sidebar.twig" %}
     {% else %}
     {% include "content/other-sidebar.twig" %}
-{% endif %}</code></pre>
+{% endif %}
+```
+
 Include a Twig that only displays on the Index or Home page.
 
-h3. Blocks
+## Blocks
 
-@{% block content %}...{% endblock %}@
+`{% block content %}...{% endblock %}`  
 Display the content of the post or page
 
-h3. Displaying Site Info
+## Displaying Site Info
 
-@$site.name@
+`$site.name`  
 Display the name of the Site
 
-@$site.description@
+`$site.description`  
 Display the description of the Site
 
-@$site.url@
+`$site.url`  
 Display the URL of the Site
 
-@$site.chyrp_url@
+`$site.chyrp_url`  
 Display the installation specific URL
 
-@$site.email@
+`$site.email`  
 Display the email of the Site
 
-h3. Displaying Content
+## Displaying Content
 
-@$post.title@
+`$post.title`  
 Display the title of the Text post
 
-@$post.name@
+`$post.name`  
 Display the name of a Link post
 
-@$post.id@
+`$post.id`  
 Display the unique ID of the post
 
-@$post.url@
+`$post.url`  
 Display the URL to the post
 
-@$post.body@
+`$post.body`  
 Display the body of the Text feather
 
-@${ post.body | read_more }@
-Display the body of the Text feather separated at the @<!--more-->@ break point
+`${ post.body | read_more }`  
+Display the body of the Text feather separated at the `<!--more-->` break point
 
-@$post.description@
+`$post.description`  
 Display the description of the Link or Audio feathers
 
-@${ post.description | read_more }@
-Display the description of the Link or Audio feathers separated at the @<!--more-->@ break point
+`${ post.description | read_more }`  
+Display the description of the Link or Audio feathers separated at the `<!--more-->` break point
 
-@$post.caption@
+`$post.caption`  
 Display the description of the Video or Photo feathers
 
-@${ post.caption | read_more }@
-Display the description of the Video or Photo feathers separated at the @<!--more-->@ break point
+`${ post.caption | read_more }`  
+Display the description of the Video or Photo feathers separated at the `<!--more-->` break point
 
-@$post.status@
+`$post.status`  
 Display the post status
 
-@$page.clean@
+`$page.clean`  
 Display the title of the page in a dirified format
 
-@$posts.prev_link@
+`$posts.prev_link`  
 Display a link to the previous paginated page
 
-@$posts.next_link@
+`$posts.next_link`  
 Display a link to the next paginated page
 
-@$post.audio_player@
+`$post.audio_player`  
 Display the audio player for Audio feather
 
-@$post.dialogue@
+`$post.dialogue`  
 Display the dialogue from the Chat feather
 
-h3. Tags
+## Tags
 
-@$tag.name@
+`$tag.name`  
 Display the tag name
 
-@$tag.popularity@
+`$tag.popularity`  
 Display the number of posts with the assigned tag
 
-@${ post.tags | join(" ") }@
+`${ post.tags | join(" ") }`  
 Display a list of tags separated by spaces
 
-h3. Users & Registration
+## Users & Registration
 
-@{% if visitor.logged_in %}...{% endif %}@
+`{% if visitor.logged_in %}...{% endif %}`  
 Display the following if the user is logged in
 
-@$post.user.login@
+`$post.user.login`  
 Display the post author username
 
-@$post.user.group.name@
+`$post.user.group.name`  
 Display the post author's group
 
-h3. Themes
+## Themes
 
-@$theme.name@
+`$theme.name`  
 Display the name of the current active theme
 
-@$theme.author.name@
+`$theme.author.name`  
 Display the name of the current theme's author
 
-@$theme.author.url@
+`$theme.author.url`  
 Display the URL of the current theme's author site
 
-h3. Defining IDs & Class Names
+## Defining IDs & Class Names
 
-"misterbrandt said:":http://chyrp.net/community/comments.php?DiscussionID=905&page=1#Comment_5522 In order to display certain tags as legal id's or class names you will need to sanitize them using the following format:
-@${ post.user.login | escape | replace("foo", "bar") }@
+[misterbrandt said:](http://chyrp.net/community/comments.php?DiscussionID=905&page=1#Comment_5522) In order to display certain tags as legal id's or class names you will need to sanitize them using the following format:  
+`${ post.user.login | escape | replace("foo", "bar") }`
 
-h3. Custom Tag Page Content
+## Custom Tag Page Content
 
-"To call custom content on a tag page:":http://chyrp.net/community/comments.php?DiscussionID=795&page=1#Item_5
+[To call custom content on a tag page:](http://chyrp.net/community/comments.php?DiscussionID=795&page=1#Item_5)
 
-# In the includes/config.yaml.php, under routes, add a value after the desired tag e.g. @freelance: tag;name=freelance;foo=true@
-# In theme/pages/tag.twig add @{% if GET.foo %}<p>Custom content goes here</p>{% endif %}@
+1. In the includes/config.yaml.php, under routes, add a value after the desired tag e.g. `freelance: tag;name=freelance;foo=true`
+1. In theme/pages/tag.twig add `{% if GET.foo %}<p>Custom content goes here</p>{% endif %}`

@@ -1,5 +1,9 @@
+# Building default.twig
+
 Lets start building the layout of your new website.
-<pre><code><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+
+```twig
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head profile="http://gmpg.org/xfn/11">
@@ -13,10 +17,12 @@ Lets start building the layout of your new website.
     $theme.javascripts
 ${ trigger.call("head") }
 </head>
-</code></pre>
+```
 
 So as you can see we start with the default code you need when building a webpage
-<pre><code><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+
+```twig
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head profile="http://gmpg.org/xfn/11">
@@ -24,15 +30,25 @@ So as you can see we start with the default code you need when building a webpag
     <title>{% block title %}$site.name{% if title %} &raquo; ${ title | escape }{% endif %}{% endblock %}</title>
     <meta name="generator" content="Chyrp" />
     <link rel="pingback" href="$site.chyrp_url/includes/xmlrpc.php" />
-    <link rel="EditURI" type="application/rsd+xml" href="$site.chyrp_url/includes/rsd.php" /></code></pre>
+    <link rel="EditURI" type="application/rsd+xml" href="$site.chyrp_url/includes/rsd.php" />
+```
 
-In the page title we want to display the site name 
-<pre><code><title>{% block title %}$site.name{% endblock %}</title></code></pre>
+In the page title we want to display the site name
+
+```twig
+<title>{% block title %}$site.name{% endblock %}</title>
+```
 
 But, because browsing the internet is dynamic we want to show where you are at the moment. To do that we add the title of the current page.
-<pre><code><title>{% block title %}$site.name{% if title %} &raquo; ${ title | escape }{% endif %}{% endblock %}</title></code></pre>
+
+```twig
+<title>{% block title %}$site.name{% if title %} &raquo; ${ title | escape }{% endif %}{% endblock %}</title>
+```
+
 Enough talking about the head. Time to give your website some body
-<pre><code><body>
+
+```twig
+<body>
   {% if visitor.group.can("add_post", "add_draft", "add_page", "view_own_draft", "view_draft", "change_settings", "toggle_extensions") %}
   <div id="controls" {% if hide_admin %} style="display: none"{% endif %}>
     <ul>
@@ -53,5 +69,7 @@ Enough talking about the head. Time to give your website some body
       <li class="close"><a class="toggle_admin" href="{% url "toggle_admin" %}">${ "Close" | translate }</a></li>
     </ul>
     <div class="clear"></div>
-  </div></code></pre>
+  </div>
+```
+
 What you just did? You've started the body of your page and added the adminbar to the top of the page.

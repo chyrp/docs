@@ -1,6 +1,9 @@
+# Feathers
+
 This is surprisingly hard to describe. As such, here's the IRC log of us bickering over what the hell to say about them. I figure this should do until we have something more typical here.
 
-<pre style="word-wrap: break-word">10:47 (hrabbit_) AlexSuraci: are you looking for a human document on how a feather works?
+```text
+10:47 (hrabbit_) AlexSuraci: are you looking for a human document on how a feather works?
 10:48 (AlexSuraci) not really how they work
 10:48 (AlexSuraci) just wtf they are
 10:48 (tnl) i'd love to read that
@@ -107,4 +110,5 @@ This is surprisingly hard to describe. As such, here's the IRC log of us bickeri
 11:29 (hrabbit_) Then people can decide the meaning for themselves
 11:29 (AlexSuraci) sounds good though
 11:29 (hrabbit_) more than they are now?
-11:29 (AlexSuraci) I'll just c&p the log</pre>
+11:29 (AlexSuraci) I'll just c&p the log
+```

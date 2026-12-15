@@ -1,42 +1,44 @@
+# Chyrp documentation
+
 Welcome to the Chyrp wiki!
 
-Please contribute in any way you can to help increase our documentation beyond the technical details provided on the "Chyrp: Docs":http://chyrp.net/docs section.
+Please contribute in any way you can to help increase our documentation beyond the technical details provided on the [Chyrp: Docs](http://chyrp.net/docs) section.
 
-* [[How to Upgrade Chyrp]]
+* [How to Upgrade Chyrp](upgrading.md)
 
-h2. Extending Chyrp
+## Extending Chyrp
 
-* [[Making Your Extension Translateable]]
-* [[Anatomy of info.yaml Files]]
-* [[Routes]]
-* [[Triggers (List)]]
-* [[Filters (List)]]
+* [Making Your Extension Translateable](extending/translating.md)
+* [Anatomy of info.yaml Files](extending/info-yaml.md)
+* [Routes](routes.md)
+* [Triggers (List)](extending/trigger-list.md)
+* [Filters (List)](extending/filter-list.md)
 
-h3. Twig
+### Twig
 
-Twig is the Chyrp templating engine, and [[Themes]] are written in Twig.
+Twig is the Chyrp templating engine, and [Themes](themes/themes.md) are written in Twig.
 
-* [[Twig Reference]]
+* [Twig Reference](themes/twig-reference.md)
 
-h3. Themes
+### Themes
 
 Themes control the way a Chyrp installation looks and behaves.
 
-* [[Themes]]
-** [[Anatomy of a Theme]]
-** [[Triggers]]
+* [Themes](themes/themes.md)
+    * [Anatomy of a Theme](themes/theme-anatomy.md)
+    * [Triggers](extending/triggers.md)
 
-h3. Feathers
+### Feathers
 
 Feathers define the creation and display logic for specific types of content (for example, you might have specialized feathers for text posts, image posts, video posts, quotes, and so on).
 
-* [[Feathers]]
-** [[Anatomy of a Feather]]
+* [Feathers](extending/feathers.md)
+    * [Anatomy of a Feather](extending/feather-anatomy.md)
 
-h3. Modules
+### Modules
 
 Modules add new functionality to Chyrp.
 
-* [[Modules]]
-** [[Module Guidelines]]
-** [[Anatomy of a Module]]
+* [Modules](extending/modules.md)
+    * [Module Guidelines](extending/module-guidelines.md)
+    * [Anatomy of a Module](extending/module-anatomy.md)

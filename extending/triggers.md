@@ -1,11 +1,13 @@
-h1. Callbacks
+# Triggers
 
-A @callback@ is simply a function called at a certain point in time, with an optional set of arguments. There is no return value.
+## Callbacks
 
-See: "Trigger->call":http://chyrp.net/docs/class/Trigger-php.html#Trigger.call and [[Triggers (List)]]
+A `callback` is simply a function called at a certain point in time, with an optional set of arguments. There is no return value.
 
-h1. Filters
+See: [Trigger->call](http://chyrp.net/docs/class/Trigger-php.html#Trigger.call) and [Triggers (List)](trigger-list.md)
 
-A @filter@ takes the @target@ for filtering as the first argument, and any additional arguments from there; the goal of a filter is to modify the target and return your modification. Modules (and in some cases, Feathers) interact with eachother (blindly); the filters stack onto eachother and produce one result.
+## Filters
 
-See: "Trigger->filter":http://chyrp.net/docs/class/Trigger-php.html#Trigger.filter
+A `filter` takes the `target` for filtering as the first argument, and any additional arguments from there; the goal of a filter is to modify the target and return your modification. Modules (and in some cases, Feathers) interact with eachother (blindly); the filters stack onto eachother and produce one result.
+
+See: [Trigger->filter](http://chyrp.net/docs/class/Trigger-php.html#Trigger.filter)
