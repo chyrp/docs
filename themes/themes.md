@@ -1,5 +1,7 @@
 # Themes
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 Themes change the visual appearance of your Chyrp installation. They use the very powerful Twig templating engine, custom-built for Chyrp.
 
 Themes can not act like Modules or Feathers by responding to Triggers, and can not execute any PHP code. They can, however, call functions from within the Twig engine.

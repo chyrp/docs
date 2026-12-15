@@ -1,5 +1,7 @@
 # Twig Reference
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 Twig is the Chyrp templating engine. It is authored by **Armin Ronacher**, who was generous enough to jump on the chance to build us a templating engine. The syntax in general is "similar to the Genshi text templates which in turn were inspired by Django which also inspired Jinja (all three of them python template engines) which inspired the Twig runtime environment."
 
 ## Twig's Purpose

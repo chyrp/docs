@@ -1,5 +1,7 @@
 # Modules
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 **Disclaimer: I'm writing this after an all-nighter so if it sounds like I was high while writing it, uh, apparently I'm really weird when I'm tired.**
 
 You'll notice that the default Chyrp install is rather vanilla. It's bland. You need [Modules](http://chyrp.net/extend/browse/modules). Go get them. Now.

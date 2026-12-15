@@ -1,5 +1,7 @@
 # Using an Alternate URL
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 Alternate URLs allow you to have Chyrp installed in its own directory, while only having the index.php and .htaccess file at your sites directory. It keeps the directory structure of your website a little cleaner - here's what it will look like:
 
 * `chyrp/`

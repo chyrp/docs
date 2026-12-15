@@ -1,9 +1,12 @@
 # Chyrp documentation
 
-Welcome to the Chyrp wiki!
+Documentation for Chyrp 2.x.
 
-Please contribute in any way you can to help increase our documentation beyond the technical details provided on the [Chyrp: Docs](http://chyrp.net/docs) section.
+These pages come from the old Chyrp wiki and are being rewritten. A page with a notice at the top hasn't been checked against current Chyrp 2.x yet.
 
+* [Terminology](terminology.md)
+* [Web servers](server-software.md)
+* [Using an alternate URL](alternate-url.md)
 * [How to Upgrade Chyrp](upgrading.md)
 
 ## Extending Chyrp
@@ -19,6 +22,8 @@ Please contribute in any way you can to help increase our documentation beyond t
 Twig is the Chyrp templating engine, and [Themes](themes/themes.md) are written in Twig.
 
 * [Twig Reference](themes/twig-reference.md)
+* [Common theme elements](themes/common-elements.md)
+* [Building default.twig](themes/default-twig.md)
 
 ### Themes
 

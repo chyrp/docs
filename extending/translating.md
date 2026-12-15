@@ -1,5 +1,7 @@
 # Making Your Extension Translateable
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 In Chyrp's git repository, there is a humble Ruby file called `gettext.rb`. What this file does is scan a directory recursively and give you the resulting contents for a `.pot` file. With this handy script, there is no reason that you should not make your extension translateable. Generating the .pot file and keeping it up to date is the only hard part of translating software, and this little guy does it for you.
 
 It will catch all of the following occurences anywhere in the directory you told it to start at (assuming you passed `--domain=mymodule`):

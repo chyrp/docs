@@ -1,5 +1,7 @@
 # Terminology
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 * Extension: An umbrella term referring to [Feathers](extending/feathers.md), [Modules](extending/modules.md), [Themes](themes/themes.md), and translations.
 * [Modules](extending/modules.md): Packages that extend the functionality of your Chyrp install.
 * [Feathers](extending/feathers.md): Extensions that allow you to add unique types of content to your website, allowing you to add it easier and have its posts themed uniquely.

@@ -1,5 +1,8 @@
 # Other Server Software
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+> Use the server settings under [Requirements](https://github.com/chyrp/chyrp#requirements) in the Chyrp README instead. They also stop uploaded files from running as scripts, which the examples below don't.
+
 Chyrp works almost perfectly on any server as long as it can execute .PHP files. The only catch is `.htaccess`/`mod_rewrite` support provided by Apache, but the extend of Chyrp's requirement of that ends with redirecting requests that do not point to a file to Chyrp's `index.php`. Below are the respective configurations for other servers on how to accomplish this (if you have another, please add it!).
 
 ## Nginx

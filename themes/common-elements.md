@@ -1,5 +1,7 @@
 # Common Theme Elements
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 ## Inheritance
 
 `{% extends "layouts/default.twig" %}`  

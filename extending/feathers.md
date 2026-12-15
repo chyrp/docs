@@ -1,5 +1,7 @@
 # Feathers
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 This is surprisingly hard to describe. As such, here's the IRC log of us bickering over what the hell to say about them. I figure this should do until we have something more typical here.
 
 ```text

@@ -1,5 +1,7 @@
 # Routes
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 (originally from http://chyrp.net/community/comments.php?DiscussionID=871)
 
 Routes are what determine what you want to do or where you want to go with the given URL. It's their job to parse the URL, and figure out what to do from there, by trying things that "look like" the URL should go there. For example, viewing a post by http://example.com/my-post, which looks like viewing a basic action like http://example.com/drafts. It will attempt to run the "view post" action first, and if that fails it'll just keep going until 1) one works or 2) it throws a 404.

@@ -1,5 +1,7 @@
 # Building default.twig
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 Lets start building the layout of your new website.
 
 ```twig

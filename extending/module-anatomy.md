@@ -1,5 +1,7 @@
 # Anatomy of a Module
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 ```php
 class CamelizedFolderName extends Modules { # Camelization accepts foo-bar and foo_bar
 	public function this_is_a_callback($arg) {

@@ -1,5 +1,7 @@
 # Anatomy of info.yaml Files
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 For a general overview of YAML syntax, head over to [YAML.org](http://www.yaml.org/) or the [Wikipedia page](http://en.wikipedia.org/wiki/YAML). It should be fairly intuitive, however.
 
 ## Modules

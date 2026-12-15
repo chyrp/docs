@@ -1,5 +1,7 @@
 # Anatomy of a Feather
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 It'll be easier to just paste the entire source of the Text feather. Here you go:
 
 ```php

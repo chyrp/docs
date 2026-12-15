@@ -1,5 +1,7 @@
 # Triggers (List)
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 ## Trigger List
 
 [Triggers](triggers.md) - more specifically, in our case, the `callbacks` triggers - are the bread and butter of an extension. As such, a comprehensive reference of all possible `callbacks` is a boon for any developer.

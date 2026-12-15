@@ -1,5 +1,8 @@
 # How to Upgrade Chyrp
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+> Chyrp no longer updates itself. Follow [Upgrading](https://github.com/chyrp/chyrp#upgrading) in the Chyrp README instead.
+
 ## How to upgrade
 
 ### Automatic

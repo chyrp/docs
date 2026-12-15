@@ -1,5 +1,7 @@
 # Filters (List)
 
+> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+
 ## Filters
 
 `Filters` are a particularly useful form of [Triggers](triggers.md); they're used mostly to modify - or filter - a given object (i.e.: the current post object).
