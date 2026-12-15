@@ -1,55 +1,86 @@
 # Anatomy of info.yaml Files
 
-> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
-
-For a general overview of YAML syntax, head over to [YAML.org](http://www.yaml.org/) or the [Wikipedia page](http://en.wikipedia.org/wiki/YAML). It should be fairly intuitive, however.
-
-## Modules
+Every module, feather and theme has an `info.yaml` in its folder. Chyrp shows it on the Extend pages and uses some of it when the extension is enabled.
 
 ```yaml
-name: My Module
-url: http://example.com/
-version: 2.0.1
-description: Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
+name: Reading List
+url: https://example.com/reading-list/
+version: 1.0.0
+description: Keeps a list of books and shows it at <code>/books/</code>.
 author:
-  name: Testy McTesticles
-  url: http://mysite.com/
+  name: Your Name
+  url: https://example.com/
+help: reading_list
+depends:
+  - tags
 conflicts:
-  - his_module
+  - other_list
+uploader: true
 notifications:
-  - This is shown when they enable my module.
-  - So is this.
-confirm: Do you want to delete all the whatnot that My Module created?
+  - Choose which groups can manage books under Manage, Groups.
+confirm: Do you want to delete all the books?
 ```
 
-`notifications`, `conflicts`, and `confirm` are all optional. `conflicts` is a list of modules (based on their folder name) that this module conflicts with. A red line will be drawn between them at the Extend > Modules page to indicate that they conflict.
+## Keys for all extensions
 
-## Feathers
+| Key | What it's for |
+| --- | --- |
+| `name` | The extension's name. |
+| `url` | The extension's website. Its name links there. |
+| `version` | The version. |
+| `author` | Who made it, with a `name` and a `url`. |
+| `description` | What it does, in a sentence or two. HTML works. For modules and feathers, tags inside `<code>` and `<pre>` are shown as text. Not shown for themes. |
+| `notifications` | A list of messages to show when the extension is enabled, or when the theme is chosen. Always write it as a list, even with one message. |
 
-```yaml
-name: Snufflupugus
-url: http://thismustbeanimportantfeathertohaveitsownwebsite.com/
-version: 2.0.1
-description: Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
-author:
-  name: Testy McTesticles
-  url: http://mysite.com/
-notifications:
-  - This is shown when they enable my feather.
-  - So is this.
-confirm: Do you want to delete all the whatnot that My Feather has created?
-plural: snufflupugii
+## Keys for modules and feathers
+
+| Key | What it's for |
+| --- | --- |
+| `confirm` | A question to ask when someone drags the extension to Disabled. The answer is passed to `__uninstall()`. See [Enabling and disabling](module-anatomy.md#enabling-and-disabling). |
+| `help` | Adds a help icon on the Extend page. The value is an ID: `help: reading_list` runs the trigger `help_reading_list`, which returns the title and text to show. Triggers only reach enabled extensions, so the help is empty until then. See [Help](feather-anatomy.md#help). |
+| `uploader` | `true` if the extension stores uploads. When it's enabled, Chyrp checks that the uploads folder exists and can be written to, and shows a message if not. |
+
+## Keys for modules
+
+| Key | What it's for |
+| --- | --- |
+| `conflicts` | A list of modules that this one doesn't work with, by folder name. The Modules page joins them with a red line. It doesn't stop anyone from enabling both. |
+| `depends` | A list of modules that this one needs, by folder name. The Modules page lists the missing ones and doesn't let people enable the module until they are enabled. |
+
+`depends` is only checked on that page. Someone can disable the other module later, so also check in your code before you use it:
+
+```php
+if (module_enabled('tags'))
+    $tags = $post->tags;
 ```
 
-`notifications`, `confirm`, and `plural` are all optional. `plural` is the plural form of the name of the feather, if the [`pluralize()`](http://chyrp.net/docs/helpers-php.html#pluralize) function gets it wrong. For example, the plural of a feather named "audio" is still "audio".
+## Keys for feathers
 
-## Themes
+| Key | What it's for |
+| --- | --- |
+| `disable_ajax_edit` | `true` makes the edit links of the feather's posts open the Edit page instead of a form on the site. Use it if your feather needs something that the form on the site doesn't support. |
 
-```yaml
-name: Chyrp Theme
-url: http://foobar.com/
-version: 1.0
-author:
-  name: Testy McTesticles
-  url: http://mysite.com/
-```
+## Keys for themes
+
+| Key | What it's for |
+| --- | --- |
+| `type` | The content type of the theme's pages. `text/html` if you leave it out. |
+
+Themes can have keys of their own. Their templates read them from `theme`: `color: green` becomes `$theme.color`.
+
+A theme's picture isn't in `info.yaml`. It's the file `screenshot.png` in the theme's folder. Themes for the admin area, in `admin/themes/`, use the same keys, apart from `type`.
+
+## Keys in your code
+
+In a module or feather, every key is a property of the object, including keys you make up: `$this->version`, `$this->author['name']`. They're there in `__init()` and in triggers, but not in `__construct()`. Text is already translated.
+
+## Writing YAML
+
+- Indent with spaces, not tabs.
+- Put a value in quotes if it contains a colon followed by a space: `description: 'Two lists: books and films.'`. Inside single quotes, write an apostrophe twice.
+- Put versions with two numbers in quotes. Without them, `version: 2.0` is read as a number and shown as 2. `2.0.1` is fine as it is.
+- `true`, `false`, `yes` and `no` without quotes are read as true and false.
+
+[yaml.org](https://yaml.org/) describes the whole format. Chyrp uses an older version of it, so keep to simple keys, lists and text.
+
+The text in `name`, `description`, `notifications` and `confirm` can be [translated](translating.md).
