@@ -14,7 +14,7 @@ These pages come from the old Chyrp wiki and are being rewritten. A page with a 
 * [Triggers](extending/triggers.md)
     * [Trigger List](extending/trigger-list.md)
     * [Filter List](extending/filter-list.md)
-* [Making Your Extension Translateable](extending/translating.md)
+* [Making an Extension Translatable](extending/translating.md)
 * [Anatomy of info.yaml Files](extending/info-yaml.md)
 * [Routes](routes.md)
 

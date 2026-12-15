@@ -1,32 +1,81 @@
-# Making Your Extension Translateable
+# Making an Extension Translatable
 
-> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+Chyrp uses [gettext](https://www.gnu.org/software/gettext/) for translations. You write the text in English and wrap it in a function. Translators get a list of those texts, the `.pot` file, and make a `.mo` file for their language.
 
-In Chyrp's git repository, there is a humble Ruby file called `gettext.rb`. What this file does is scan a directory recursively and give you the resulting contents for a `.pot` file. With this handy script, there is no reason that you should not make your extension translateable. Generating the .pot file and keeping it up to date is the only hard part of translating software, and this little guy does it for you.
+## Marking text
 
-It will catch all of the following occurences anywhere in the directory you told it to start at (assuming you passed `--domain=mymodule`):
+Every module and feather has its own list of translations, called a domain. Its name is the folder name. Pass it as the last argument, or Chyrp looks the text up in its own translations.
 
-* `<?php echo __("Foo", "mymodule"); ?>`
-* `<?php echo _f("Foo %s bar", array($buzz), "mymodule"); ?>`
-* `<?php echo _p("%s foo", "%s foos", array($number), "mymodule"); ?>`
-* `${ "Foo" | translate("mymodule") }`
-* `${ "Foo %s" | translate("mymodule") | format(bar) }`
-* `${ "%s foo" | translate_plural("%s foos", number, "mymodule") | format(number) }`
+In PHP, for a module in `modules/reading_list/`:
 
-As well as the "name", "description", "plural", "notifications", and "confirm" entries in your info.yaml file.
+```php
+echo __('Books', 'reading_list');
+echo _f('Added by %s', array($name), 'reading_list');
+echo sprintf(_p('%d book', '%d books', $count, 'reading_list'), $count);
+```
 
-Here's the help info for `gettext.rb`:
+- `__()` translates a text.
+- `_f()` translates it and fills in the values from the array, like `sprintf()`.
+- `_p()` picks the singular or the plural for the number. It doesn't fill in the number, so pass the result to `sprintf()`.
+
+In Twig:
+
+```twig
+${ "Books" | translate("reading_list") }
+${ "Added by %s" | translate("reading_list") | format(name) }
+${ "%d book" | translate_plural("%d books", count, "reading_list") | format(count) }
+```
+
+For text that Chyrp itself already has, such as "Update" or "Access Denied", leave the domain out in PHP and in admin templates, and Chyrp's own translation is used.
+
+These are translated without a function:
+
+- `name`, `description`, `notifications` and `confirm` in `info.yaml`
+- the names of permissions, as in `Group::add_permission('manage_books', 'Manage Books')`
+
+Translations don't escape anything. Escape the values you fill in, as everywhere else: `_f('Added by %s', array(fix($name, true)), 'reading_list')`.
+
+### Themes
+
+In a theme's templates, leave the domain out: `${ "Archives" | translate }`. In its PHP files, use the domain `theme`: `__('Archives', 'theme')`.
+
+## Making the .pot file
+
+Chyrp has a tool that collects the texts, `tools/gettext.php`. It isn't in the release download, only in [Chyrp's GitHub repository](https://github.com/chyrp/chyrp). Clone that, put your extension in its folder there, and run this in Chyrp's main folder:
 
 ```text
-Usage: gettext.rb [directory] [OPTIONS]
-Scans [directory] recursively for various forms of Gettext translations and outputs to a .po file.
-
-        --project=[val]              The name of the project the .pot file is for.
-        --maintainer=[val]           The maintainer of the .pot file. (Firstname Lastname <foo@bar.com>)
-        --domain=[val]               Domain to scan for translations.
-        --msgstr=[val]               Message string to translate all found translations to. Useful for debugging.
-        --exclude=[val1,val2]        A list of directories to exclude from the scan.
-        --keys=[val1,val2]           A list of YAML keys for which to generate translations.
-
-    -h, --help                       Show this help message.
+mkdir -p modules/reading_list/locale
+php tools/gettext.php ./modules/reading_list/ --domain=reading_list --project="Reading List 1.0.0" --maintainer="Your Name <you@example.com>" > modules/reading_list/locale/en_US.pot
 ```
+
+Run it again whenever the texts change.
+
+| Option | What it does |
+| --- | --- |
+| `--domain=NAME` | The domain to collect: the folder name of a module or feather, or `theme`. |
+| `--project=NAME` | The project's name for the top of the file. Chyrp and its version if you leave it out. |
+| `--maintainer=TEXT` | Who looks after the file, as `Name <email>`. |
+| `--exclude=a,b` | Files and folders to skip, directly inside the folder. |
+| `--keys=a,b` | The keys to collect from `info.yaml`. |
+| `--msgstr=TEXT` | Fills in every translation with this text. A `.mo` file made from that shows you which texts you forgot to mark. |
+
+`composer run gettext` updates the `.pot` files of Chyrp and of every extension in the folder that has a `locale/` folder.
+
+The tool reads one line at a time and doesn't run any code, so:
+
+- Keep each call on one line, up to and including the domain.
+- Write the text and the domain as plain strings. It can't see what's in a variable.
+
+## Making a translation
+
+A translator opens the `.pot` file in an editor such as [Poedit](https://poedit.net/) and saves the translation as a `.po` and a `.mo` file. Chyrp reads the `.mo` file.
+
+Name it after the language code, such as `de_DE.mo`, and put it in the extension's `locale/` folder:
+
+```text
+modules/reading_list/locale/de_DE.mo
+feathers/review/locale/de_DE.mo
+themes/your_theme/locale/de_DE.mo
+```
+
+The name has to be exactly the same as that of Chyrp's own translation in `includes/locale/`. The language menu under Settings lists the files there, so an extension's translation is only used if Chyrp has one for the same language. The download comes without any translations; texts without one are shown in English.
