@@ -1,49 +1,180 @@
-# Filters (List)
+# Filter List
 
-> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
+These are the filters that Chyrp 2.11.1 runs. [Triggers](triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
 
-## Filters
+The first argument is the value to change. Parts in braces are filled in while Chyrp runs: `{model}_grab` is `post_grab` for posts. The files are in [Chyrp's repository](https://github.com/chyrp/chyrp).
 
-`Filters` are a particularly useful form of [Triggers](triggers.md); they're used mostly to modify - or filter - a given object (i.e.: the current post object).
+## Text
 
-Here's what I hope is a comprehensive list of filters with their locations, targets and definitions.
+Filters with two names run one after the other, the general one first. Respond to `markup_text` to change posts, pages and comments, or to one of the others to change only those.
 
-| Filter | Definition | Used in | Targets |
-| --- | --- | --- | --- |
-| Admin Determine Action | `admin_determine_action()` | [Admin.php:90](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID90) | `$route->action` |
-| Admin Subnav | `admin_subnav()` | [Admin.php:2164](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID2164) | `$subnav` |
-| Bookmarklet Submit Options | `bookmarklet_submit_options()` | [Post.php:210](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID210) | `$options` |
-| Bookmarklet Submit Values | `bookmarklet_submit_values()` | [Post.php:209](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID209) | `$values` |
-| Excerpt | `excerpt(Post $post)` | [Post.php:559](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID559) | `$excerpt` |
-| Export | `export()` | [Admin.php:1015](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID1015) | `$exports` |
-| Extend Nav | `extend_nav()` | [Admin.php:2153](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID2153) | `$subnav["extend"]` |
-| Feed Content | `feed_content(Post $post)` | [Post.php:576](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID576) | `$feed_content` |
-| Feed Url | `feed_url(Post $post)` | [feed.php:33](http://github.com/vito/chyrp/tree/master/includes/feed.php#LID33) | `$url` |
-| Filter Post | `filter_post()` | [Post.php:636](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID636) | `Post $this` |
-| Flash Message | `flash_message($redirect_to)` | [Flash.php:63](http://github.com/vito/chyrp/tree/master/includes/class/Flash.php#LID63) | `$message` |
-| Flash Notice Message | `flash_notice_message($redirect_to)` | [Flash.php:80](http://github.com/vito/chyrp/tree/master/includes/class/Flash.php#LID80) | `$message` |
-| Flash Warning Message | `flash_warning_message($redirect_to)` | [Flash.php:100](http://github.com/vito/chyrp/tree/master/includes/class/Flash.php#LID100) | `$message` |
-| Group | `group()` | [Group.php:30](http://github.com/vito/chyrp/tree/master/includes/model/Group.php#LID30) | `Group $this` |
-| Keyword Search | `keyword_search($query, $plain)` | [helpers.php:1381](http://github.com/vito/chyrp/tree/master/includes/helpers.php#LID1381) | `$keywords` |
-| Link Regexp | `link_regexp()` | [helpers.php:623](http://github.com/vito/chyrp/tree/master/includes/helpers.php#LID623) | `$regexp` |
-| Manage Nav | `manage_nav()` | [Admin.php:2116](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID2116) | `$subnav["manage"]` |
-| Nav Selected | `nav_selected()` | [Admin.php:2266](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID2266) | `$this->context["selected"]` |
-| Page | `page()` | [Page.php:40](http://github.com/vito/chyrp/tree/master/includes/model/Page.php#LID40) | `Page $this` |
-| Page Export Url | `page_export_url(Page $page)` | [Admin.php:955](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID955) | `$url` |
-| Pages Export | `pages_export(Page $page)` | [Admin.php:970](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID970) | `$pages_atom` |
-| Parse Urls | `parse_urls()` | [Route.php:144](http://github.com/vito/chyrp/tree/master/includes/class/Route.php#LID144) | `$urls` |
-| Post | `post()` | [Post.php:93](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID93) | `Post $this` |
-| Post Export Url | `post_export_url(Post $post)` | [Admin.php:893](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID893) | `$url` |
-| Post Url Token | `post_url_token()` | [Post.php:692](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID692) | `$tokens` |
-| Posts Export | `posts_export(Post $post)` | [Admin.php:912](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID912) | `$posts_atom` |
-| Scripts | `scripts()` | [Theme.php:241](http://github.com/vito/chyrp/tree/master/includes/class/Theme.php#LID241) | `$javascripts` |
-| Send Mail | `send_mail()` | [helpers.php:1577](http://github.com/vito/chyrp/tree/master/includes/helpers.php#LID1577) | `$function` |
-| Settings Nav | `settings_nav()` | [Admin.php:2143](http://github.com/vito/chyrp/tree/master/includes/controller/Admin.php#LID2143) | `$subnav["settings"]` |
-| Stylesheets | `stylesheets()` | [Theme.php:179](http://github.com/vito/chyrp/tree/master/includes/class/Theme.php#LID179) | `$stylesheets` |
-| Title | `title(Post $post)` | [Post.php:542](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID542) | `$title` |
-| Title From Excerpt | `title_from_excerpt()` | [Post.php:517](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID517) | `$excerpt` |
-| Url Code | `url_code()` | [Main.php:222](http://github.com/vito/chyrp/tree/master/includes/controller/Main.php#LID222) | `Post::$url_attrs` |
-| Url Vals | `url_vals(Post $this)` | [Post.php:497](http://github.com/vito/chyrp/tree/master/includes/model/Post.php#LID497) | `$vals` |
-| User | `user()` | [User.php:24](http://github.com/vito/chyrp/tree/master/includes/model/User.php#LID24) | `User $this` |
-| Visitor | `visitor()` | [common.php:285](http://github.com/vito/chyrp/tree/master/includes/common.php#LID285) | `$visitor` |
-| Xmlrpc Methods | `xmlrpc_methods()` | [xmlrpc.php:43](http://github.com/vito/chyrp/tree/master/includes/xmlrpc.php#LID43) | `$methods` |
+| Filter | What it changes | File |
+| --- | --- | --- |
+| `markup_text($text, $object)` | The text of posts, pages and comments. `$object` is the `Post` or `Page`. For comments there is no second argument, so make yours optional. | `includes/model/Post.php`, `includes/model/Page.php`, `modules/comments/model.Comment.php` |
+| `markup_post_text($text, $post)` | The text of posts. | `includes/model/Post.php` |
+| `markup_page_text($text, $page)` | The text of pages. | `includes/model/Page.php` |
+| `markup_comment_text($text)` | The text of comments. | `modules/comments/model.Comment.php` |
+| `markup_title($title, $object)` | The titles of posts and pages. | `includes/model/Post.php`, `includes/model/Page.php` |
+| `markup_post_title($title, $post)` | The titles of posts. | `includes/model/Post.php` |
+| `markup_page_title($title, $page)` | The titles of pages. | `includes/model/Page.php` |
+| `preview_{feather}($content, $field, $feather)` | The text of a field in the preview on the Write page, for one feather. | `includes/ajax.php` |
+| `preview($content, $field, $feather)` | The same for all of them, after the one above. | `includes/ajax.php` |
+
+For posts, it's the feather that decides which of these a field goes through, with [`setFilter()`](feather-anatomy.md#filters). The ones that come with Chyrp use the names above, and other feathers may use others.
+
+## Posts
+
+| Filter | What it changes | File |
+| --- | --- | --- |
+| `post($post)` | Each post that's loaded, before its text is filtered. | `includes/model/Post.php` |
+| `filter_post($post)` | Each post whose text is about to be filtered, after `post`. | `includes/model/Post.php` |
+| `before_add_post($values)` | The columns of a new post. | `includes/model/Post.php` |
+| `before_update_post($values)` | The columns of a post that's being changed. | `includes/model/Post.php` |
+| `title($title, $post)` | The title that the feather returns. | `includes/model/Post.php` |
+| `excerpt($excerpt, $post)` | The excerpt that the feather returns. | `includes/model/Post.php` |
+| `title_from_excerpt($excerpt)` | The excerpt that a title is made from. | `includes/model/Post.php` |
+| `feed_content($content, $post)` | The content for the feed. | `includes/model/Post.php` |
+| `feed_url($url, $post)` | The address that a feed entry links to. | `includes/pages/feed.php` |
+| `bookmarklet_submit_values($values)` | The feather's values for a new post from the bookmarklet. | `includes/model/Post.php` |
+| `bookmarklet_submit_options($options)` | The option values for a new post from the bookmarklet. | `includes/model/Post.php` |
+
+## Writing and editing posts
+
+| Filter | What it changes | File |
+| --- | --- | --- |
+| `write_post_options($options)` | The options in the form for a new post. | `includes/controller/Admin.php` |
+| `edit_post_options($options, $post)` | The options in the form for an existing post. | `includes/controller/Admin.php`, `includes/ajax.php` |
+| `post_options($options, $post)` | The options in both. For a new post there is no second argument. | `includes/controller/Admin.php`, `includes/ajax.php` |
+
+[Extra options](feather-anatomy.md#extra-options) shows what an option looks like.
+
+## Pages, users and groups
+
+| Filter | What it changes | File |
+| --- | --- | --- |
+| `page($page)` | Each page that's loaded, before its text is filtered. | `includes/model/Page.php` |
+| `filter_page($page)` | Each page, after its text is filtered. | `includes/model/Page.php` |
+| `before_add_page($values)` | The columns of a new page. | `includes/model/Page.php` |
+| `before_update_page($values)` | The columns of a page that's being changed. | `includes/model/Page.php` |
+| `user($user)` | Each user that's loaded. | `includes/model/User.php` |
+| `before_add_user($values)` | The columns of a new user. | `includes/model/User.php` |
+| `before_update_user($values)` | The columns of a user that's being changed. | `includes/model/User.php` |
+| `visitor($visitor)` | The current visitor, at the start of each request. | `includes/common.php` |
+| `group($group)` | Each group that's loaded. | `includes/model/Group.php` |
+| `before_group_add_name($name)` | The name of a new group. | `includes/model/Group.php` |
+| `before_group_add_permissions($permissions)` | The permission IDs of a new group. | `includes/model/Group.php` |
+| `before_group_update_name($name)` | The name of a group that's being changed. | `includes/model/Group.php` |
+| `before_group_update_permissions($permissions)` | The permission IDs of a group that's being changed. | `includes/model/Group.php` |
+
+## Models
+
+These work for every [model](module-anatomy.md#the-model): posts, pages, users, groups and those of modules. They're in `includes/class/Model.php`.
+
+| Filter | What it changes |
+| --- | --- |
+| `{model}_grab($options)` | The options for loading one, such as `post_grab`. |
+| `{models}_get($options)` | The options for finding several, such as `posts_get`. |
+| `{model}_{attribute}_attr($value, $object)` | The value of an attribute that the object doesn't have itself. With `post_mood_attr`, `$post->mood` works. Return `false` if there's no value. |
+
+The options have the keys `select`, `from`, `left_join`, `where`, `params`, `group` and `order`, and for `{models}_get` also `limit`.
+
+For the last one, Chyrp writes the class name with a capital: `Post_mood_attr`. That doesn't matter for a module's method, but write it that way in `addAlias()`, `setPriority()` and `respondTo()`.
+
+## Addresses and search
+
+| Filter | What it changes | File |
+| --- | --- | --- |
+| `parse_urls($urls)` | How clean addresses are turned into ones with `?action=`, on sites without clean URLs. Each key is a regular expression and each value the replacement. | `includes/class/Route.php` |
+| `url_code($codes)` | The parts that a post's address can be made of, such as `(year)`, with a regular expression for each. | `includes/controller/Main.php` |
+| `url_vals($values, $post)` | The values for those parts, in the same order, when a post's address is made. | `includes/model/Post.php` |
+| `post_url_token($tokens)` | How a part that Chyrp doesn't know finds its post. `$tokens` is a list of the conditions, their parameters and the part's name. Set the name to `null` once you've added a condition for it. | `includes/model/Post.php` |
+| `keyword_search($keywords, $query, $plain)` | What a search looks for. `$keywords` is a list of the conditions and their parameters. | `includes/helpers/content.php` |
+| `link_regexp($regexp)` | The regular expression that finds links in a text. | `includes/helpers/http.php` |
+
+## Pages of the site
+
+| Filter | What it changes | File |
+| --- | --- | --- |
+| `main_context($context)` | The variables for every template of the site. | `includes/controller/Main.php` |
+| `main_context_{template}($context)` | The variables for one template, after `main_context`. Slashes become underscores: `main_context_pages_index`. | `includes/controller/Main.php` |
+| `stylesheets($urls)` | The addresses of stylesheets to add. | `includes/class/Theme.php` |
+| `scripts($urls)` | The addresses of scripts to load. | `includes/class/Theme.php` |
+| `links($links)` | The `<link>` tags for feeds. Each is an array with `href` and optionally `rel`, `title` and `type`. | `includes/class/Theme.php` |
+
+## Admin area
+
+These are in `includes/controller/Admin.php`. `{section}` is `write`, `manage`, `settings` or `extend`, the four tabs.
+
+| Filter | What it changes |
+| --- | --- |
+| `admin_context($context)` | The variables for every admin template. |
+| `admin_context_{action}($context)` | The variables for one admin page, after `admin_context`. |
+| `write_nav($navs)` | The links under Write. |
+| `admin_write_nav($navs)` | The same, before `write_nav`. |
+| `manage_nav($navs)` | The links under Manage. |
+| `settings_nav($navs)` | The links under Settings. |
+| `extend_nav($navs)` | The links under Extend. |
+| `{section}_nav_pages($actions)` | The actions that show the links of this tab. |
+| `{section}_pages($actions)` | The actions that mark this tab as the current one. |
+| `{section}_nav_show($possibilities)` | Whether the tab is shown. It's a list of `true` and `false`, and one `true` is enough. |
+| `admin_subnav($subnav)` | The links of all tabs together, after all the filters above for links. |
+| `admin_determine_action($action)` | The action for an admin address that doesn't name one. |
+| `nav_selected($selected)` | The variable `selected` for admin templates. The default admin theme doesn't use it. |
+
+`$navs` has the action as the key and an array as the value, with `title` and, if you need them, `show` (whether the visitor sees the link) and `selected` (a list of other actions that mark it as the current one).
+
+Chyrp already knows which tab actions such as `manage_books`, `edit_book`, `delete_book` and `book_settings` belong to. Use `{section}_nav_pages` and `{section}_pages` for other names.
+
+## Messages and e-mail
+
+| Filter | What it changes | File |
+| --- | --- | --- |
+| `flash_message($message, $redirect_to)` | A neutral message for the next page. | `includes/class/Flash.php` |
+| `flash_notice_message($message, $redirect_to)` | A message that something worked. | `includes/class/Flash.php` |
+| `flash_warning_message($message, $redirect_to)` | A message that something went wrong. | `includes/class/Flash.php` |
+| `send_mail($function)` | The name of the function that sends e-mail. It gets the same arguments as PHP's `mail()`. | `includes/helpers/http.php` |
+
+## Importing and exporting
+
+These are in `includes/controller/Admin.php`.
+
+| Filter | What it changes |
+| --- | --- |
+| `export($exports)` | The files in an export, as `name => contents`. |
+| `posts_export($atom, $post)` | The XML of the posts in an export, at the end of each post's entry. |
+| `pages_export($atom, $page)` | The XML of the pages in an export, at the end of each page's entry. |
+| `post_export_url($url, $post)` | A post's address in an export. |
+| `page_export_url($url, $page)` | A page's address in an export. |
+| `import_wordpress_post_{format}($data, $item)` | The values for a post from WordPress that has a post format, such as `import_wordpress_post_quote`. `$item` is the item from the file. |
+
+Escape what you add to the XML with `fix()`.
+
+## XML-RPC
+
+These are in `includes/xmlrpc.php` and are used by blogging programs.
+
+| Filter | What it changes |
+| --- | --- |
+| `xmlrpc_methods($methods)` | The methods that programs can call, as `name => function`. |
+| `metaWeblog_getPost($struct, $post)` | What programs are told about a post. |
+| `metaWeblog_getCategories($categories)` | The list of categories. |
+| `mt_getCategoryList($categories)` | The list of categories, for programs that use the Movable Type methods. |
+| `mt_getPostCategories($categories, $post)` | The categories of a post. |
+| `metaWeblog_newMediaObject($url, $path)` | The address of a file that a program uploaded. `$path` is where the file is on the server. |
+
+## Modules that come with Chyrp
+
+These only run if the module is enabled.
+
+| Filter | What it changes | File in `modules/` |
+| --- | --- | --- |
+| `comment($comment)` | Each comment that's loaded, before its text is filtered. | `comments/model.Comment.php` |
+| `filter_comment($comment)` | Each comment, after its text is filtered. | `comments/model.Comment.php` |
+| `comments_process($comments)` | The comments that a search for comments found. | `comments/model.Comment.php` |
+| `cacher_regenerate_triggers($triggers)` | The names of the triggers that clear the whole cache. | `cacher/cacher.php` |
+| `cacher_regenerate_posts_triggers($triggers)` | The names of the triggers that clear the cached page of one post. Their first argument needs a `post()` method that returns the post. | `cacher/cacher.php` |
+| `sitemap_urls($entries)` | The addresses in the sitemap. Each is an array with `loc` and optionally `lastmod`. | `sitemap/sitemap.php` |
+
+## Filters in templates
+
+When a template uses a filter that Twig doesn't have, Chyrp runs the trigger with that name. The theme decides which. Stardust uses `read_more`, which the Read More module responds to, and `markup_post_text` and `markup_text` for the source of a quote.
