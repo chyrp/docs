@@ -76,7 +76,7 @@ Other themes may not have all of these.
 | --- | --- | --- |
 | `head()` | At the end of `<head>`. | `layouts/default.twig` |
 | `sidebar()` | In the sidebar. | `content/sidebar.twig` |
-| `contact_link()` | Where the link to the contact form goes. The Contact module prints it; pass a form's name to link to another of its [forms](filter-list.md#contact). | `layouts/default.twig` |
+| `contact_link()` | Where the link to the contact form goes. The Contact module prints it, from the next version of Chyrp; pass a form's name to link to another of its [forms](filter-list.md#contact). | `layouts/default.twig` |
 | `end_content()` | At the end of the page, before `</body>`. | `layouts/default.twig` |
 | `user_register()` | In the registration form. | `forms/user/register.twig` |
 | `user_controls()` | In the form where people change their own account. | `forms/user/controls.twig` |
@@ -116,7 +116,7 @@ These are all in `admin/themes/default/`.
 | `edit_page_options($page)` | In the options of an existing page. | `partials/page_fields.twig` |
 | `new_user_fields()` | In the form for a new user. | `pages/new_user.twig` |
 | `edit_user_fields($user)` | In the form for an existing user. | `pages/edit_user.twig` |
-| `delete_user_form($user)` | In the form that confirms deleting a user. | `pages/delete_user.twig` |
+| `delete_user_form($user)` | In the form that confirms deleting a user. Chyrp passes the user from the next version on. | `pages/delete_user.twig` |
 | `manage_posts_column_header()` | In the table's header on Manage Posts. Print a `<th>`. | `pages/manage_posts.twig` |
 | `manage_posts_column($post)` | In each row on Manage Posts. Print a `<td>`. | `pages/manage_posts.twig` |
 | `manage_pages_column_header()` | The same for pages. | `pages/manage_pages.twig` |
@@ -189,6 +189,8 @@ These only run if the module is enabled.
 Categorize also calls `manage_comments_column_header()` on its own page, in `modules/categorize/pages/admin/manage_category.twig`, but has no matching trigger for the rows. Check `Route::current()->action` if your column shouldn't be there.
 
 ### Contact
+
+The Contact module comes with the next version of Chyrp.
 
 | Trigger | When it runs | File in `modules/contact/` |
 | --- | --- | --- |
