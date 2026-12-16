@@ -118,7 +118,7 @@ These are in `includes/controller/Admin.php`. `{section}` is `write`, `manage`, 
 | `{section}_pages($actions)` | The actions that mark this tab as the current one. |
 | `{section}_nav_show($possibilities)` | Whether the tab is shown. It's a list of `true` and `false`, and one `true` is enough. |
 | `admin_subnav($subnav)` | The links of all tabs together, after all the filters above for links. |
-| `admin_determine_action($action)` | The action for an admin address that doesn't name one. |
+| `admin_determine_action($action)` | The action of an admin page. Since Chyrp 2.15.0 it also gets the name of a tab, such as `manage`, if none of core's pages in it is open to the visitor. Return the action of the page that the tab should open. |
 | `nav_selected($selected)` | The variable `selected` for admin templates. The default admin theme doesn't use it. |
 
 `$navs` has the action as the key and an array as the value, with `title` and, if you need them, `show` (whether the visitor sees the link) and `selected` (a list of other actions that mark it as the current one).

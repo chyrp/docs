@@ -439,7 +439,7 @@ Route::current()->add('book/(id)/', 'book');
 {% endblock %}
 ```
 
-`manage_nav` adds the link under Manage, and `manage_nav_show` makes the Manage tab appear for people who can't manage anything else.
+`manage_nav` adds the link under Manage, and `manage_nav_show` makes the Manage tab appear for people who can't manage anything else. Since Chyrp 2.15.0, the tab then opens the first of these links that they may use, which is what `show` says.
 
 Adding and deleting are separate actions, `admin_add_book` and `admin_delete_book`. Each checks the permission and the key itself. A link that changes something carries the key in its address, and the action checks it with `valid_key($_GET)`.
 

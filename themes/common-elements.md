@@ -58,6 +58,9 @@ Display the unique ID of the post
 `$post.url`  
 Display the URL to the post
 
+`$post.admin_url`  
+Display the URL for links in admin themes, since Chyrp 2.15.0. It's the same as `$post.url`, except for posts that the visitor can only open in the admin: it leads to the page for editing or deleting those
+
 `$post.body`  
 Display the body of the Text feather
 
