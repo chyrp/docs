@@ -175,6 +175,61 @@ These only run if the module is enabled.
 | `cacher_regenerate_posts_triggers($triggers)` | The names of the triggers that clear the cached page of one post. Their first argument needs a `post()` method that returns the post. | `cacher/cacher.php` |
 | `sitemap_urls($entries)` | The addresses in the sitemap. Each is an array with `loc` and optionally `lastmod`. | `sitemap/sitemap.php` |
 
+### Contact
+
+With these, another module can add forms and fields to the Contact module.
+
+| Filter | What it changes | File in `modules/contact/` |
+| --- | --- | --- |
+| `contact_forms($forms)` | The forms, by name. Each is an array with a `title` and an `intro`. | `ContactForm.php` |
+| `contact_fields($fields, $form)` | The fields of the form with the name `$form`, by name. | `ContactForm.php` |
+| `contact_errors($errors, $values, $form)` | What's wrong with a message, as texts by field name. An error with any other key is shown above the form. The message is only sent if there are none. | `ContactForm.php` |
+| `contact_recipients($addresses, $form, $choices)` | The e-mail addresses that a message goes to. `$choices` has the values of the `select` and `checkbox` fields. | `ContactForm.php` |
+| `contact_mail($mail, $message)` | The `subject` and `body` of the e-mail, which is plain text. | `ContactForm.php` |
+
+Names of forms and fields start with a small letter and have only small letters, digits and underscores, at most 50. A field is an array with any of these:
+
+| Key | What it is |
+| --- | --- |
+| `label` | The text next to the field. |
+| `type` | `text` (the default), `email`, `textarea`, `select` or `checkbox`. |
+| `required` | `true` if it can't be left empty. |
+| `max` | The most characters it can have. |
+| `options` | For `select`: the texts to choose from, by value. |
+| `autocomplete` | The HTML attribute that lets browsers fill it in. |
+
+This module adds a second form with a choice, and sends one of the options to someone else:
+
+```php
+class Booking extends Modules {
+    static function contact_forms($forms) {
+        $forms['booking'] = array('title' => __('Book a Table', 'booking'));
+        return $forms;
+    }
+
+    static function contact_fields($fields, $form) {
+        if ($form == 'booking')
+            $fields['place'] = array('label' => __('Where', 'booking'),
+                                     'type' => 'select',
+                                     'required' => true,
+                                     'options' => array('inside' => __('Inside', 'booking'),
+                                                        'garden' => __('In the garden', 'booking')));
+
+        return $fields;
+    }
+
+    static function contact_recipients($addresses, $form, $choices) {
+        return ($form == 'booking' and $choices['place'] == 'garden') ? array('garden@example.com') : $addresses;
+    }
+}
+```
+
+Its form is at `/?action=contact&form=booking`. To link to it in a template, use `${ trigger.call("contact_link", "booking") }`.
+
+Never use an address that a visitor typed as a recipient: anyone could then make your site send mail to others. That's why `contact_recipients` only gets the values of fields with fixed options.
+
+A theme can change how the form looks with its own `forms/contact/new.twig`, and the page it's on with `pages/contact.twig`. Start from `modules/contact/forms/new.twig`, and keep the hidden fields.
+
 ## Filters in templates
 
 When a template uses a filter that Twig doesn't have, Chyrp runs the trigger with that name. The theme decides which. Stardust uses `read_more`, which the Read More module responds to, and `markup_post_text` and `markup_text` for the source of a quote.
