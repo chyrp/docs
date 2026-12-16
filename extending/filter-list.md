@@ -177,7 +177,7 @@ These only run if the module is enabled.
 
 ### Contact
 
-With these, another module can add forms and fields to the Contact module, which comes with the next version of Chyrp.
+With these, another module can add forms and fields to the Contact module, which comes with Chyrp 2.14.0 and later.
 
 | Filter | What it changes | File in `modules/contact/` |
 | --- | --- | --- |

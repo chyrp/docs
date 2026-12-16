@@ -4,7 +4,7 @@ A module adds a feature to Chyrp: comments, tags, a new page, a setting, another
 
 ## Modules that come with Chyrp
 
-Chyrp 2.12.0 comes with 18 modules. None of them are enabled on a new site.
+Chyrp 2.14.0 comes with 19 modules. None of them are enabled on a new site.
 
 | Module | Folder | What it does |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Chyrp 2.12.0 comes with 18 modules. None of them are enabled on a new site.
 | Cacher | `cacher` | Caches pages, so that the server has less to do. |
 | Categorize | `categorize` | Adds categories to posts. |
 | Comment System | `comments` | Adds comments to posts. |
+| Contact | `contact` | Adds a contact form to every page. E-mails the messages and lists them under Manage. |
 | EmailBlog | `emailblog` | Posts messages that you send to an e-mail account. Needs PHP's IMAP extension. |
 | Likes | `likes` | Lets visitors like posts. |
 | Markdown | `markdown` | Lets you write posts, pages and comments in Markdown. |
