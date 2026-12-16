@@ -4,7 +4,7 @@ A module adds a feature to Chyrp: comments, tags, a new page, a setting, another
 
 ## Modules that come with Chyrp
 
-Chyrp 2.11.1 comes with 18 modules. None of them are enabled on a new site.
+Chyrp 2.12.0 comes with 18 modules. None of them are enabled on a new site.
 
 | Module | Folder | What it does |
 | --- | --- | --- |
@@ -28,6 +28,12 @@ Chyrp 2.11.1 comes with 18 modules. None of them are enabled on a new site.
 | Wordpress Post Types Importer | `wordpresstypeimport` | Imports WordPress links, quotes, videos and images with the matching feather. |
 
 Textilize conflicts with Markdown and with SmartyPants, so don't enable it together with either of them.
+
+Some modules let other people add content to your site:
+
+- **Comment System** holds trackbacks and pingbacks until you approve them in Manage Comments. To show them straight away, turn off "Hold trackbacks and pingbacks for approval" in the comment settings. If guests may not comment, they're refused.
+- **EmailBlog** saves posts sent by e-mail as drafts. To publish them straight away, turn off "Save posts sent by email as drafts" in its settings.
+- **Submission**: Chyrp treats all guests as one visitor, so don't give the guest group View, Edit or Delete Own Drafts. Any guest could then see, change or delete what other guests submitted.
 
 ## Installing a module
 
