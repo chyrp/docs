@@ -197,8 +197,13 @@ The Contact module comes with Chyrp 2.14.0 and later.
 | `add_contact_message($message)` | After a message is saved, before it's e-mailed. | `model.ContactMessage.php` |
 | `contact_sent($message)` | After a message is saved and e-mailed. `$message->emailed` is 0 if the e-mail failed. | `ContactForm.php` |
 | `delete_contact_message($message)` | Before a message is deleted, also when that's because of its age. | `model.ContactMessage.php` |
+| `manage_messages_column_header()` | From the next version of Chyrp: in the table's header under Manage → Messages, before Controls. Print a `<th>`. | `pages/admin/manage_messages.twig` |
+| `manage_messages_column($message)` | From the next version of Chyrp: in each row of that table, before Controls. Print a `<td>`. | `pages/admin/manage_messages.twig` |
+| `view_message_end($message)` | From the next version of Chyrp: on the page of one message in the admin, after the message's text and before the buttons. | `pages/admin/view_message.twig` |
 
 `$message` is a `ContactMessage` with the columns `form`, `name`, `email`, `message`, `page` and `user_id`. `$message->answers()` returns the answers to other fields, each with a `label`, a `value` and the `text` to show. All of it is what the visitor typed, so escape it when you print it.
+
+Contact calls `manage_messages_column_header()` once more before the list is shown, to count the columns, so print the same each time. A `<th>` with `colspan` counts as that many columns. Check `$message->form` if your column or text is only about your own form, and leave the cell empty for other messages, so that every row has the same columns.
 
 ### Others
 
