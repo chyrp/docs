@@ -192,13 +192,16 @@ Names of forms and fields start with a small letter and have only small letters,
 | Key | What it is |
 | --- | --- |
 | `label` | The text next to the field. |
-| `type` | `text` (the default), `email`, `textarea`, `select` or `checkbox`. |
+| `type` | `text` (the default), `email`, `textarea`, `select`, `checkbox` or, from the next version of Chyrp, `date`. |
 | `required` | `true` if it can't be left empty. |
 | `max` | The most characters it can have. |
 | `options` | For `select`: the texts to choose from, by value. |
+| `future` | For `date`: `true` to refuse days before today. |
 | `autocomplete` | The HTML attribute that lets browsers fill it in. |
 
-This module adds a second form with a choice, and sends one of the options to someone else:
+A `date` field is the browser's own date field. Contact checks every answer itself, because a browser without a date field, or a request made by hand, can send anything: it has to be a real day, written as `2027-03-31`. With `future`, days before today in the site's time zone are refused too. The saved `value` is the date as `2027-03-31`, and its `text`, which the message page and the e-mail show, has the month's name in the site's language, such as "31 March 2027". For other rules, such as days when you're closed, use `contact_errors`.
+
+This module adds a second form with a day and a choice, and sends one of the options to someone else:
 
 ```php
 class Booking extends Modules {
@@ -208,12 +211,17 @@ class Booking extends Modules {
     }
 
     static function contact_fields($fields, $form) {
-        if ($form == 'booking')
+        if ($form == 'booking') {
+            $fields['day'] = array('label' => __('Day', 'booking'),
+                                   'type' => 'date',
+                                   'required' => true,
+                                   'future' => true);
             $fields['place'] = array('label' => __('Where', 'booking'),
                                      'type' => 'select',
                                      'required' => true,
                                      'options' => array('inside' => __('Inside', 'booking'),
                                                         'garden' => __('In the garden', 'booking')));
+        }
 
         return $fields;
     }
@@ -228,7 +236,7 @@ Its form is at `/?action=contact&form=booking`. To link to it in a template, use
 
 Never use an address that a visitor typed as a recipient: anyone could then make your site send mail to others. That's why `contact_recipients` only gets the values of fields with fixed options.
 
-A theme can change how the form looks with its own `forms/contact/new.twig`, and the page it's on with `pages/contact.twig`. Start from `modules/contact/forms/new.twig`, and keep the hidden fields.
+A theme can change how the form looks with its own `forms/contact/new.twig`, and the page it's on with `pages/contact.twig`. Start from `modules/contact/forms/new.twig`, and keep the hidden fields. For a `date` field with `future`, `field.min` is today's date; put it in the field's `min` attribute so that browsers refuse earlier days too.
 
 ## Filters in templates
 
