@@ -201,16 +201,22 @@ Names of forms and fields start with a small letter and have only small letters,
 | Key | What it is |
 | --- | --- |
 | `label` | The text next to the field. |
-| `type` | `text` (the default), `email`, `textarea`, `select`, `checkbox` or, from the next version of Chyrp, `date`. |
+| `type` | `text` (the default), `email`, `textarea`, `select`, `checkbox` or, from the next version of Chyrp, `date` or `file`. |
 | `required` | `true` if it can't be left empty. |
 | `max` | The most characters it can have. |
 | `options` | For `select`: the texts to choose from, by value. |
 | `future` | For `date`: `true` to refuse days before today. |
+| `extensions` | For `file`: the file types it takes, as an array or a text such as `"pdf, jpg, png"`. Without it, the field isn't shown. |
+| `size` | For `file`: the largest file in megabytes, such as `2` or `0.5`. It can't be more than PHP accepts (`upload_max_filesize` and `post_max_size`), and is that when left out. |
 | `autocomplete` | The HTML attribute that lets browsers fill it in. |
 
 A `date` field is the browser's own date field. Contact checks every answer itself, because a browser without a date field, or a request made by hand, can send anything: it has to be a real day, written as `2027-03-31`. With `future`, days before today in the site's time zone are refused too. The saved `value` is the date as `2027-03-31`, and its `text`, which the message page and the e-mail show, has the month's name in the site's language, such as "31 March 2027". For other rules, such as days when you're closed, use `contact_errors`.
 
-This module adds a second form with a day and a choice, and sends one of the options to someone else:
+A `file` field takes one file. Below it, the form says which types it takes and how large a file can be. Contact refuses a file whose upload failed, that is too large, whose type isn't in `extensions`, or with a part of its name that web servers could run as code, such as `x.php.jpg`; the visitor reads why under the field. A request larger than `post_max_size` arrives without any fields; Contact says that the file was too large. The web server can have a limit of its own, such as nginx's `client_max_body_size`. When the form comes back with another problem, the field asks for the file again, because browsers can't keep it. Only forms with a file field are sent as `multipart/form-data`.
+
+Contact keeps no file. The saved answer, which the message page and the e-mail show, is the file's name, without folders or control characters and at most 100 characters long. The module that added the field decides whether to keep the file: `contact_sent` gets the form as its second argument, and `$form->files` has the checked files by field name, each an array with the `name`, the `tmp_name` and the `size`. Move a file during `contact_sent`, because PHP deletes it when the request ends. `$form->files` is only filled once every check has passed: the fields, the security key, the hidden field, the time, the hourly limit and the captcha. Contact checks names and types, not what's inside a file.
+
+This module adds a second form with a day, a choice and a file, sends one of the options to someone else, and keeps the file:
 
 ```php
 class Booking extends Modules {
@@ -232,6 +238,10 @@ class Booking extends Modules {
                                      'required' => true,
                                      'options' => array('inside' => __('Inside', 'booking'),
                                                         'garden' => __('In the garden', 'booking')));
+            $fields['plan'] = array('label' => __('Seating plan or menu wishes', 'booking'),
+                                    'type' => 'file',
+                                    'extensions' => 'pdf, jpg, png',
+                                    'size' => 2);
         }
 
         return $fields;
@@ -240,14 +250,21 @@ class Booking extends Modules {
     static function contact_recipients($addresses, $form, $choices) {
         return ($form == 'booking' and $choices['place'] == 'garden') ? array('garden@example.com') : $addresses;
     }
+
+    static function contact_sent($message, $form) {
+        if ($form->name == 'booking' and isset($form->files['plan']))
+            upload($form->files['plan'], array('pdf', 'jpg', 'png'), 'bookings');
+    }
 }
 ```
 
 Write a page with the address `book-a-table`, with what guests should know: opening hours, how to find you, photos. The form is shown below its text. Until that page exists, the form is at `/?action=contact&form=booking`. To link to it in a template, use `${ trigger.call("contact_link", "booking") }`: the link leads to whichever of the two the visitor can see.
 
+`upload()` gives the file a safe name of its own in the folder `bookings` of the uploads folder, where anyone who knows its address can open it. To keep such files private, move them with `move_uploaded_file()` to a folder outside the site instead. Don't allow types that browsers run as pages or scripts, such as `html` or `svg`, for files that end up in the uploads folder. The cleaned name in `$form->files` is fine to show and to put in an e-mail, but not to use as a path as it is: let `upload()` or your own code make a name for the stored file.
+
 Never use an address that a visitor typed as a recipient: anyone could then make your site send mail to others. That's why `contact_recipients` only gets the values of fields with fixed options.
 
-A theme can change how the form looks with its own `forms/contact/new.twig`, and the page it's on with `pages/contact.twig`. Start from `modules/contact/forms/new.twig`, and keep the hidden fields. From the next version of Chyrp, show the text after sending with `${ form.thanks | escape }`. For a `date` field with `future`, `field.min` is today's date; put it in the field's `min` attribute so that browsers refuse earlier days too.
+A theme can change how the form looks with its own `forms/contact/new.twig`, and the page it's on with `pages/contact.twig`. Start from `modules/contact/forms/new.twig`, and keep the hidden fields. From the next version of Chyrp, show the text after sending with `${ form.thanks | escape }`. For a `date` field with `future`, `field.min` is today's date; put it in the field's `min` attribute so that browsers refuse earlier days too. A form with a `file` field needs `enctype="multipart/form-data"` (the template gets `uploads`), and the field `field.accept`, `field.hint` and `field.again`, as in the module's own template.
 
 ## Filters in templates
 

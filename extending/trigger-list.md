@@ -195,7 +195,7 @@ The Contact module comes with Chyrp 2.14.0 and later.
 | Trigger | When it runs | File in `modules/contact/` |
 | --- | --- | --- |
 | `add_contact_message($message)` | After a message is saved, before it's e-mailed. | `model.ContactMessage.php` |
-| `contact_sent($message)` | After a message is saved and e-mailed. `$message->emailed` is 0 if the e-mail failed. | `ContactForm.php` |
+| `contact_sent($message, $form)` | After a message is saved and e-mailed. `$message->emailed` is 0 if the e-mail failed. From the next version of Chyrp, `$form` is the `ContactForm`, whose `files` has the checked files of its `file` fields (see the filter list). | `ContactForm.php` |
 | `delete_contact_message($message)` | Before a message is deleted, also when that's because of its age. | `model.ContactMessage.php` |
 | `manage_messages_column_header()` | From the next version of Chyrp: in the table's header under Manage → Messages, before Controls. Print a `<th>`. | `pages/admin/manage_messages.twig` |
 | `manage_messages_column($message)` | From the next version of Chyrp: in each row of that table, before Controls. Print a `<td>`. | `pages/admin/manage_messages.twig` |
