@@ -181,11 +181,20 @@ With these, another module can add forms and fields to the Contact module, which
 
 | Filter | What it changes | File in `modules/contact/` |
 | --- | --- | --- |
-| `contact_forms($forms)` | The forms, by name. Each is an array with a `title` and an `intro`. | `ContactForm.php` |
+| `contact_forms($forms)` | The forms, by name. Each is an array with a `title` and an `intro`, and from the next version of Chyrp a `page` and a `thanks` (see below). | `ContactForm.php` |
 | `contact_fields($fields, $form)` | The fields of the form with the name `$form`, by name. | `ContactForm.php` |
 | `contact_errors($errors, $values, $form)` | What's wrong with a message, as texts by field name. An error with any other key is shown above the form. The message is only sent if there are none. | `ContactForm.php` |
 | `contact_recipients($addresses, $form, $choices)` | The e-mail addresses that a message goes to. `$choices` has the values of the `select` and `checkbox` fields. | `ContactForm.php` |
 | `contact_mail($mail, $message)` | The `subject` and `body` of the e-mail, which is plain text. | `ContactForm.php` |
+
+From the next version of Chyrp, a form can have two more keys:
+
+| Key | What it is |
+| --- | --- |
+| `page` | The address (the `url`, as in the page's slug) of one of the site's pages. The form is shown at the end of that page, and its links and the notice after sending lead there. That's how the built-in form is shown on a page with the address `contact`. |
+| `thanks` | Plain text shown after sending, in the window and as the notice on the page, instead of "Thank you. Your message has been sent." It's escaped like the title. |
+
+A page that doesn't exist, or that the visitor may not view, is ignored: the form then has a page of its own at `/?action=contact&form=…`, with nothing about the other page. A page shows only one form; if two forms name the same page, the first one in `contact_forms` gets it. A page with a form is never cached.
 
 Names of forms and fields start with a small letter and have only small letters, digits and underscores, at most 50. A field is an array with any of these:
 
@@ -206,7 +215,9 @@ This module adds a second form with a day and a choice, and sends one of the opt
 ```php
 class Booking extends Modules {
     static function contact_forms($forms) {
-        $forms['booking'] = array('title' => __('Book a Table', 'booking'));
+        $forms['booking'] = array('title' => __('Book a Table', 'booking'),
+                                  'page' => 'book-a-table',
+                                  'thanks' => __('We\'ll confirm your table by e-mail within a day.', 'booking'));
         return $forms;
     }
 
@@ -232,11 +243,11 @@ class Booking extends Modules {
 }
 ```
 
-Its form is at `/?action=contact&form=booking`. To link to it in a template, use `${ trigger.call("contact_link", "booking") }`.
+Write a page with the address `book-a-table`, with what guests should know: opening hours, how to find you, photos. The form is shown below its text. Until that page exists, the form is at `/?action=contact&form=booking`. To link to it in a template, use `${ trigger.call("contact_link", "booking") }`: the link leads to whichever of the two the visitor can see.
 
 Never use an address that a visitor typed as a recipient: anyone could then make your site send mail to others. That's why `contact_recipients` only gets the values of fields with fixed options.
 
-A theme can change how the form looks with its own `forms/contact/new.twig`, and the page it's on with `pages/contact.twig`. Start from `modules/contact/forms/new.twig`, and keep the hidden fields. For a `date` field with `future`, `field.min` is today's date; put it in the field's `min` attribute so that browsers refuse earlier days too.
+A theme can change how the form looks with its own `forms/contact/new.twig`, and the page it's on with `pages/contact.twig`. Start from `modules/contact/forms/new.twig`, and keep the hidden fields. From the next version of Chyrp, show the text after sending with `${ form.thanks | escape }`. For a `date` field with `future`, `field.min` is today's date; put it in the field's `min` attribute so that browsers refuse earlier days too.
 
 ## Filters in templates
 
