@@ -76,7 +76,7 @@ Other themes may not have all of these.
 | --- | --- | --- |
 | `head()` | At the end of `<head>`. | `layouts/default.twig` |
 | `sidebar()` | In the sidebar. | `content/sidebar.twig` |
-| `contact_link()` | Where the link to the contact form goes. The Contact module prints it, since Chyrp 2.14.0; pass a form's name to link to another of its [forms](filter-list.md#contact). | `layouts/default.twig` |
+| `contact_link()` | In the footer, a place where a module can add a link, such as one to a contact form. | `layouts/default.twig` |
 | `end_content()` | At the end of the page, before `</body>`. | `layouts/default.twig` |
 | `user_register()` | In the registration form. | `forms/user/register.twig` |
 | `user_controls()` | In the form where people change their own account. | `forms/user/controls.twig` |
@@ -187,18 +187,6 @@ These only run if the module is enabled.
 | `manage_comments_column($comment)` | In each row on those pages. Print a `<td>`. | `pages/admin/manage_comments.twig`, `pages/admin/manage_spam.twig` |
 
 Categorize also calls `manage_comments_column_header()` on its own page, in `modules/categorize/pages/admin/manage_category.twig`, but has no matching trigger for the rows. Check `Route::current()->action` if your column shouldn't be there.
-
-### Contact
-
-The Contact module comes with Chyrp 2.14.0 and later.
-
-| Trigger | When it runs | File in `modules/contact/` |
-| --- | --- | --- |
-| `add_contact_message($message)` | After a message is saved, before it's e-mailed. | `model.ContactMessage.php` |
-| `contact_sent($message)` | After a message is saved and e-mailed. `$message->emailed` is 0 if the e-mail failed. | `ContactForm.php` |
-| `delete_contact_message($message)` | Before a message is deleted, also when that's because of its age. | `model.ContactMessage.php` |
-
-`$message` is a `ContactMessage` with the columns `form`, `name`, `email`, `message`, `page` and `user_id`. `$message->answers()` returns the answers to other fields, each with a `label`, a `value` and the `text` to show. All of it is what the visitor typed, so escape it when you print it.
 
 ### Others
 
