@@ -76,7 +76,7 @@ Other themes may not have all of these.
 | --- | --- | --- |
 | `head()` | At the end of `<head>`. | `layouts/default.twig` |
 | `sidebar()` | In the sidebar. | `content/sidebar.twig` |
-| `contact_link()` | Where the link to the contact form goes. The Contact module prints it, since Chyrp 2.14.0; pass a form's name to link to another of its [forms](filter-list.md#contact). | `layouts/default.twig` |
+| `contact_link()` | In the footer, a place where a module can add a link, such as one to a contact form. | `layouts/default.twig` |
 | `end_content()` | At the end of the page, before `</body>`. | `layouts/default.twig` |
 | `user_register()` | In the registration form. | `forms/user/register.twig` |
 | `user_controls()` | In the form where people change their own account. | `forms/user/controls.twig` |
