@@ -188,18 +188,6 @@ These only run if the module is enabled.
 
 Categorize also calls `manage_comments_column_header()` on its own page, in `modules/categorize/pages/admin/manage_category.twig`, but has no matching trigger for the rows. Check `Route::current()->action` if your column shouldn't be there.
 
-### Contact
-
-The Contact module comes with Chyrp 2.14.0 and later.
-
-| Trigger | When it runs | File in `modules/contact/` |
-| --- | --- | --- |
-| `add_contact_message($message)` | After a message is saved, before it's e-mailed. | `model.ContactMessage.php` |
-| `contact_sent($message)` | After a message is saved and e-mailed. `$message->emailed` is 0 if the e-mail failed. | `ContactForm.php` |
-| `delete_contact_message($message)` | Before a message is deleted, also when that's because of its age. | `model.ContactMessage.php` |
-
-`$message` is a `ContactMessage` with the columns `form`, `name`, `email`, `message`, `page` and `user_id`. `$message->answers()` returns the answers to other fields, each with a `label`, a `value` and the `text` to show. All of it is what the visitor typed, so escape it when you print it.
-
 ### Others
 
 | Trigger | When it runs | File in `modules/` |
