@@ -72,7 +72,7 @@ The `delete_` triggers work for every [model](../develop/module-anatomy.md#the-m
 
 | Trigger | When it runs | File |
 | --- | --- | --- |
-| `change_setting($setting, $value, $overwrite)` | When a setting is set, just before it's saved. | `includes/class/Config.php` |
+| `change_setting($setting, $value, $overwrite)` | When a setting is set, before it's saved. | `includes/class/Config.php` |
 
 ## Templates of the Stardust theme
 
