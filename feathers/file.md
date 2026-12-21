@@ -54,9 +54,9 @@ Under **More Options ↓**, the File feather adds three fields:
 | --- | --- |
 | **Source** | Where the file comes from, as a web address. Chyrp saves it with the post. Stardust+ doesn't show it; a theme can, as `post.source`. |
 | **From URL?** | The address of a file on the web, used when you choose no file under **File**. Chyrp copies the file to your site. |
-| **Mime type** | Not saved in 2.17.0. Leave it empty. |
+| **Mime type** | Not saved in 2.17.0 ([#754](https://github.com/chyrp/chyrp/issues/754)). Leave it empty. |
 
-The File feather doesn't make the post's address from its title. A new file post gets `file.` and its number, such as `file.45`, unless you type a **Slug** under **More Options ↓**. Without a title, the post takes its name from the first line of the caption, or else from the file's name.
+In 2.17.0 the File feather doesn't make the post's address from its title ([#754](https://github.com/chyrp/chyrp/issues/754)): a new file post gets `file.` and its number, such as `file.45`, unless you type a **Slug** under **More Options ↓**. Without a title, the post takes its name from the first line of the caption, or else from the file's name.
 
 ## Change the file of a post
 
