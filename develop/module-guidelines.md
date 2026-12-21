@@ -1,12 +1,12 @@
 ---
 title: Module guidelines
 description: 'What to get right before you share a module: security, storage, the database, and working with other modules.'
-checked: 2.11.1
+checked: 2.17.0
 ---
 
 # Module guidelines
 
-These are the things to get right before you share a module. [Anatomy of a Module](module-anatomy.md) shows how to do them.
+These are the things to get right before you share a module. [Anatomy of a module](module-anatomy.md) shows how to do them.
 
 ## Security
 
@@ -15,11 +15,11 @@ These are the things to get right before you share a module. [Anatomy of a Modul
 - Don't trust anything in `$_GET`, `$_POST`, `$_COOKIE` or `$_FILES`. Check that a value is there and of the kind you expect.
 - Pass values to the database as arrays or parameters, never as part of the SQL.
 - Escape what you print, with `fix($text, true)` in PHP and `| escape` in Twig.
-- To print HTML that visitors wrote, first remove the tags you don't allow with `strip_tags()`, then pass it through `safe_html()`, which removes dangerous attributes and addresses. `safe_html()` alone leaves every tag in place, `<script>` too. The Comments module [does both](https://github.com/chyrp/chyrp/blob/main/modules/comments/model.Comment.php).
+- To print HTML that visitors wrote, first remove the tags you don't allow with `strip_tags()`, then pass it through `safe_html()`, which removes dangerous attributes and addresses. `safe_html()` alone leaves every tag in place, `<script>` too. The Comments module [does both](https://github.com/chyrp/chyrp/blob/v2.17.0/modules/comments/model.Comment.php).
 - Accept uploads only with `upload()` and a list of extensions.
 - Fetch addresses that people enter with `get_public_remote()`. It refuses addresses inside the server's own network.
 
-If you find a security problem in Chyrp itself, please [report it privately](https://github.com/chyrp/chyrp/blob/main/SECURITY.md).
+If you find a security problem in Chyrp itself, [report it privately](https://github.com/chyrp/chyrp/blob/v2.17.0/SECURITY.md).
 
 ## Storing things
 
@@ -32,9 +32,9 @@ If you find a security problem in Chyrp itself, please [report it privately](htt
 ## Enabling and disabling
 
 - Remove your settings, permissions and routes in `__uninstall()`.
-- Delete what people wrote only if they agreed to it: ask with `confirm` in `info.yaml`, and check `$confirm`.
+- Delete what people wrote only if they agreed to it: ask with `confirm` in `info.yaml`, and check `$confirm`. Without a `confirm` question, the Modules page never offers to delete data.
 - Make sure the module can be enabled again after it was disabled without deleting its data.
-- If enabling isn't enough to get started, say what to do next in `notifications`.
+- If enabling isn't enough to get started, say what to do next in `notifications`. If the module can't work until someone sets it up, say so on every admin page with the `admin_notices` [filter](../reference/filter-list.md#notices) until they have.
 - If a new version changes the table or settings, include an `upgrades.php`.
 
 ## Working with others
@@ -53,13 +53,13 @@ If you find a security problem in Chyrp itself, please [report it privately](htt
 
 ## Models
 
-- One model goes in `model.Foo.php` in your module's folder. Several go in a folder, `models/Foo.php`.
-- Extend Chyrp's [`Model`](https://github.com/chyrp/chyrp/blob/main/includes/class/Model.php) and use its `grab()`, `search()` and `destroy()`.
+- Put each model in `model.Foo.php` in your module's folder, as the modules that come with Chyrp do, and load it with `require_once` at the top of your module's file. Chyrp doesn't load models for you.
+- Extend Chyrp's [`Model`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Model.php) and use its `grab()`, `search()` and `destroy()`.
 - If your model belongs to a post or a user, say so with `$belongs_to`, `$has_many` and `$has_one`. With `public $belongs_to = array('post');` and a `post_id` column, `$book->post` is the post.
 
 ## Code and text
 
-- Follow Chyrp's [coding style](https://github.com/chyrp/chyrp/blob/main/STYLE).
+- Follow Chyrp's [coding style](https://github.com/chyrp/chyrp/blob/v2.17.0/STYLE).
 - Describe classes and functions in comments, in the [NaturalDocs](https://www.naturaldocs.org/) format that Chyrp uses.
 - [Make the texts translatable](translating.md).
 - Try the module on the latest PHP version that Chyrp supports, with errors shown.

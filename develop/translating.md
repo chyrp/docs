@@ -1,7 +1,7 @@
 ---
 title: Making an extension translatable
 description: Mark the text of a module, feather or theme for translation with gettext.
-checked: 2.11.1
+checked: 2.17.0
 ---
 
 # Making an extension translatable
@@ -34,10 +34,9 @@ ${ "%d book" | translate_plural("%d books", count, "reading_list") | format(coun
 
 For text that Chyrp itself already has, such as "Update" or "Access Denied", leave the domain out in PHP and in admin templates, and Chyrp's own translation is used.
 
-These are translated without a function:
+`name`, `description`, `notifications` and `confirm` in `info.yaml` are translated without a function.
 
-- `name`, `description`, `notifications` and `confirm` in `info.yaml`
-- the names of permissions, as in `Group::add_permission('manage_books', 'Manage Books')`
+The names of permissions, as in `Group::add_permission('manage_books', 'Manage Books')`, are collected into the `.pot` file as well. The pages for adding and editing groups look them up in Chyrp's own translations, though, not in your module's.
 
 Translations don't escape anything. Escape the values you fill in, as everywhere else: `_f('Added by %s', array(fix($name, true)), 'reading_list')`.
 
@@ -49,7 +48,7 @@ In a theme's templates, leave the domain out: `${ "Archives" | translate }`. In 
 
 Chyrp has a tool that collects the texts, `tools/gettext.php`. It isn't in the release download, only in [Chyrp's GitHub repository](https://github.com/chyrp/chyrp). Clone that, put your extension in its folder there, and run this in Chyrp's main folder:
 
-```text
+```sh
 mkdir -p modules/reading_list/locale
 php tools/gettext.php ./modules/reading_list/ --domain=reading_list --project="Reading List 1.0.0" --maintainer="Your Name <you@example.com>" > modules/reading_list/locale/en_US.pot
 ```
@@ -84,4 +83,4 @@ feathers/review/locale/de_DE.mo
 themes/your_theme/locale/de_DE.mo
 ```
 
-The name has to be exactly the same as that of Chyrp's own translation in `includes/locale/`. The language menu under Settings lists the files there, so an extension's translation is only used if Chyrp has one for the same language. The download comes without any translations; texts without one are shown in English.
+The name has to be exactly the same as that of Chyrp's own translation in `includes/locale/`. **Language** under **Settings → General** lists the files there, so an extension's translation is only used if Chyrp has one for the same language. The download comes without any translations; texts without one are shown in English.

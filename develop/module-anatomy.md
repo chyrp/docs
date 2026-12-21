@@ -1,7 +1,7 @@
 ---
 title: Anatomy of a module
 description: 'Two modules from start to finish: settings, the sidebar, a database table, a permission and pages of their own.'
-checked: 2.11.1
+checked: 2.17.0
 ---
 
 # Anatomy of a module
@@ -34,7 +34,7 @@ author:
 confirm: Do you want to delete the announcement text?
 ```
 
-See [Anatomy of info.yaml Files](info-yaml.md) for everything you can put in it.
+See [Anatomy of info.yaml](info-yaml.md) for everything you can put in it.
 
 ### The class
 
@@ -94,11 +94,11 @@ See [Anatomy of info.yaml Files](info-yaml.md) for everything you can put in it.
     }
 ```
 
-The class is named after the folder, in camel case: `announcement` becomes `Announcement`, and `reading_list` becomes `ReadingList`. It extends [`Modules`](https://github.com/chyrp/chyrp/blob/main/includes/class/Modules.php).
+The class is named after the folder, in camel case: `announcement` becomes `Announcement`, and `reading_list` becomes `ReadingList`. It extends [`Modules`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Modules.php).
 
 `settings_nav`, `admin_announcement_settings` and `sidebar` are [triggers](triggers.md). Chyrp runs them at certain points, and every public method with a trigger's name gets called. The [trigger list](../reference/trigger-list.md) and the [filter list](../reference/filter-list.md) show which ones there are.
 
-`sidebar` comes from the theme. Stardust runs it, but another theme may not.
+`sidebar` comes from the theme. Stardust+, the theme that comes with Chyrp, runs it, but another theme may not.
 
 ### The settings page
 
@@ -119,7 +119,7 @@ The class is named after the folder, in camel case: `announcement` becomes `Anno
                     </p>
 
                     <p class="buttons">
-                        <button type="submit" class="yay"><img src="$theme_url/images/icons/success.svg" alt="success" />${ "Update" | translate }</button>
+                        <button type="submit" class="yay"><span class="icon icon-success" aria-hidden="true"></span>${ "Update" | translate }</button>
                     </p>
 
                     <input type="hidden" name="hash" value="$site.secure_hashkey" id="hash" />
@@ -154,9 +154,27 @@ All of these are optional.
 
 `__install()` and `__uninstall()` have to be `static`.
 
-If `info.yaml` has a `confirm` question, people are asked it when they drag the module to Disabled, and `$confirm` is `true` if they answer OK. If they answer Cancel, or use the Disable link that phones show, `$confirm` is `false` and the module is disabled all the same. So delete what people wrote only if `$confirm` is `true`, and make sure that `__install()` works when the old data is still there.
+If `info.yaml` has a `confirm` question, people answer it when they disable the module, and `$confirm` tells you the answer:
+
+- **Disable** on the Modules page opens a page with the question and three buttons. **Disable and Delete Data** makes `$confirm` `true`. **Disable and Keep Data** makes it `false`. **Cancel** leaves the module enabled.
+- Dragging the module to Disabled asks the question in a box from the browser. **OK** makes `$confirm` `true`, and **Cancel** makes it `false`. The module is disabled either way.
+
+Without a `confirm` question, `$confirm` is always `false`. So delete what people wrote only if `$confirm` is `true`, and make sure that `__install()` works when the old data is still there.
 
 In `__init()` and in every trigger, the values from `info.yaml` are properties of the module: `$this->name`, `$this->version` and so on. `$this->safename` is the folder name. Don't use those names for properties of your own.
+
+### Telling people what to do next
+
+Messages in `notifications` in `info.yaml` are shown once, right after the module is enabled. For something that stays true until someone acts, such as a missing key, add a notice to the admin pages with the `admin_notices` [filter](../reference/filter-list.md#notices). It's shown at the top of every admin page for as long as you add it:
+
+```php
+public function admin_notices($notices) {
+    if (Visitor::current()->group->can('change_settings') and empty(Config::current()->announcement))
+        $notices[] = __('The announcement is empty. <a href="?action=announcement_settings">Write it</a>.', 'announcement');
+
+    return $notices;
+}
+```
 
 ## Settings
 
@@ -170,7 +188,7 @@ $text = $config->announcement;
 $config->remove('announcement');
 ```
 
-Settings are saved in `includes/config.yaml.php`. Values can be strings, numbers, `true` and `false`, and arrays. Start the names with your module's name. In templates, settings are in `site`: `$site.announcement`.
+Settings are saved in `includes/config.yaml.php`. Values can be strings, numbers, `true` and `false`, and arrays. An empty string comes back as `null` on the next request, and `'0'` as the number 0, so test with `empty()` or `==` rather than `===`. Start the names with your module's name. In templates, settings are in `site`: `$site.announcement`.
 
 ## A module with its own data
 
@@ -227,12 +245,6 @@ Its `info.yaml` looks like the first one's, with the question `confirm: Do you w
                                           'show' => Visitor::current()->group->can('manage_books'));
 
             return $navs;
-        }
-
-        public function manage_nav_show($possibilities) {
-            $possibilities[] = Visitor::current()->group->can('manage_books');
-
-            return $possibilities;
         }
 
         public function admin_manage_books($admin) {
@@ -303,7 +315,7 @@ $books = $sql->select('books',
 
 ### The permission
 
-`Group::add_permission()` adds a permission to the list on the Manage Groups page. Groups that can both enable extensions and edit groups get it right away; for the others, someone has to tick it. Check it with `Visitor::current()->group->can('manage_books')`, or `$visitor.group.can("manage_books")` in a template. `can()` takes several permissions and is `true` if the group has one of them.
+`Group::add_permission()` adds a permission to the list on the page for editing a group. It goes under **Other**, unless its name ends like one of Chyrp's own, such as `_post` or `_comment`. [Permissions](../reference/permissions.md) lists the ones that are there already. Groups that have both **Toggle Extensions** and **Edit Groups** get it right away; for the others, someone has to tick it. `Group::remove_permission()` takes it away from every group. Check it with `Visitor::current()->group->can('manage_books')`, or `$visitor.group.can("manage_books")` in a template. `can()` takes several permissions and is `true` if the group has one of them.
 
 ### The model
 
@@ -373,7 +385,7 @@ $books = $sql->select('books',
     }
 ```
 
-A [`Model`](https://github.com/chyrp/chyrp/blob/main/includes/class/Model.php) is one row of a table. The table's name is the plural of the class: `Book` uses `books`. `new Book(3)` loads the book with ID 3, and `$book->no_results` is `true` if there isn't one. `Book::find()` returns an array of books, newest first. It takes options such as `where`, `order` and `limit`:
+A [`Model`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Model.php) is one row of a table. The table's name is the plural of the class: `Book` uses `books`. `new Book(3)` loads the book with ID 3, and `$book->no_results` is `true` if there isn't one. `Book::find()` returns an array of books, newest first. It takes options such as `where`, `order` and `limit`:
 
 ```php
 $books = Book::find(array('where' => array('title like' => 'The %'),
@@ -402,7 +414,7 @@ $books = Book::find(array('where' => array('title like' => 'The %'),
 {% endblock %}
 ```
 
-`layouts/default.twig` is also looked up in the theme. Themes don't all have the same layouts; that one is in Stardust.
+`layouts/default.twig` is also looked up in the theme. Themes don't all have the same layouts; that one is in Stardust+.
 
 To use more than one part of the address, such as `/book/3/`, add a route in `__install()`:
 
@@ -410,7 +422,17 @@ To use more than one part of the address, such as `/book/3/`, add a route in `__
 Route::current()->add('book/(id)/', 'book');
 ```
 
-`main_book` then finds the number in `$_GET['id']`. Remove the route in `__uninstall()` with `Route::current()->remove('book/(id)/')`. See [Routes](routes.md) for more.
+`main_book` then finds the number in `$_GET['id']`. Routes are saved in the setting `routes`, so remove yours in `__uninstall()` with `Route::current()->remove('book/(id)/')`.
+
+A route only works with clean URLs. On a site without them, the address is `/?action=book&id=3`, and `url('book/3/')` makes it only if you tell Chyrp how with the `parse_urls` filter:
+
+```php
+public function parse_urls($urls) {
+    $urls['|/book/([0-9]+)/|'] = '/?action=book&id=$1';
+
+    return $urls;
+}
+```
 
 ### The page in the admin area
 
@@ -431,7 +453,7 @@ Route::current()->add('book/(id)/', 'book');
                     </p>
 
                     <p class="buttons">
-                        <button type="submit" class="yay"><img src="$theme_url/images/icons/success.svg" alt="success" />${ "Add Book" | translate("reading_list") }</button>
+                        <button type="submit" class="yay"><span class="icon icon-success" aria-hidden="true"></span>${ "Add Book" | translate("reading_list") }</button>
                     </p>
 
                     <input type="hidden" name="hash" value="$site.secure_hashkey" id="hash" />
@@ -445,7 +467,7 @@ Route::current()->add('book/(id)/', 'book');
 {% endblock %}
 ```
 
-`manage_nav` adds the link under Manage, and `manage_nav_show` makes the Manage tab appear for people who can't manage anything else. Since Chyrp 2.15.0, the tab then opens the first of these links that they may use, which is what `show` says.
+`manage_nav` adds the link under Manage. `show` says who sees it, and the Manage tab appears for everybody who sees one of its links. For people who may manage books and nothing else, the tab opens Books, because it's the first page there that they may use. The [`admin_determine_action`](../reference/filter-list.md#admin-area) filter chooses another page.
 
 Adding and deleting are separate actions, `admin_add_book` and `admin_delete_book`. Each checks the permission and the key itself. A link that changes something carries the key in its address, and the action checks it with `valid_key($_GET)`.
 
@@ -472,12 +494,12 @@ If a new version of your module has to change its table or settings, put an `upg
     Config::fallback('announcement', '');
 ```
 
-In the upgrader, `Config` isn't the class from the settings section. It has `Config::check()`, `Config::get()`, `Config::set()`, `Config::fallback()`, which sets a value only if there isn't one, and `Config::remove()`. Modules aren't loaded either, so you can't use your module's class unless you `require` its file. [Comments](https://github.com/chyrp/chyrp/blob/main/modules/comments/upgrades.php) has a longer example.
+In the upgrader, `Config` isn't the class from the settings section. It has `Config::check()`, `Config::get()`, `Config::set()`, `Config::fallback()`, which sets a value only if there isn't one, and `Config::remove()`. Modules aren't loaded either, so you can't use your module's class unless you `require` its file. [Comments](https://github.com/chyrp/chyrp/blob/v2.17.0/modules/comments/upgrades.php) has a longer example.
 
 ## Other files
 
 | File | What it's for |
 | --- | --- |
 | `pages/{action}.php` | A page on the site, for an action that has no `main_` method. |
-| `locale/{language}.mo` | Translations. See [Making an Extension Translatable](translating.md). |
-| `javascript.php`, `*.css`, `images/` | Your own files. Add scripts and styles to the theme with the `scripts` and `stylesheets` filters. |
+| `locale/{language}.mo` | Translations. See [Making an extension translatable](translating.md). |
+| `javascript.php`, `*.css`, `images/` | Your own files. Add scripts and styles to the theme with the `scripts` and `stylesheets` filters. If you print a `<link>` or `<script>` tag yourself, pass the address through `asset_url()`, so browsers load the file again when it changes. |

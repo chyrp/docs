@@ -1,7 +1,7 @@
 ---
 title: Triggers
 description: How modules and feathers respond to the triggers and filters Chyrp runs.
-checked: 2.11.1
+checked: 2.17.0
 ---
 
 # Triggers
@@ -47,7 +47,7 @@ The first argument is the value. Return the changed value:
 
 When several modules respond to a filter, each one gets what the one before it returned.
 
-If you return nothing, an empty string or an empty array, Chyrp keeps the value it had. To make a value empty, take it by reference and change it:
+If you return nothing, an empty array, or a string that's empty or only spaces, Chyrp keeps the value it had. To make a value empty, take it by reference and change it:
 
 ```php
 <?php
@@ -77,7 +77,7 @@ Modules run in the order they were enabled in. To choose where your module comes
     }
 ```
 
-Lower numbers run first. Methods without a priority run after all the methods that have one, whatever the number.
+Lower numbers run first. Methods without a priority run after all the methods that have one, whatever the number. Chyrp has one of its own: when **Enable Unicode Emoticons** is on in **Settings → Content**, its `emote` function responds to `markup_text` with priority 10.
 
 To respond with a method of another name, or with more than one method, use `addAlias()`. Its third argument is the priority, 10 if you leave it out:
 
@@ -97,6 +97,22 @@ To respond with a method of another name, or with more than one method, use `add
 
 The method you name has to be public.
 
+## Taking out another module's response
+
+`Trigger::current()->remove()` stops a method from responding to a trigger, for the rest of the request. Pass the trigger and the method as an array of the object and the method's name. For a module's method named after the trigger, that's the module and the trigger:
+
+```php
+<?php
+    class QuietSidebar extends Modules {
+        public function __init() {
+            if (module_enabled('announcement'))
+                Trigger::current()->remove('sidebar', array(Modules::$instances['announcement'], 'sidebar'));
+        }
+    }
+```
+
+Call it in `__init()`, when all modules and feathers are loaded. For a method added with `addAlias()`, `setPriority()` or `respondTo()`, pass the object and the method that was named there. That only works once it has been added: feathers run `__init()` before modules, and modules in the order they were enabled. Feathers are in `Feathers::$instances`.
+
 ## Method names to watch out for
 
 Any public method of a module is called if a trigger has its name, whether you meant it or not. Make helper methods `private`, or give them names that aren't in the lists.
@@ -113,7 +129,7 @@ $this->respondTo('delete_post', 'delete_file');
 
 The second argument is the method to run. Leave it out if the method has the trigger's name. A third argument sets the priority.
 
-These triggers run for every post, not only for the feather's own, so check `$post->feather` first. See [Anatomy of a Feather](feather-anatomy.md).
+These triggers run for every post, not only for the feather's own, so check `$post->feather` first. See [Anatomy of a feather](feather-anatomy.md).
 
 ## Adding triggers of your own
 
@@ -142,4 +158,4 @@ ${ book.title | book_title(book) }
 
 Start the names with your module's name or with what they're about, so that they don't clash with another module's.
 
-The code is in [includes/class/Trigger.php](https://github.com/chyrp/chyrp/blob/main/includes/class/Trigger.php).
+The code is in [includes/class/Trigger.php](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Trigger.php).

@@ -1,12 +1,12 @@
 ---
 title: Filter list
 description: Every filter Chyrp runs, what it changes and the file that runs it.
-checked: 2.11.1
+checked: 2.17.0
 ---
 
 # Filter list
 
-These are the filters that Chyrp 2.11.1 runs. [Triggers](../develop/triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
+These are the filters that Chyrp 2.17.0 runs. [Triggers](../develop/triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
 
 The first argument is the value to change. Parts in braces are filled in while Chyrp runs: `{model}_grab` is `post_grab` for posts. The files are in [Chyrp's repository](https://github.com/chyrp/chyrp).
 
@@ -25,6 +25,10 @@ Filters with two names run one after the other, the general one first. Respond t
 | `markup_page_title($title, $page)` | The titles of pages. | `includes/model/Page.php` |
 | `preview_{feather}($content, $field, $feather)` | The text of a field in the preview on the Write page, for one feather. | `includes/ajax.php` |
 | `preview($content, $field, $feather)` | The same for all of them, after the one above. | `includes/ajax.php` |
+
+Comments are marked up on the site only. Since 2.17, `markup_text` and `markup_comment_text` don't run for comments in the admin area, or for the comment that `add_comment`, `update_comment` and `delete_comment` get. To mark up a comment anywhere, load it with `new Comment($id, array('markup' => true))`.
+
+A module with a markup library of its own can use `Markup::once()`, as the Markdown module does. It marks up a text from outside, such as a comment, only once and keeps the result in `includes/caches/`. If it returns `null`, show the text with `Markup::plain()` instead.
 
 For posts, it's the feather that decides which of these a field goes through, with [`setFilter()`](../develop/feather-anatomy.md#filters). The ones that come with Chyrp use the names above, and other feathers may use others.
 
@@ -103,8 +107,8 @@ For the last one, Chyrp writes the class name with a capital: `Post_mood_attr`. 
 | --- | --- | --- |
 | `main_context($context)` | The variables for every template of the site. | `includes/controller/Main.php` |
 | `main_context_{template}($context)` | The variables for one template, after `main_context`. Slashes become underscores: `main_context_pages_index`. | `includes/controller/Main.php` |
-| `stylesheets($urls)` | The addresses of stylesheets to add. | `includes/class/Theme.php` |
-| `scripts($urls)` | The addresses of scripts to load. | `includes/class/Theme.php` |
+| `stylesheets($urls)` | The addresses of stylesheets to add. Chyrp adds a version to each with `asset_url()` afterwards, so browsers load a file again when it changes. | `includes/class/Theme.php` |
+| `scripts($urls)` | The addresses of scripts to load, also with a version added afterwards. | `includes/class/Theme.php` |
 | `links($links)` | The `<link>` tags for feeds. Each is an array with `href` and optionally `rel`, `title` and `type`. | `includes/class/Theme.php` |
 
 ## Admin area
@@ -142,7 +146,7 @@ Chyrp already knows which tab actions such as `manage_books`, `edit_book`, `dele
 The filter runs for everybody who can open an admin page, so check permissions if a notice isn't for all of them, and escape values you put in it. It isn't called for AJAX requests or for pages without the admin's layout. An admin theme with a `layout.twig` of its own prints the notices from `theme.admin_notices`.
 
 ```php
-static function admin_notices($notices) {
+public function admin_notices($notices) {
     if (Visitor::current()->group->can('change_settings') and empty(Config::current()->my_key))
         $notices[] = __('My Module needs a key. <a href="?action=my_settings">Enter it</a>.', 'my_module');
 
@@ -199,7 +203,8 @@ These only run if the module is enabled.
 | `cacher_regenerate_triggers($triggers)` | The names of the triggers that clear the whole cache. | `cacher/cacher.php` |
 | `cacher_regenerate_posts_triggers($triggers)` | The names of the triggers that clear the cached page of one post. Their first argument needs a `post()` method that returns the post. | `cacher/cacher.php` |
 | `sitemap_urls($entries)` | The addresses in the sitemap. Each is an array with `loc` and optionally `lastmod`. | `sitemap/sitemap.php` |
+| `aggregator_functions($functions)` | The functions that an aggregate's Post Attributes may call, as `name => number of arguments`. A function that isn't in the list leaves its value empty. | `aggregator/aggregator.php` |
 
 ## Filters in templates
 
-When a template uses a filter that Twig doesn't have, Chyrp runs the trigger with that name. The theme decides which. Stardust uses `read_more`, which the Read More module responds to, and `markup_post_text` and `markup_text` for the source of a quote.
+When a template uses a filter that Twig doesn't have, Chyrp runs the trigger with that name. The theme decides which. Stardust+ uses `read_more`, which the Read More module responds to, and `markup_post_text` and `markup_text` for the source of a quote.
