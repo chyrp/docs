@@ -12,14 +12,14 @@ A post's status decides who can read it. You choose it under **More Options** on
 
 | Status | Who can read the post |
 | --- | --- |
-| **Draft** | You, and groups with **View Drafts**. Nobody sees it on the home page or in the feed. |
+| **Draft** | Groups with **View Drafts**, and its author if their group has **View Own Drafts**. Nobody sees it on the home page or in the feed. |
 | **Public** | Everyone who may view the site. |
 | **Private** | Groups with **View Private Posts**. |
 | **Scheduled** | Nobody, until its **Timestamp** has passed; then it becomes **Public**. Before that, groups with **View Scheduled Posts** see it. |
 | **Registered Only** | Everyone who is logged in. |
-| A group's name, under **Group** | Members of that group, and you. |
+| A group's name, under **Group** | Members of that group, and the post's author. |
 
-In a new site, the Admin group has every permission, and the Friend group has **View Private Posts** and **View Scheduled Posts**. Members and guests see only public posts. To change who may do what, see [Groups and permissions](../people/groups.md).
+In a new site, the Admin group has every permission, and the Friend group has **View Private Posts** and **View Scheduled Posts**. Members also see **Registered Only** posts; guests see only public posts. To change who may do what, see [Groups and permissions](../people/groups.md).
 
 People who may read a post that isn't public see it on the site with a note above it, such as "This post is a draft." or "This post is scheduled to be published 2 weeks from now".
 
@@ -69,13 +69,13 @@ Use **Registered Only** for posts that every member may read, and a group for po
 
 ## Start every post with another status
 
-**Settings → Content → Default Post Status** sets the status that the Write page starts with. Choose **Registered Only** there for a site that only members can read. See [Content settings](../settings/content.md).
+**Settings → Content → Default Post Status** sets the status that the Write page starts with. Choose **Registered Only** there if most of your posts are for members. See [Content settings](../settings/content.md).
 
 ## What goes wrong
 
 **A scheduled post didn't appear at its time.** It goes public with the first visit to your site after that time. Open your site, and it appears.
 
-**Readers see a "404" for a private post.** They aren't logged in, or their group lacks the permission for that status. That's how private posts stay private.
+**Readers see a "404" for a private post.** They aren't logged in, or their group lacks the permission for that status.
 
 **Someone can't publish, only save.** Their group has **Add Drafts** but not **Add Posts**. Publish their draft for them, or give the group **Add Posts** under **Manage → Groups**.
 
