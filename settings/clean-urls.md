@@ -33,7 +33,7 @@ The old addresses keep working after the change, so links that others shared bef
 | A sub-page | `/?action=page&url=walks` | `/about/walks/` |
 | A month's archive | `/?action=archive&year=2026&month=12` | `/archive/2026/12/` |
 | A tag | `/?action=tag&name=harbour` | `/tag/harbour/` |
-| Page 2 of the front page | `/?page=2` | `/page/2/` |
+| Page 2 of the front page | `/?page=2` | `/page/2` |
 | The feed | `/?feed` | `/feed/` |
 | Log in | `/?action=login` | `/login/` |
 
@@ -80,9 +80,9 @@ Every post's address changes at once. Links on your own site follow; links that 
 ### Rules for a pattern that works
 
 - **Include `(url)` or `(id)`.** They are the only parts that are unique to one post. With only `(clean)` or dates, two posts can have the same address, and readers only reach one of them.
-- **Don't start with a part that can be the name of a folder.** Chyrp's folders `admin`, `includes`, `feathers`, `modules`, `themes` and `uploads` always win. With `(author)/(url)/`, the posts of a user named "admin" lead to the admin.
+- **Mind Chyrp's folders.** An address that is one of Chyrp's folders, such as `/admin/` or `/uploads/`, always leads to the folder. With `(url)/`, a post with the slug `admin` can't be reached; give it another slug.
 - **Mind your pages.** With `(url)/`, posts and pages share the same addresses. If a post and a page have the same slug, the post is shown.
-- **End with a slash, or don't, and stay with it.** Chyrp follows your choice for every other address too: without a slash at the end of the pattern, `/archive/` becomes `/archive`. A post's address only works exactly as the pattern makes it.
+- **End with a slash, or don't, and stay with it.** Chyrp follows your choice for every other address too: without a slash at the end of the pattern, `/archive/` becomes `/archive`. With a slash at the end, a post's address typed without it leads to "Not Found".
 
 ## Point an address of your own at part of your site
 
@@ -113,6 +113,6 @@ Both work best with clean URLs on. Leave the lines that modules added as they ar
 
 **You can't reach Settings → Routes because the admin is broken.** The admin is at `/admin/` with or without clean URLs. If that doesn't load either, set `clean_urls: false` in `includes/config.yaml.php`.
 
-**A post leads to "Not Found" but others work.** The address was typed without its last slash, or another post had the same address under a pattern without `(url)` or `(id)`.
+**A post leads to "Not Found" but others work.** The address was typed without its last slash. Add the slash, or open the post from your site.
 
 Next: [Users](../people/users.md)
