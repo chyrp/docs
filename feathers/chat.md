@@ -16,14 +16,14 @@ Go to **Extend → Feathers** and click **Enable** next to **Chat**. See [Feathe
 
 1. Click **Write**, then the **Chat** tab.
 2. Type a **Title**, or leave it empty.
-3. Click **HTML** (1) on the toolbar of **Dialogue**. The field becomes a plain text box. On a site with the visual editor turned off, there is no toolbar: skip this step.
+3. Click **HTML** (1) on the toolbar of **Dialogue**, so the field takes plain text. Without a toolbar, skip this step.
 4. Type or paste the conversation, one message per line: the name, a colon, then what they said.
 5. Click **Publish**.
 
 ![The Write page with the Chat feather: the HTML button of Dialogue marked 1, and a conversation typed one message per line.](../images/feathers/chat/feather-chat-form.webp)
 
 > [!WARNING]
-> Don't write the conversation in the visual editor. It turns the lines into paragraphs, and the post then shows the whole conversation as one line with its HTML code in it.
+> In 2.17.0 a chat written in the visual editor shows as one line with its HTML in it ([#753](https://github.com/chyrp/chyrp/issues/753)): write it with **HTML** on, as in step 3, or turn off **Enable WYSIWYG Text Editor** in [Settings → Content](../settings/content.md#enable-wysiwyg-text-editor).
 
 ## Write the dialogue
 
@@ -42,6 +42,8 @@ June (me): Which one?
 | An address in brackets after a name, such as `Teo (https://example.com/):` | Links that name to the address. Add it to the name's first line; the later ones follow. You can't combine it with `(me)`. |
 | A time at the start of a line, such as `[19:02]`, `19:02:33` or `(9:15 pm)` | Left out, so you can paste a chat log with its times. |
 
+In 2.17.0 Chyrp splits each line at its last colon ([#753](https://github.com/chyrp/chyrp/issues/753)), so leave colons out of what people say: write `10.30` for a time.
+
 The help icon next to **Dialogue** repeats how to use `(me)` and links.
 
 ## The fields
@@ -55,7 +57,7 @@ A chat without a title gets its name from the first line of the dialogue, for th
 
 ## Change a conversation
 
-Open the post from **Manage → Posts**. **Dialogue** opens as plain text, with the note "Editing as plain text. Switch to the visual editor to convert it to formatted paragraphs." Make your changes there and click **Save**. Don't click **HTML** to switch to the visual editor, or the lines become paragraphs.
+Open the post from **Manage → Posts**. **Dialogue** opens as plain text, with the note "Editing as plain text. Switch to the visual editor to convert it to formatted paragraphs." Make your changes there, leave **HTML** on, and click **Save**.
 
 ## How it looks
 
@@ -68,9 +70,9 @@ In the feed, the entry holds the conversation as a list, one message per item. I
 ## If something goes wrong
 
 - **"Dialogue can't be blank."** You clicked **Publish** or **Save** with nothing in **Dialogue**.
-- **The post shows one long line with `<p>` in it.** The conversation was written in the visual editor. Edit the post, click **HTML**, put each message on its own line and remove the `<p>`, `</p>` and `<br>` tags, then click **Save**. To avoid it for good, turn off **Enable WYSIWYG Text Editor** in [Settings → Content](../settings/content.md#enable-wysiwyg-text-editor).
-- **Part of a message shows as the name.** Chyrp splits each line at its last colon, so a colon inside the message moves everything before it into the name. Leave colons out of what people say: write `10.30` for a time, and use a dash where you'd use a colon.
+- **The post shows one long line with `<p>` in it.** It was written in the visual editor: edit the post, click **HTML**, put each message on its own line without the `<p>`, `</p>` and `<br>` tags, and click **Save**.
+- **Part of a message shows as the name.** The message has a colon in it: edit the post and take the colon out.
 - **A line is missing.** It had no name with a colon or angle brackets in front. Add the speaker's name.
-- **A name in the title bar has a time in front.** A chat without a title is named after its first line as you typed it, time included. Give the post a **Title**.
+- **A name in the title bar has a time in front.** In 2.17.0 a chat without a title keeps the time in its name ([#753](https://github.com/chyrp/chyrp/issues/753)): give the post a **Title**.
 
 Next: [File feather](file.md)
