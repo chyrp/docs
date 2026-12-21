@@ -27,7 +27,7 @@ The old addresses keep working after the change, so links that others shared bef
 ### Addresses with and without clean URLs
 
 | What | Without clean URLs | With clean URLs |
-|---|---|---|
+| --- | --- | --- |
 | A post | `/?action=view&url=low-tide` | `/2026/12/01/low-tide/` (from **Post View URL**) |
 | A page | `/?action=page&url=about` | `/about/` |
 | A sub-page | `/?action=page&url=walks` | `/about/walks/` |
@@ -46,7 +46,7 @@ Modules add their own, such as `/category/boats` for Categorize and `/sitemap.xm
 Write the address after your site's own, using any of these parts and your own text between them:
 
 | Part | What it becomes | Example |
-|---|---|---|
+| --- | --- | --- |
 | `(year)` | The year the post was written | 2026 |
 | `(month)` | Its month | 12 |
 | `(day)` | Its day | 01 |

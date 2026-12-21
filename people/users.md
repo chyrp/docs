@@ -29,13 +29,13 @@ Chyrp says "User added." Give the new user their username and password; Chyrp do
 
 ![The New User form, with its Settings and Information parts.](../images/people/users/new-user.webp)
 
-**Settings**
+Under **Settings**:
 
 - **Login:** the username, which they log in with. It can't be in use already, as a username or as an e-mail address.
 - **Group:** what they may do. The **Default User Group** from **Settings → Users** comes first. See [Groups and permissions](groups.md).
 - **Password** and **Confirm:** the same password twice.
 
-**Information**
+Under **Information**:
 
 - **Full Name:** shown instead of the username where your theme names authors. Optional.
 - **E-Mail:** required, and only one account can have each address. They can log in with it instead of their username, and their lost-password e-mails go there.

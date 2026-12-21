@@ -11,7 +11,7 @@ Chyrp never asks what one person may do; it asks what their group may do. Every 
 ## The groups of a new site
 
 | Group | Who it is for | What it may do |
-|---|---|---|
+| --- | --- | --- |
 | **Admin** | You and whoever runs the site with you | Everything |
 | **Member** | People who register, the **Default User Group** | View Site |
 | **Friend** | People you let read your private posts | View Site, View Private Posts, View Scheduled Posts |
@@ -76,7 +76,7 @@ A new site has 27 permissions. Modules add their own when you enable them.
 ### Site
 
 | Permission | What it allows |
-|---|---|
+| --- | --- |
 | **View Site** | Seeing the site at all. Without it, a group sees "Access Denied" everywhere but the pages to log in, register and get a new password. |
 | **Change Settings** | Everything under **Settings**, the **Themes** and **Theme Editor** pages, and **Import** and **Export** under **Manage**. Also the notice of a new Chyrp version. **Themes** and **Theme Editor** appear under **Extend**, so the group needs **Toggle Extensions** too to find them. |
 | **Toggle Extensions** | **Extend → Modules** and **Extend → Feathers**: enabling and disabling them. |
@@ -84,7 +84,7 @@ A new site has 27 permissions. Modules add their own when you enable them.
 ### Posts and drafts
 
 | Permission | What it allows |
-|---|---|
+| --- | --- |
 | **View Private Posts** | Reading posts whose status is Private. |
 | **View Scheduled Posts** | Reading scheduled posts before their time. |
 | **Add Posts** | Writing and publishing posts. |
@@ -103,14 +103,14 @@ Posts for one group, chosen as a post's status, are seen by that group's members
 ### Pages
 
 | Permission | What it allows |
-|---|---|
+| --- | --- |
 | **View Pages** | Reading private pages. Public pages are seen by everyone with **View Site**. |
 | **Add Pages**, **Edit Pages**, **Delete Pages** | Writing, editing and deleting pages, anyone's. |
 
 ### Users and groups
 
 | Permission | What it allows |
-|---|---|
+| --- | --- |
 | **Add Users**, **Edit Users**, **Delete Users** | Adding, editing and deleting user accounts, including their group and password. |
 | **Add Groups**, **Edit Groups**, **Delete Groups** | Adding, editing and deleting groups and their permissions. |
 
@@ -120,7 +120,7 @@ Posts for one group, chosen as a post's status, are seen by that group's members
 ### Permissions that modules add
 
 | Permission | Module | What it allows |
-|---|---|---|
+| --- | --- | --- |
 | **Add Comments** | Comments | Commenting on posts whose comments are open. |
 | **Add Comments to Private Posts** | Comments | Commenting on posts whose **Comment Status** is Private. |
 | **Edit Comments**, **Edit Own Comments** | Comments | Editing anyone's comments, or their own. |

@@ -44,7 +44,7 @@ Colors are written as `#` and six hexadecimal digits, as most color pickers show
 ### The colors you can change
 
 | Name | Where it shows | Light | Dark |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `--header-bg` | The top band | `#111` | `#0c0c0c` |
 | `--header-text` | The site's name in the top band | `#eee` | the same |
 | `--heading` | The main heading of each page | `#344469` | `#bcc7ea` |

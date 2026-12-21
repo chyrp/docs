@@ -85,7 +85,7 @@ To change the colors themselves, see [Change the theme's colors](theme-colors.md
 ## Where things come from
 
 | What you see | Where you change it |
-|---|---|
+| --- | --- |
 | The name and the line under it | **Settings → General** |
 | How many posts a page shows | **Settings → Content** |
 | The Pages list | Each page's **Show in pages list?** when you write it |

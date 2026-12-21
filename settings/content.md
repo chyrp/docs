@@ -13,7 +13,7 @@ checked: 2.17.0
 Change what you need and click **Update**. The table shows what a new site starts with.
 
 | Field | Default |
-|---|---|
+| --- | --- |
 | **Posts Per Page** | 5 |
 | **Next Page** | Separate pages |
 | **Feed Posts Limit** | 20 |

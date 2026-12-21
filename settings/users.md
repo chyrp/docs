@@ -13,7 +13,7 @@ checked: 2.17.0
 Change what you need and click **Update**.
 
 | Field | Default |
-|---|---|
+| --- | --- |
 | **Registration** | off |
 | **Activate by email** | off |
 | **Enable Recaptcha** | off |

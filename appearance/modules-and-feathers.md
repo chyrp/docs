@@ -52,7 +52,7 @@ Modules that keep things in the database ask first what happens to them, on a pa
 If you drag a module to **Disabled** instead, your browser asks the same question: **OK** deletes the data, **Cancel** keeps it.
 
 | Module | What "Delete Data" deletes |
-|---|---|
+| --- | --- |
 | Comment System | Every comment, trackback and pingback |
 | Tagginator | All tags, from every post |
 | Categorize | All categories, and each post's category |
