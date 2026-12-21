@@ -844,6 +844,7 @@
   padding: 16
   widths: [desktop, phone]
   alt: The Lost Password form.
+
 # Upkeep: Upgrade Chyrp
 
 - id: upgrader-halt
