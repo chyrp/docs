@@ -1,6 +1,6 @@
 ---
 title: Import and export
-description: Bring posts from another Chyrp site, WordPress, Tumblr, TextPattern or MovableType, and export your own content.
+description: Bring posts from another Chyrp site, WordPress, TextPattern or MovableType, and export your own content.
 checked: 2.17.0
 ---
 
@@ -13,7 +13,7 @@ checked: 2.17.0
 
 ## Before you import
 
-- **Turn on the feathers the posts need.** Posts of a disabled feather are imported but don't show. WordPress needs Text; Tumblr needs Text, Video, Audio, Chat, Photo, Quote and Link. See [Choose a feather](../writing/choose-a-feather.md#turn-on-more-feathers).
+- **Turn on the feathers the posts need.** Posts of a disabled feather are imported but don't show. WordPress, TextPattern and MovableType need Text. See [Choose a feather](../writing/choose-a-feather.md#turn-on-more-feathers).
 - **Turn on the modules for what comes with the posts.** Comments are imported only with the Comment System on, tags only with Tagginator, categories only with Categorize.
 - **Check the uploads folder.** Chyrp can copy pictures from the old site into it; see [Pictures from the old site](#pictures-from-the-old-site).
 
@@ -53,19 +53,16 @@ Import groups and users before posts, in one go as above, so the posts find thei
 
 Chyrp says "WordPress content successfully imported!".
 
-- Posts become text posts. With the **Wordpress Post Types Importer** module on, WordPress's post formats, such as Image and Quote, become posts of the matching feather.
+- Posts become text posts. With the **Wordpress Post Types Importer** module on, posts with WordPress's Link, Quote, Video and Image formats become posts of the matching feather, if it's turned on. An Image post becomes a photo post only when its picture is copied; see [Pictures from the old site](#pictures-from-the-old-site).
 - Published posts become **Public**, private and password-protected ones **Private**, and every other kind, such as drafts, **Draft**. Sticky posts are pinned.
 - WordPress pages become Chyrp pages, without **Show in pages list?**. Tick it for those you want in the menu; see [Add a page to the menu](../writing/add-a-page-to-the-menu.md).
 - Categories, tags and comments come along with their modules on. The category "Uncategorized" is left out.
 
 If Chyrp says "File does not seem to be a valid WordPress export file, or could not be parsed. Please check your PHP error log.", the file isn't a WordPress export, or it was cut off while downloading. Export it again.
 
-## Import from Tumblr
+## Tumblr
 
-1. Under **Tumblr**, type the blog's address in **Your Tumblr URL**, such as `https://example.tumblr.com`.
-2. Click **Import**.
-
-Chyrp reads the blog's public posts from Tumblr, 50 at a time, and makes a post of the matching feather for each. Audio posts can't be imported. When it's done, Chyrp says "Tumblr content successfully imported!". If Tumblr doesn't answer, Chyrp says "Content could not be retrieved from the given URL."
+In 2.17.0, the **Tumblr** part of **Manage → Import** can't read Tumblr's posts as Tumblr sends them today and makes empty posts that don't show, so don't use it.
 
 ## Import from TextPattern or MovableType
 
@@ -76,11 +73,13 @@ These two read the other blog's MySQL database directly, so your Chyrp server ha
 3. Fill in **What URL is used for embedded media?** if the posts have pictures.
 4. Click **Import**.
 
-If the details are wrong, Chyrp says "Could not connect to the specified TextPattern database." or "Could not connect to the specified MovableType database."
+TextPattern brings its articles and their comments. MovableType brings entries with their comments and tags, its pages, and its authors, who become users of your site in the default group unless one has your login or an e-mail address your site already has.
+
+If the details are wrong, 2.17.0 stops with a PHP error, "Uncaught mysqli_sql_exception", instead of a message: check them and click **Import** again.
 
 ## Pictures from the old site
 
-**What URL is used for embedded media?** is the address where the old blog kept its pictures, such as `https://old.example.com/uploads/`. Chyrp copies every file the posts link to under that address into your uploads folder, and changes the links to the copies. Leave it empty to keep linking to the old site.
+**What URL is used for embedded media?** is the address where the old blog kept its pictures, such as `https://old.example.com/uploads/`. Chyrp copies every picture, sound, video and PDF file that the posts link to under that address into your uploads folder, and changes the links to the copies. Leave it empty to keep linking to the old site.
 
 The old site has to be online, at a public address, while you import. The files of photo, audio and file posts from another Chyrp site aren't copied this way: copy its uploads folder into yours, with the same file names, before you import.
 
