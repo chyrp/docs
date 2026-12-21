@@ -56,7 +56,7 @@ The module adds these permissions. Tick them for each group under **Manage → G
 | **Delete Own Comments** | Deleting one's own comments. |
 | **Can Use HTML In Comments** | Using any HTML, not only the **Allowed HTML Tags**. |
 
-Users with **Edit Comments** or **Delete Comments** see **Manage → Comments**. To open **Manage → Spam**, they need both. [Moderate comments](../managing/comments.md) shows how to approve, edit and delete them.
+Users with **Edit Comments** or **Delete Comments** see every comment under **Manage → Comments**; users with only **Edit Own Comments** or **Delete Own Comments** see their own there. To open **Manage → Spam**, they need both **Edit Comments** and **Delete Comments**. [Moderate comments](../managing/comments.md) shows how to approve, edit and delete them.
 
 ## Close comments on one post
 
@@ -66,7 +66,7 @@ Each post has a **Comment Status** under **More Options ↓** on the Write and E
 | --- | --- |
 | **Open** | Every group with **Add Comments**. The default. |
 | **Closed** | Nobody. The post shows "Comments are not accepted on this entry." |
-| **Private** | Groups with **Add Comments to Private Posts**. |
+| **Private** | Groups with both **Add Comments** and **Add Comments to Private Posts**. |
 | **Registered Only** | Logged-in users with **Add Comments**. Visitors see a link to log in. |
 
 ## What readers see
