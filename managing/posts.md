@@ -70,7 +70,7 @@ On your site, each post you may change has **Edit** and **Delete** links under i
 1. Click **delete** next to the post in **Manage → Posts**, or **Delete** (1) on the edit page.
 2. Chyrp asks "Are you sure you want to delete …?" and shows the post's beginning. Click **DESTROY!**.
 
-**Cancel** goes back without deleting. On your site, **Delete** asks in a dialog box instead, and removes the post from the page when you confirm.
+**Cancel** goes back without deleting. On your site, **Delete** asks in a dialog box instead, and deletes the post when you click **OK**.
 
 ![The page that asks whether to delete a post, with DESTROY! and Cancel.](../images/managing/posts/delete-post.webp)
 
