@@ -104,6 +104,6 @@ A new server often has no mail program, so `mail()` has nowhere to send to. One 
 - **You forgot your own password:** see [Locked out of the admin](locked-out.md).
 - **Stop asking new users to activate by e-mail:** clear **Activate by email** in **Settings → Users** until mail works.
 
-![Editing a user, with the Approved? box and the Group menu marked.](../images/troubleshooting/email/edit-user-approved.webp)
+![Editing a user, with the Approved? box (1) and the Group menu (2) marked.](../images/troubleshooting/email/edit-user-approved.webp)
 
 Next: [Uploads fail or are too large](uploads.md)

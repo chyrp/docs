@@ -408,7 +408,7 @@
   mark:
     - { selector: "#approved", at: right }
     - { selector: "#group", at: right }
-  alt: Editing a user, with the Approved? box and the Group menu marked.
+  alt: Editing a user, with the Approved? box (1) and the Group menu (2) marked.
 
 # Troubleshooting: Uploads fail or are too large
 

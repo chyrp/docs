@@ -78,7 +78,7 @@ If you can't change the server's settings, go back to plain addresses. Your post
 2. Clear **Clean URLs?**.
 3. Click **Update**.
 
-![The Routes settings, with Clean URLs? marked.](../images/troubleshooting/not-found/routes-clean-urls.webp)
+![The Routes settings, with Clean URLs? ringed.](../images/troubleshooting/not-found/routes-clean-urls.webp)
 
 If you're logged out, you can't get back in this way: the login form sends you to `/login/`, which is one of the addresses that fail. Turn clean URLs off in the settings file instead:
 
