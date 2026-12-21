@@ -39,7 +39,7 @@ Under **More Options ↓**, the Audio feather adds one field:
 | --- | --- |
 | **From URL?** | The address of a sound file on the web, used when you choose no file under **Audio File**. Chyrp copies the file to your site. |
 
-The Audio feather doesn't make the post's address from its title. A new audio post gets `audio.` and its number, such as `audio.42`, unless you type a **Slug** under **More Options ↓**. Without a title, the post takes its name from the first line of the description.
+In 2.17.0 the Audio feather doesn't make the post's address from its title ([#754](https://github.com/chyrp/chyrp/issues/754)): a new audio post gets `audio.` and its number, such as `audio.42`, unless you type a **Slug** under **More Options ↓**. Without a title, the post takes its name from the first line of the description.
 
 ## Change the recording of a post
 
