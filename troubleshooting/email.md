@@ -12,7 +12,7 @@ Chyrp sends e-mail with PHP's `mail()` function, which hands each message to the
 
 - **Lost Password:** a link to reset the password, then a second e-mail with the new password.
 - **Registration:** a link to activate the account, when **Activate by email** is on in **Settings → Users**.
-- **Comments:** with the Comments module on, a note to commenters who asked to hear about new comments on a post.
+- **Comments:** with the Comment System module on, a note to commenters who asked to hear about new comments on a post.
 
 The activation and comment e-mails come from the **Contact E-Mail Address** in **Settings → General**. The Lost Password e-mails name no sender, so the server uses its default address.
 
@@ -74,11 +74,13 @@ A new server often has no mail program, so `mail()` has nowhere to send to. One 
 
     `from` is the sender for every message. msmtp also adds it as the visible sender to messages that have none, such as the Lost Password e-mails.
 
-3. Put the password into `/etc/msmtp-password`, and let only root and the web server's user read it:
+3. Put the password into `/etc/msmtp-password`, and let only root and the web server's user read it. msmtp runs as the web server's user, so that user also needs to write its log:
 
     ```sh
     sudo chown root:www-data /etc/msmtp-password /etc/msmtprc
     sudo chmod 640 /etc/msmtp-password /etc/msmtprc
+    sudo touch /var/log/msmtp.log
+    sudo chown www-data /var/log/msmtp.log
     ```
 
     Use the web server's user of your system in place of `www-data`.
@@ -97,7 +99,7 @@ A new server often has no mail program, so `mail()` has nowhere to send to. One 
 
 ## Let people in while e-mail is broken
 
-- **Someone can't activate their account:** go to **Manage → Users**, edit the user, tick **Approved?**, choose a **Group** such as Member, and click **Update**. Accounts waiting for activation are in the guest group until then, so choosing a group matters.
+- **Someone can't activate their account:** go to **Manage → Users**, edit the user, tick **Approved?** (1), choose a **Group** (2) such as Member, and click **Update**. Accounts waiting for activation are in the guest group until then, so choosing a group matters.
 - **Someone forgot their password:** edit the user in **Manage → Users**, type a new password in **New Password?** and **Confirm**, click **Update**, and give them the password.
 - **You forgot your own password:** see [Locked out of the admin](locked-out.md).
 - **Stop asking new users to activate by e-mail:** clear **Activate by email** in **Settings → Users** until mail works.
