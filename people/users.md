@@ -73,7 +73,7 @@ Chyrp won't let you untick **Approved?** for your own account. It also won't let
 
 For posts and drafts, choose one:
 
-- **Attribute posts to:** and a user from the list. The posts stay where they are, under that user's name. The list starts with you.
+- **Attribute posts to:** and a user from the list. The posts stay where they are, under that user's name.
 - **Delete posts.** The posts are deleted with the user, with their comments.
 
 Pages have the same two choices: **Attribute pages to:** or **Delete pages.** A deleted page's sub-pages stay, moved to the top level.
@@ -89,7 +89,7 @@ You can't delete the last account that can manage users, so your site always has
 
 **"That username is already in use."** Another account has that username, or uses it as its e-mail address. Choose another.
 
-**"Invalid e-mail address."** Chyrp accepts addresses whose last part has two to four letters, such as `.com` or `.info`. An address at a longer domain ending, such as `.photography`, is refused; use another address for now.
+**"Invalid e-mail address."** Chyrp accepts addresses whose last part has two to four letters, such as `.com` or `.info`. An address at a longer domain ending, such as `.photography`, is refused; use another address.
 
 **A user sees "Access Denied" after logging in.** Their group is **Banned**, or another group without **View Site**. Check the **Group** on their Edit form.
 
