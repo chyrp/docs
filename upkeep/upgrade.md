@@ -57,6 +57,8 @@ The upgrader first asks you to make sure you're ready.
 
 If the key is wrong, the upgrader says "That is not this site's security key." Copy the value again: only the letters and digits after `secure_hashkey:`, without quotation marks.
 
+If the upgrader shows **Add a key first**, the configuration file has no `secure_hashkey`. Add the line it shows, save the file and click **Reload**. See [Upgrade an old site](upgrade-an-old-site.md#upgrade).
+
 The upgrader then lists each task it did, each with **success!** or **failed!**, and ends with **Done!**. Only the tasks your site needs are listed: from one release to the next, that's often a line or two, or none. Under the list:
 
 - **What now?** says to look for failed tasks, to run the upgrader again for modules and feathers that have upgrade tasks, and to delete `upgrade.php` when you're done.
