@@ -1,0 +1,17 @@
+{
+  "name": "chyrp-docs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node tools/check/check.mjs && markdownlint-cli2",
+    "check:release": "node tools/check/check.mjs --release && markdownlint-cli2"
+  },
+  "devDependencies": {
+    "github-slugger": "2.0.0",
+    "markdownlint-cli2": "0.24.2",
+    "yaml": "2.9.1"
+  }
+}
