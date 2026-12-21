@@ -2,6 +2,7 @@
 # throwaway Chyrp site and writes images/<section>/<page>/<id>.webp and <id>.dark.webp,
 # plus <id>.phone.webp and <id>.phone.dark.webp when the phone width is asked for.
 # A page names only the light file: ![alt](../images/writing/write-a-post/write-text-form.webp)
+# A picture taken only at the phone width (widths: [phone]) is named by its .phone file.
 #
 # The site: Chyrp at chyrp-version, on SQLite, at https://example.com, filled by Chyrp's
 # tools/seed.php (the harbour town "Port Ellery Notes"; users admin, mara, teo, june and

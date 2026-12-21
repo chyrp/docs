@@ -61,6 +61,8 @@ The admin is at `/admin/` on your site, such as `https://example.com/admin/`. It
 
 On a phone, the pages of the tab are under a **Menu** button.
 
+![The admin on a phone, with the Menu of the Manage tab open.](../images/start/tour/admin-phone-menu.phone.webp)
+
 Messages appear at the top of the page: what was saved, what went wrong, and a notice when a new Chyrp release is out.
 
 People see only the tabs and pages they may use. Someone who may only write and edit their own posts, for example, sees Write and Manage.

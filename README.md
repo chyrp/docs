@@ -51,7 +51,7 @@ checked: 2.17.0
 - The Markdown is [Markdown Extra](https://michelf.ca/projects/php-markdown/extra/), plus notes and warnings as `> [!NOTE]`, `> [!TIP]` and `> [!WARNING]`, keys as `<kbd>Ctrl</kbd>`, tabs between `<!-- tabs -->` and `<!-- /tabs -->` with a `#### Name` heading for each, and `{since 2.15}` after a heading for a part added later. `_template.md` shows each of them.
 - Write to the reader, in the present tense: "Click **Publish**." Headings say what the reader does, and steps are numbered, one action each.
 - Names on screen are written as Chyrp shows them, in bold: **Settings → Content**. Chyrp's spelling is American: color, license.
-- A picture goes where a screen is involved, a crop where the reader needs one place on it. Name only the light picture; the dark one is found next to it. Every picture has alt text.
+- A picture goes where a screen is involved, a crop where the reader needs one place on it. Name only the light picture; the dark one is found next to it. A picture taken only at a phone's width has no desktop file: name its `.phone` file. Every picture has alt text.
 - Link to other pages with relative links to the `.md` file, with an anchor where it helps: `[Triggers](develop/triggers.md#responding-to-a-filter)`.
 - Fenced code blocks name their language: `php`, `twig`, `yaml`, `nginx`, `apache`, `caddy`, `sh`, `sql`.
 - [`tools/check/words.txt`](tools/check/words.txt) lists the words the pages never use.
