@@ -25,9 +25,9 @@ Every post is made with a **feather**. A feather decides which fields the Write 
 | Text | Writing with an optional title. |
 | Photo | A picture, with a title and a caption. |
 | Quote | A quotation and its source. |
-| Link | A link to another site, with a name and a description. |
-| Video | A video, with a caption. |
-| Audio | A sound file with a description. |
+| Link | A link to another site, with a title and a description. |
+| Video | A video, with a title and a caption. |
+| Audio | A sound file, with a title and a description. |
 | Chat | A conversation, one line per speaker. |
 | File | A file for visitors to download, with a caption. |
 
@@ -52,7 +52,5 @@ Everyone who logs in has an account, and every account belongs to a **group**. T
 ## Try it
 
 The [Chyrp demo](https://demo.chyrp.net/) runs a whole Chyrp site in your browser. You can write, change settings and turn modules on and off without installing anything.
-
-When you're ready, check the [Requirements](requirements.md) and [Install Chyrp](install.md).
 
 Next: [Requirements](requirements.md)
