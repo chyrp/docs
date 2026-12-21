@@ -36,7 +36,7 @@ If you forgot your password, Chyrp e-mails you a link that gets you a new one.
 5. Chyrp e-mails you a second time, with a new password.
 6. Log in with it, then choose your own password under **User Controls**, at **New Password** and once more below.
 
-Your old password keeps working until step 4. If you didn't ask for the e-mail, ignore it.
+Your old password keeps working until step 4.
 
 If the page says "E-Mail could not be sent. Your password hasn't changed.", your server can't send e-mail. Someone with **Edit Users** can set a new password for you under **Manage → Users**; see [Users](users.md#edit-a-user). For your own admin account, see [Locked out of the admin](../troubleshooting/locked-out.md).
 

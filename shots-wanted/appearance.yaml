@@ -1,0 +1,49 @@
+# Pictures wanted for the Appearance section.
+
+- id: themes
+  page: appearance/change-the-theme
+  as: admin
+  url: /admin/?action=themes
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  alt: Extend → Themes, with Stardust+ marked Current Theme and the admin's Default theme under Admin Themes.
+
+# As a guest, so the admin bar stays out of the picture.
+- id: front-page
+  page: appearance/stardust
+  url: /
+  shot: screen
+  widths: [desktop, phone]
+  alt: The front page in Stardust+, with the black top band, the posts on the left and the sidebar on the right.
+
+- id: theme-toggle
+  page: appearance/stardust
+  url: /
+  shot: element
+  selector: "body > header"
+  mark: ["#theme-toggle"]
+  alt: The top band of Stardust+ with the site's name, its description and the button for light and dark (1).
+
+- id: theme-editor
+  page: appearance/theme-colors
+  as: admin
+  url: /admin/?action=theme_editor&file=stylesheets/stardust.css
+  shot: element
+  selector: "#theme_editor_content"
+  alt: The Theme Editor with stardust.css open at the top, where the light colors are listed, and the theme's files on the left.
+
+- id: modules
+  page: appearance/modules-and-feathers
+  as: admin
+  url: /admin/?action=modules
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  alt: Extend → Modules, with the enabled modules and their Disable buttons on the left and the disabled ones with Enable on the right.
+
+- id: disable
+  page: appearance/modules-and-feathers
+  as: admin
+  url: /admin/?action=disable&module=comments&confirm
+  shot: element
+  selector: "#content"
+  alt: The page that asks whether to disable the Comment System and keep its comments, or delete them.
