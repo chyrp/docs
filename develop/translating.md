@@ -34,9 +34,7 @@ ${ "%d book" | translate_plural("%d books", count, "reading_list") | format(coun
 
 For text that Chyrp itself already has, such as "Update" or "Access Denied", leave the domain out in PHP and in admin templates, and Chyrp's own translation is used.
 
-These are translated without a function:
-
-- `name`, `description`, `notifications` and `confirm` in `info.yaml`
+`name`, `description`, `notifications` and `confirm` in `info.yaml` are translated without a function.
 
 The names of permissions, as in `Group::add_permission('manage_books', 'Manage Books')`, are collected into the `.pot` file as well. The pages for adding and editing groups look them up in Chyrp's own translations, though, not in your module's.
 
@@ -85,4 +83,4 @@ feathers/review/locale/de_DE.mo
 themes/your_theme/locale/de_DE.mo
 ```
 
-The name has to be exactly the same as that of Chyrp's own translation in `includes/locale/`. The language menu under Settings lists the files there, so an extension's translation is only used if Chyrp has one for the same language. The download comes without any translations; texts without one are shown in English.
+The name has to be exactly the same as that of Chyrp's own translation in `includes/locale/`. **Language** under **Settings → General** lists the files there, so an extension's translation is only used if Chyrp has one for the same language. The download comes without any translations; texts without one are shown in English.
