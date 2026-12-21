@@ -202,7 +202,7 @@ Categorize also calls `manage_comments_column_header()` on its own page, in `mod
 | --- | --- | --- |
 | `add_attachment($attachment)` | After a file is attached. | `attachments/model.Attachment.php` |
 | `update_attachment($attachment, $old)` | After an attachment is changed. | `attachments/model.Attachment.php` |
-| `delete_attachment($attachment)` | Before an attachment's row is deleted. Its file may be gone already. | `includes/class/Model.php` |
+| `delete_attachment($attachment)` | Before an attachment's row is deleted. Its file may be gone already. It's run by Chyrp's `includes/class/Model.php`. | `attachments/model.Attachment.php` |
 | `likes_javascript()` | In the script of the Likes module. | `likes/javascript.php` |
 | `manage_aggregates_column_header()` | In the table's header on Manage Aggregates. Print a `<th>`. | `aggregator/pages/admin/manage_aggregates.twig` |
 | `manage_aggregates_column($aggregate)` | In each row on that page. Print a `<td>`. | `aggregator/pages/admin/manage_aggregates.twig` |
