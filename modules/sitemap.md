@@ -35,7 +35,7 @@ A site with more than 50,000 addresses gets a sitemap index, which points to num
 
 Chyrp doesn't come with a `robots.txt`. Do one of these:
 
-- Add a line with your sitemap's address to your own `robots.txt`, in the folder where Chyrp is installed:
+- Add a line with your sitemap's address to your own `robots.txt`. It belongs at the top of your domain, such as `https://example.com/robots.txt`, even when Chyrp is in a folder:
 
     ```text
     Sitemap: https://example.com/sitemap.xml
