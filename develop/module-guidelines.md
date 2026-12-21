@@ -1,4 +1,10 @@
-# Module Guidelines
+---
+title: Module guidelines
+description: 'What to get right before you share a module: security, storage, the database, and working with other modules.'
+checked: 2.11.1
+---
+
+# Module guidelines
 
 These are the things to get right before you share a module. [Anatomy of a Module](module-anatomy.md) shows how to do them.
 

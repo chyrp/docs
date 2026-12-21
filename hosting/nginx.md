@@ -1,4 +1,9 @@
-# Other Server Software
+---
+title: nginx
+description: Run Chyrp on nginx with clean URLs.
+---
+
+# nginx
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 > Use the server settings under [Requirements](https://github.com/chyrp/chyrp#requirements) in the Chyrp README instead. They also stop uploaded files from running as scripts, which the examples below don't.

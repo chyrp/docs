@@ -1,4 +1,10 @@
-# Anatomy of a Module
+---
+title: Anatomy of a module
+description: 'Two modules from start to finish: settings, the sidebar, a database table, a permission and pages of their own.'
+checked: 2.11.1
+---
+
+# Anatomy of a module
 
 This page goes through two modules. The first one shows a message in the sidebar and has a settings page. The second one has a database table, a permission, a page on the site and a page in the admin area.
 

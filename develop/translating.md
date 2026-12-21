@@ -1,4 +1,10 @@
-# Making an Extension Translatable
+---
+title: Making an extension translatable
+description: Mark the text of a module, feather or theme for translation with gettext.
+checked: 2.11.1
+---
+
+# Making an extension translatable
 
 Chyrp uses [gettext](https://www.gnu.org/software/gettext/) for translations. You write the text in English and wrap it in a function. Translators get a list of those texts, the `.pot` file, and make a `.mo` file for their language.
 

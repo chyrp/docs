@@ -1,3 +1,8 @@
+---
+title: Chyrp documentation
+description: Install, write, manage and extend a Chyrp 2.x site.
+---
+
 # Chyrp documentation
 
 Documentation for Chyrp 2.x.

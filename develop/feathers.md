@@ -1,3 +1,9 @@
+---
+title: Feathers
+description: What a feather is, the eight that come with Chyrp, and where to start making one.
+checked: 2.11.1
+---
+
 # Feathers
 
 A feather is a type of post. Each one decides which fields the Write page shows, how a post is saved and what its title, excerpt and feed entry are. The theme decides how the post looks.

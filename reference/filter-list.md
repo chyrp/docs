@@ -1,4 +1,10 @@
-# Filter List
+---
+title: Filter list
+description: Every filter Chyrp runs, what it changes and the file that runs it.
+checked: 2.11.1
+---
+
+# Filter list
 
 These are the filters that Chyrp 2.11.1 runs. [Triggers](../develop/triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
 

@@ -1,4 +1,9 @@
-# Routes
+---
+title: Routes and controllers
+description: How Chyrp turns an address into an action, and how to add routes of your own.
+---
+
+# Routes and controllers
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 

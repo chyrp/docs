@@ -1,4 +1,9 @@
-# Terminology
+---
+title: Words used in Chyrp
+description: What feathers, modules, themes, pages and posts are in Chyrp.
+---
+
+# Words used in Chyrp
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 

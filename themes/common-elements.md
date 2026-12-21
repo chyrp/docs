@@ -1,4 +1,9 @@
-# Common Theme Elements
+---
+title: Common theme elements
+description: 'The Twig most themes use: inheritance, includes, blocks, site details, posts, tags and users.'
+---
+
+# Common theme elements
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 

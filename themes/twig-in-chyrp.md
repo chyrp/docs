@@ -1,4 +1,9 @@
-# Twig Reference
+---
+title: Twig in Chyrp
+description: The Twig syntax of Chyrp's templates.
+---
+
+# Twig in Chyrp
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 

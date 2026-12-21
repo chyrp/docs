@@ -1,4 +1,10 @@
-# Anatomy of a Feather
+---
+title: Anatomy of a feather
+description: Build a feather for reviews, from its info.yaml to its fields, filters and help.
+checked: 2.11.1
+---
+
+# Anatomy of a feather
 
 This page builds a feather for reviews: the name of a thing, a rating and a text. It needs three files:
 

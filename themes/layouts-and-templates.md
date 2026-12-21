@@ -1,4 +1,9 @@
-# Building default.twig
+---
+title: Layouts and templates
+description: Build a theme's default.twig layout.
+---
+
+# Layouts and templates
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 

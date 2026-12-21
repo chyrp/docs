@@ -1,4 +1,10 @@
-# Trigger List
+---
+title: Trigger list
+description: Every trigger Chyrp calls, with its arguments and the file that calls it.
+checked: 2.11.1
+---
+
+# Trigger list
 
 These are the [triggers](../develop/triggers.md) that Chyrp 2.11.1 calls, with the arguments they pass. Triggers that change a value are in the [filter list](filter-list.md).
 

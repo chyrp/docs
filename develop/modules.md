@@ -1,3 +1,9 @@
+---
+title: Modules
+description: What a module is, the modules that come with Chyrp, and where to start making one.
+checked: 2.11.1
+---
+
 # Modules
 
 A module adds a feature to Chyrp: comments, tags, a new page, a setting, another way to write posts. Modules work through [triggers](triggers.md), so they don't change Chyrp's own files.
