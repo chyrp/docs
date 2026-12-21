@@ -1,6 +1,6 @@
 # Filter List
 
-These are the filters that Chyrp 2.11.1 runs. [Triggers](triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
+These are the filters that Chyrp 2.11.1 runs. [Triggers](../develop/triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
 
 The first argument is the value to change. Parts in braces are filled in while Chyrp runs: `{model}_grab` is `post_grab` for posts. The files are in [Chyrp's repository](https://github.com/chyrp/chyrp).
 
@@ -20,7 +20,7 @@ Filters with two names run one after the other, the general one first. Respond t
 | `preview_{feather}($content, $field, $feather)` | The text of a field in the preview on the Write page, for one feather. | `includes/ajax.php` |
 | `preview($content, $field, $feather)` | The same for all of them, after the one above. | `includes/ajax.php` |
 
-For posts, it's the feather that decides which of these a field goes through, with [`setFilter()`](feather-anatomy.md#filters). The ones that come with Chyrp use the names above, and other feathers may use others.
+For posts, it's the feather that decides which of these a field goes through, with [`setFilter()`](../develop/feather-anatomy.md#filters). The ones that come with Chyrp use the names above, and other feathers may use others.
 
 ## Posts
 
@@ -46,7 +46,7 @@ For posts, it's the feather that decides which of these a field goes through, wi
 | `edit_post_options($options, $post)` | The options in the form for an existing post. | `includes/controller/Admin.php`, `includes/ajax.php` |
 | `post_options($options, $post)` | The options in both. For a new post there is no second argument. | `includes/controller/Admin.php`, `includes/ajax.php` |
 
-[Extra options](feather-anatomy.md#extra-options) shows what an option looks like.
+[Extra options](../develop/feather-anatomy.md#extra-options) shows what an option looks like.
 
 ## Pages, users and groups
 
@@ -68,7 +68,7 @@ For posts, it's the feather that decides which of these a field goes through, wi
 
 ## Models
 
-These work for every [model](module-anatomy.md#the-model): posts, pages, users, groups and those of modules. They're in `includes/class/Model.php`.
+These work for every [model](../develop/module-anatomy.md#the-model): posts, pages, users, groups and those of modules. They're in `includes/class/Model.php`.
 
 | Filter | What it changes |
 | --- | --- |

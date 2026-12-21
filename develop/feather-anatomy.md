@@ -194,7 +194,7 @@ A `checkbox` that isn't ticked isn't sent at all, so test for it with `!empty($_
 
 ## Filters
 
-`setFilter()` passes a field through [filters](filter-list.md) when a post is shown. This is what makes Markdown, Textile and other text modules work in your feather:
+`setFilter()` passes a field through [filters](../reference/filter-list.md) when a post is shown. This is what makes Markdown, Textile and other text modules work in your feather:
 
 ```php
 $this->setFilter('body', array('markup_text', 'markup_post_text'));

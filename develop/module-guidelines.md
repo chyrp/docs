@@ -42,7 +42,7 @@ If you find a security problem in Chyrp itself, please [report it privately](htt
 ## Database
 
 - Create tables that work on MySQL, SQLite and PostgreSQL, and try your module on at least two of them.
-- Don't run a query for every post on a page. Load the data for all of them at once, or add it to the query for posts: the `posts_get` and `post_grab` [filters](filter-list.md) let you add to its `select` and `left_join`.
+- Don't run a query for every post on a page. Load the data for all of them at once, or add it to the query for posts: the `posts_get` and `post_grab` [filters](../reference/filter-list.md) let you add to its `select` and `left_join`.
 - `runtime` and `__init()` run on every request, so keep them quick.
 
 ## Models

@@ -13,7 +13,7 @@ The wiki's history is kept in this repository, so everyone who wrote these pages
 Corrections and new pages are welcome. Fork the repository, change or add a `.md` file and open a pull request against `main`.
 
 - Check what you write against the latest Chyrp 2.x release. If you've checked a whole old page, remove its notice.
-- Link to other pages with relative links, such as `[Triggers](extending/triggers.md)`.
+- Link to other pages with relative links, such as `[Triggers](develop/triggers.md)`.
 - Add new pages to `index.md`.
 
 Something in Chyrp itself that doesn't work belongs in [Chyrp's issues](https://github.com/chyrp/chyrp/issues). Please report security problems [privately](https://github.com/chyrp/chyrp/blob/main/SECURITY.md), not in an issue or a page here.

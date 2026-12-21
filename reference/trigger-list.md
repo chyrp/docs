@@ -1,6 +1,6 @@
 # Trigger List
 
-These are the [triggers](triggers.md) that Chyrp 2.11.1 calls, with the arguments they pass. Triggers that change a value are in the [filter list](filter-list.md).
+These are the [triggers](../develop/triggers.md) that Chyrp 2.11.1 calls, with the arguments they pass. Triggers that change a value are in the [filter list](filter-list.md).
 
 Parts in braces are filled in while Chyrp runs: `admin_{action}` is `admin_manage_posts` on the Manage Posts page. The files are in [Chyrp's repository](https://github.com/chyrp/chyrp).
 
@@ -25,7 +25,7 @@ These are in the order they run. Chyrp refuses forms sent from other sites only 
 
 The return value of `main_{action}`, `admin_{action}` and `route_{action}` matters. `false` means that you didn't handle the action, and Chyrp goes on looking. `true` means that you did. With anything else, or nothing, the action counts as handled too, but if Chyrp has a page of its own for that action, that still runs.
 
-Nothing checks permissions for you in these. See [Checks every admin page needs](module-anatomy.md#checks-every-admin-page-needs).
+Nothing checks permissions for you in these. See [Checks every admin page needs](../develop/module-anatomy.md#checks-every-admin-page-needs).
 
 ## AJAX requests
 
@@ -60,7 +60,7 @@ Check the permission and the security key here as well.
 | `update_group($group, $old)` | After a group is changed. | `includes/model/Group.php` |
 | `delete_group($group)` | Before a group is deleted. | `includes/class/Model.php` |
 
-The `delete_` triggers work for every [model](module-anatomy.md#the-model), also a module's own: `delete_{model}($object)`.
+The `delete_` triggers work for every [model](../develop/module-anatomy.md#the-model), also a module's own: `delete_{model}($object)`.
 
 ## Settings
 
