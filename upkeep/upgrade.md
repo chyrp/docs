@@ -55,7 +55,7 @@ The upgrader first asks you to make sure you're ready.
 1. Paste your security key, the `secure_hashkey` value, into the field.
 2. Click **Upgrade me!**.
 
-If the key is wrong, the upgrader says "That is not this site's security key." Copy the value again, without the space after `secure_hashkey:` and without quotation marks.
+If the key is wrong, the upgrader says "That is not this site's security key." Copy the value again: only the letters and digits after `secure_hashkey:`, without quotation marks.
 
 The upgrader then lists each task it did, each with **success!** or **failed!**, and ends with **Done!**. Only the tasks your site needs are listed: from one release to the next, that's often only "Clearing the template cache...". Under the list:
 
