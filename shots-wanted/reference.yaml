@@ -1,0 +1,8 @@
+- id: edit-group-permissions
+  page: reference/permissions
+  as: admin
+  url: /admin/?action=edit_group&id=2
+  shot: element
+  selector: "#group_edit"
+  padding: 16
+  alt: The permissions of the Member group, sorted under Site, Posts, Drafts, Pages, Comments, Users, Groups and Other.
