@@ -67,7 +67,7 @@ Then move people into it: edit each user under **Manage → Users** and choose t
 4. If it is the default group, choose a **New default group**; if it is the guest group, a **New "guest" group**.
 5. Click **DESTROY!**
 
-No user is deleted with a group; they move to the group you chose. If you are a member yourself, Chyrp asks you to confirm first, because afterwards you can only do what the new group may do.
+No user is deleted with a group; they move to the group you chose. Moving members needs **Edit Users**, and replacing the default or guest group needs **Change Settings**. If you are a member yourself, Chyrp asks you to confirm first, because afterwards you can only do what the new group may do.
 
 ## Permissions
 
@@ -89,9 +89,9 @@ A new site has 27 permissions. Modules add their own when you enable them.
 | **View Scheduled Posts** | Reading scheduled posts before their time. |
 | **Add Posts** | Writing and publishing posts. |
 | **Edit Posts** | Editing anyone's posts. |
-| **Edit Own Posts** | Editing the posts they wrote. |
+| **Edit Own Posts** | Editing the posts they wrote, drafts included. |
 | **Delete Posts** | Deleting anyone's posts. |
-| **Delete Own Posts** | Deleting the posts they wrote. |
+| **Delete Own Posts** | Deleting the posts they wrote, drafts included. |
 | **View Drafts** | Reading everyone's drafts. |
 | **View Own Drafts** | Reading the drafts they wrote, under **Your Drafts**. |
 | **Add Drafts** | Saving posts as drafts. A group with this but not **Add Posts** can write drafts that someone else publishes. |
@@ -104,7 +104,7 @@ Posts for one group, chosen as a post's status, are seen by that group's members
 
 | Permission | What it allows |
 | --- | --- |
-| **View Pages** | Reading private pages. Public pages are seen by everyone with **View Site**. |
+| **View Pages** | Reading pages that don't have **Allow everyone to view?** ticked. The others are seen by everyone with **View Site**. |
 | **Add Pages**, **Edit Pages**, **Delete Pages** | Writing, editing and deleting pages, anyone's. |
 
 ### Users and groups
@@ -121,16 +121,16 @@ Posts for one group, chosen as a post's status, are seen by that group's members
 
 | Permission | Module | What it allows |
 | --- | --- | --- |
-| **Add Comments** | Comments | Commenting on posts whose comments are open. |
-| **Add Comments to Private Posts** | Comments | Commenting on posts whose **Comment Status** is Private. |
-| **Edit Comments**, **Edit Own Comments** | Comments | Editing anyone's comments, or their own. |
-| **Delete Comments**, **Delete Own Comments** | Comments | Deleting anyone's comments, or their own. |
-| **Can Use HTML In Comments** | Comments | Any HTML in comments. Without it, only the tags the Comments settings allow are kept. |
+| **Add Comments** | Comment System | Commenting on posts whose **Comment Status** is Open, or Registered Only when logged in. |
+| **Add Comments to Private Posts** | Comment System | Also commenting on posts whose **Comment Status** is Private. |
+| **Edit Comments**, **Edit Own Comments** | Comment System | Editing anyone's comments, or their own. **Edit Comments** also approves, denies and marks them as spam. |
+| **Delete Comments**, **Delete Own Comments** | Comment System | Deleting anyone's comments, or their own. |
+| **Can Use HTML In Comments** | Comment System | Any HTML in their comments. Other comments keep only the tags in **Allowed HTML Tags** in the comment settings. |
 | **Like Posts**, **Unlike Posts** | Likes | Liking a post, and taking the like back. |
 | **Manage Categories** | Categorize | **Manage → Categories**. |
 | **Manage Attachments** | Attachments | **Manage → Attachments**. |
-| **Submit Articles** | Submission | Sending you a text post through the site's submission form; it arrives as a draft. |
-| **Add Aggregate**, **Edit Aggregate**, **Delete Aggregate** | Aggregator | The feeds Aggregator turns into posts. |
+| **Submit Articles** | Submission | Sending you a text post through the form at `/submit/`; it arrives as a draft. |
+| **Add Aggregate**, **Edit Aggregate**, **Delete Aggregate** | Aggregator | The feeds Aggregator turns into posts, under **Manage → Aggregates**. |
 
 [Permissions](../reference/permissions.md) lists every permission with the name themes and modules use for it.
 
@@ -140,7 +140,7 @@ A module's new permissions go only to groups that have both **Toggle Extensions*
 
 So after enabling Comments, readers can't comment yet. Tick **Add Comments** for the Guest group, for Member, and for any other group that should comment.
 
-Disabling a module takes its permissions away from every group. When you enable it again, tick them again for the groups other than Admin.
+Disabling a module takes its permissions away from every group; Likes keeps them only if you keep its data. When you enable a module again, tick its permissions again for the groups other than Admin.
 
 ## What goes wrong
 
