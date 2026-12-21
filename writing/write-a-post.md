@@ -32,7 +32,7 @@ If the post's status is one you can't see on the site, Chyrp takes you back to a
 
 | Button | What it does |
 | --- | --- |
-| **Preview →** | Shows, above the form, the HTML that your text turns into. To see the post as readers will, save it as a draft and open it on the site. |
+| **Preview →** | Shows a preview above the form. In 2.17.0 it shows the HTML source instead ([#739](https://github.com/chyrp/chyrp/issues/739)): to see the post as readers will, click **Save**, and Chyrp opens the draft on your site. |
 | **Save** (4) | Saves the post as a draft. Only you and the groups that may view drafts see it. See [Drafts, scheduled and private posts](drafts-and-private-posts.md). |
 | **Publish** | Saves the post with the status chosen under **More Options**: **Public** unless you change it. |
 
@@ -49,7 +49,7 @@ Click **More Options ↓** (3) under the post to show the rest of its settings. 
 | **Status** | Who can read the post: **Public**, **Private**, **Scheduled**, **Registered Only**, or only the members of one group under **Group**. See [Drafts, scheduled and private posts](drafts-and-private-posts.md). | **Default Post Status** in **Settings → Content**, which is **Public** on a new site |
 | **Pinned?** | Shows the post above all others on the home page, whatever its date. | Off |
 | **Slug** | The last part of the post's address. See [The post's address](#the-posts-address). | Made from the title |
-| **Timestamp** | The post's date and time, such as `2026-12-01 09:30:00`. Change it to date a post in the past, or in the future for a scheduled post. | The moment you opened the Write page |
+| **Timestamp** | The post's date and time, such as `2026-12-01 09:30:00`. Change it to date a post in the past, or in the future for a scheduled post. | The moment you publish |
 | **Trackbacks** | Addresses of posts on other blogs that you refer to. Chyrp tells those blogs about your post when it's published. Separate several with commas. | Empty |
 
 Feathers and modules add their own fields here:
@@ -86,6 +86,6 @@ To change a post you have published, open it from **Manage → Posts**, or click
 
 **The post is at the top of the home page for weeks.** It's pinned, or its **Timestamp** is in the future. Turn off **Pinned?** or correct the date.
 
-**"Access Denied" after clicking Publish.** Your login ended while you were writing. Leave the page open, log in again in another tab, then come back and click **Publish** again.
+**"Access Denied" after clicking Publish.** Your login ended while you were writing. Log in again in another tab, then click **← Back** on the error page and click **Publish** again.
 
 Next: [Choose a feather](choose-a-feather.md)
