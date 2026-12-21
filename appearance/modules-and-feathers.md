@@ -43,7 +43,7 @@ The Write page gets a tab for it. Photo, Audio and File upload files, so they ne
 
 Modules that keep things in the database ask first what happens to them, on a page of their own.
 
-![Disabling the Comment System: keep the comments, or delete them.](../images/appearance/modules-and-feathers/disable.webp)
+![Disabling the Comment System: keep the comments, or delete them.](../images/appearance/modules-and-feathers/module-disable-question.webp)
 
 - **Disable and Keep Data** turns the module off and leaves its data where it is. Enable it again later and everything is back.
 - **Disable and Delete Data** turns it off and deletes its data for good.

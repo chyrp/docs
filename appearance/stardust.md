@@ -10,7 +10,7 @@ Stardust+ is the theme every new Chyrp site starts with. It keeps the look of th
 
 Its folder is `themes/stardust`, and **Extend → Themes** lists it as **Stardust+**. Sites that used the older Stardust have Stardust+ after upgrading.
 
-![The front page of a site in Stardust+: the top band, posts on the left, the sidebar on the right.](../images/appearance/stardust/front-page.webp)
+![The front page of a site in Stardust+: the top band, posts on the left, the sidebar on the right.](../images/appearance/stardust/stardust-front.webp)
 
 ## The parts of a page
 

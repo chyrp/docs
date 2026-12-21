@@ -1,13 +1,5 @@
 # Pictures wanted for the People section.
 
-- id: manage-users
-  page: people/users
-  as: admin
-  url: /admin/?action=manage_users
-  shot: area
-  selector: ["#sub-nav", "#content table.wide"]
-  alt: Manage → Users, listing each user's name, e-mail address, group and the day they joined, with edit and delete links.
-
 - id: new-user
   page: people/users
   as: admin

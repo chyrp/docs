@@ -1,14 +1,5 @@
 # Pictures wanted for the Settings section.
 
-- id: general-settings
-  page: settings/general
-  as: admin
-  url: /admin/?action=general_settings
-  shot: area
-  selector: ["#sub-nav", "#general_settings"]
-  mask: ["#timezone"]
-  alt: Settings → General, with the site's name, description, addresses, contact e-mail address, time zone, language and the cookie and update checkboxes.
-
 - id: content-settings
   page: settings/content
   as: admin
