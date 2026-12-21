@@ -1,0 +1,558 @@
+# The docs' table of contents: sections in order, and each section's pages in order.
+# release: R1 is the first release, later comes after it.
+# publish: true puts the page on chyrp.net; false keeps it out.
+# was: the page's old path, for links that were shared before the move.
+
+sections:
+  - id: start
+    title: Start here
+    pages:
+      - title: Chyrp documentation
+        path: index.md
+        release: R1
+        publish: true
+      - title: What Chyrp is
+        path: start/what-chyrp-is.md
+        release: R1
+        publish: true
+      - title: Requirements
+        path: start/requirements.md
+        release: R1
+        publish: true
+      - title: Install Chyrp
+        path: start/install.md
+        release: R1
+        publish: true
+      - title: A tour of your site
+        path: start/tour.md
+        release: R1
+        publish: true
+      - title: Words used in Chyrp
+        path: start/terminology.md
+        release: R1
+        publish: true
+        was: terminology.md
+      - title: Get help
+        path: start/get-help.md
+        release: R1
+        publish: true
+  - id: writing
+    title: Writing
+    pages:
+      - title: Write a post
+        path: writing/write-a-post.md
+        release: R1
+        publish: true
+      - title: Choose a feather
+        path: writing/choose-a-feather.md
+        release: R1
+        publish: true
+      - title: Format your text
+        path: writing/format-your-text.md
+        release: R1
+        publish: true
+      - title: Drafts, scheduled and private posts
+        path: writing/drafts-and-private-posts.md
+        release: R1
+        publish: true
+      - title: Add pictures and files
+        path: writing/pictures-and-files.md
+        release: R1
+        publish: true
+      - title: Tags and categories
+        path: writing/tags-and-categories.md
+        release: R1
+        publish: true
+      - title: Write a page
+        path: writing/write-a-page.md
+        release: R1
+        publish: true
+      - title: Add a page to the menu
+        path: writing/add-a-page-to-the-menu.md
+        release: R1
+        publish: true
+      - title: The bookmarklet
+        path: writing/bookmarklet.md
+        release: later
+        publish: false
+  - id: managing
+    title: Managing
+    pages:
+      - title: Manage posts
+        path: managing/posts.md
+        release: R1
+        publish: true
+      - title: Manage pages
+        path: managing/pages.md
+        release: R1
+        publish: true
+      - title: Moderate comments
+        path: managing/comments.md
+        release: R1
+        publish: true
+      - title: Import and export
+        path: managing/import-and-export.md
+        release: R1
+        publish: true
+      - title: Fight spam
+        path: managing/spam.md
+        release: later
+        publish: false
+      - title: Manage tags
+        path: managing/tags.md
+        release: later
+        publish: false
+      - title: Manage categories
+        path: managing/categories.md
+        release: later
+        publish: false
+      - title: Manage uploads
+        path: managing/uploads.md
+        release: later
+        publish: false
+  - id: settings
+    title: Settings
+    pages:
+      - title: General settings
+        path: settings/general.md
+        release: R1
+        publish: true
+      - title: Content settings
+        path: settings/content.md
+        release: R1
+        publish: true
+      - title: User settings
+        path: settings/users.md
+        release: R1
+        publish: true
+      - title: Clean URLs and post addresses
+        path: settings/clean-urls.md
+        release: R1
+        publish: true
+      - title: Module settings
+        path: settings/modules.md
+        release: later
+        publish: false
+  - id: people
+    title: People
+    pages:
+      - title: Users
+        path: people/users.md
+        release: R1
+        publish: true
+      - title: Groups and permissions
+        path: people/groups.md
+        release: R1
+        publish: true
+      - title: Let someone write for your site
+        path: people/add-a-writer.md
+        release: R1
+        publish: true
+      - title: Registration and logging in
+        path: people/registration-and-login.md
+        release: R1
+        publish: true
+      - title: Your account
+        path: people/your-account.md
+        release: later
+        publish: false
+  - id: appearance
+    title: Appearance
+    pages:
+      - title: Change the theme
+        path: appearance/change-the-theme.md
+        release: R1
+        publish: true
+      - title: Stardust+
+        path: appearance/stardust.md
+        release: R1
+        publish: true
+      - title: Change the theme's colors
+        path: appearance/theme-colors.md
+        release: R1
+        publish: true
+      - title: Add features with modules and feathers
+        path: appearance/modules-and-feathers.md
+        release: R1
+        publish: true
+      - title: Your site in another language
+        path: appearance/language.md
+        release: later
+        publish: false
+      - title: Your site's icon
+        path: appearance/site-icon.md
+        release: later
+        publish: false
+  - id: feathers
+    title: Feathers
+    pages:
+      - title: Feathers
+        path: feathers/index.md
+        release: R1
+        publish: true
+      - title: Text
+        path: feathers/text.md
+        release: R1
+        publish: true
+      - title: Photo
+        path: feathers/photo.md
+        release: R1
+        publish: true
+      - title: Quote
+        path: feathers/quote.md
+        release: R1
+        publish: true
+      - title: Link
+        path: feathers/link.md
+        release: R1
+        publish: true
+      - title: Video
+        path: feathers/video.md
+        release: later
+        publish: false
+      - title: Audio
+        path: feathers/audio.md
+        release: later
+        publish: false
+      - title: Chat
+        path: feathers/chat.md
+        release: later
+        publish: false
+      - title: File
+        path: feathers/file.md
+        release: later
+        publish: false
+  - id: modules
+    title: Modules
+    pages:
+      - title: Modules
+        path: modules/index.md
+        release: R1
+        publish: true
+      - title: Comments
+        path: modules/comments.md
+        release: R1
+        publish: true
+      - title: Tags
+        path: modules/tags.md
+        release: R1
+        publish: true
+      - title: Categorize
+        path: modules/categorize.md
+        release: R1
+        publish: true
+      - title: Markdown
+        path: modules/markdown.md
+        release: R1
+        publish: true
+      - title: Attachments
+        path: modules/attachments.md
+        release: R1
+        publish: true
+      - title: Sitemap
+        path: modules/sitemap.md
+        release: R1
+        publish: true
+      - title: Theme Editor
+        path: modules/theme-editor.md
+        release: R1
+        publish: true
+      - title: reCAPTCHA
+        path: modules/recaptcha.md
+        release: R1
+        publish: true
+      - title: Aggregator
+        path: modules/aggregator.md
+        release: later
+        publish: false
+      - title: Cacher
+        path: modules/cacher.md
+        release: later
+        publish: false
+      - title: EmailBlog
+        path: modules/emailblog.md
+        release: later
+        publish: false
+      - title: Likes
+        path: modules/likes.md
+        release: later
+        publish: false
+      - title: Paging
+        path: modules/paging.md
+        release: later
+        publish: false
+      - title: Read More
+        path: modules/read-more.md
+        release: later
+        publish: false
+      - title: SmartyPants
+        path: modules/smartypants.md
+        release: later
+        publish: false
+      - title: Submission
+        path: modules/submission.md
+        release: later
+        publish: false
+      - title: Textilize
+        path: modules/textilize.md
+        release: later
+        publish: false
+      - title: WordPress Post Types Importer
+        path: modules/wordpress-importer.md
+        release: later
+        publish: false
+  - id: hosting
+    title: Hosting
+    pages:
+      - title: Apache
+        path: hosting/apache.md
+        release: R1
+        publish: true
+      - title: nginx
+        path: hosting/nginx.md
+        release: R1
+        publish: true
+        was: server-software.md
+      - title: Caddy
+        path: hosting/caddy.md
+        release: R1
+        publish: true
+      - title: Shared hosting
+        path: hosting/shared-hosting.md
+        release: R1
+        publish: true
+      - title: Folders Chyrp writes to
+        path: hosting/writable-folders.md
+        release: R1
+        publish: true
+      - title: Chyrp in a subfolder or at another address
+        path: hosting/subfolder.md
+        release: later
+        publish: false
+        was: alternate-url.md
+      - title: HTTPS and proxies
+        path: hosting/https-and-proxies.md
+        release: later
+        publish: false
+      - title: Sending e-mail
+        path: hosting/email.md
+        release: later
+        publish: false
+      - title: Choosing a database
+        path: hosting/databases.md
+        release: later
+        publish: false
+  - id: upkeep
+    title: Upkeep
+    pages:
+      - title: Upgrade Chyrp
+        path: upkeep/upgrade.md
+        release: R1
+        publish: true
+        was: upgrading.md
+      - title: Upgrade an old site
+        path: upkeep/upgrade-an-old-site.md
+        release: R1
+        publish: true
+      - title: Back up your site
+        path: upkeep/backups.md
+        release: R1
+        publish: true
+      - title: Move to a new host or address
+        path: upkeep/move.md
+        release: R1
+        publish: true
+      - title: What changed in each release
+        path: upkeep/release-notes.md
+        release: later
+        publish: false
+  - id: security
+    title: Security
+    pages:
+      - title: Keep your site safe
+        path: security/keep-your-site-safe.md
+        release: R1
+        publish: true
+      - title: Report a security problem
+        path: security/report.md
+        release: R1
+        publish: true
+      - title: Uploads that can't run as scripts
+        path: security/uploads.md
+        release: later
+        publish: false
+  - id: troubleshooting
+    title: Troubleshooting
+    pages:
+      - title: Troubleshooting
+        path: troubleshooting/index.md
+        release: R1
+        publish: true
+      - title: A blank page or "500"
+        path: troubleshooting/blank-page.md
+        release: R1
+        publish: true
+      - title: '"Not found" with clean URLs'
+        path: troubleshooting/not-found.md
+        release: R1
+        publish: true
+      - title: E-mail isn't sent
+        path: troubleshooting/email.md
+        release: R1
+        publish: true
+      - title: Uploads fail or are too large
+        path: troubleshooting/uploads.md
+        release: R1
+        publish: true
+      - title: Chyrp can't write its files
+        path: troubleshooting/cant-write-files.md
+        release: R1
+        publish: true
+      - title: Locked out of the admin
+        path: troubleshooting/locked-out.md
+        release: R1
+        publish: true
+      - title: A theme or module broke the site
+        path: troubleshooting/broken-extension.md
+        release: R1
+        publish: true
+  - id: themes
+    title: Themes
+    pages:
+      - title: Make a theme
+        path: themes/make-a-theme.md
+        release: later
+        publish: false
+        was: themes/themes.md
+      - title: Anatomy of a theme
+        path: themes/theme-anatomy.md
+        release: later
+        publish: false
+      - title: Layouts and templates
+        path: themes/layouts-and-templates.md
+        release: later
+        publish: false
+        was: themes/default-twig.md
+      - title: Twig in Chyrp
+        path: themes/twig-in-chyrp.md
+        release: later
+        publish: false
+        was: themes/twig-reference.md
+      - title: Common theme elements
+        path: themes/common-elements.md
+        release: later
+        publish: false
+      - title: Light and dark in a theme
+        path: themes/light-and-dark.md
+        release: later
+        publish: false
+      - title: Share your theme on Extend
+        path: themes/share-on-extend.md
+        release: later
+        publish: false
+  - id: develop
+    title: Develop
+    pages:
+      - title: Extending Chyrp
+        path: develop/index.md
+        release: R1
+        publish: true
+      - title: Modules
+        path: develop/modules.md
+        release: R1
+        publish: true
+        was: extending/modules.md
+      - title: Anatomy of a module
+        path: develop/module-anatomy.md
+        release: R1
+        publish: true
+        was: extending/module-anatomy.md
+      - title: Module guidelines
+        path: develop/module-guidelines.md
+        release: R1
+        publish: true
+        was: extending/module-guidelines.md
+      - title: Feathers
+        path: develop/feathers.md
+        release: R1
+        publish: true
+        was: extending/feathers.md
+      - title: Anatomy of a feather
+        path: develop/feather-anatomy.md
+        release: R1
+        publish: true
+        was: extending/feather-anatomy.md
+      - title: Triggers
+        path: develop/triggers.md
+        release: R1
+        publish: true
+        was: extending/triggers.md
+      - title: Anatomy of info.yaml
+        path: develop/info-yaml.md
+        release: R1
+        publish: true
+        was: extending/info-yaml.md
+      - title: Making an extension translatable
+        path: develop/translating.md
+        release: R1
+        publish: true
+        was: extending/translating.md
+      - title: Routes and controllers
+        path: develop/routes.md
+        release: later
+        publish: false
+        was: routes.md
+      - title: Admin pages and settings for a module
+        path: develop/admin-pages.md
+        release: later
+        publish: false
+      - title: Database and upgrades
+        path: develop/database.md
+        release: later
+        publish: false
+      - title: Develop locally and test
+        path: develop/local-development.md
+        release: later
+        publish: false
+      - title: Translate Chyrp
+        path: develop/translate-chyrp.md
+        release: later
+        publish: false
+      - title: Share on Extend
+        path: develop/share-on-extend.md
+        release: later
+        publish: false
+  - id: reference
+    title: Reference
+    pages:
+      - title: Permissions
+        path: reference/permissions.md
+        release: R1
+        publish: true
+      - title: Trigger list
+        path: reference/trigger-list.md
+        release: R1
+        publish: true
+        was: extending/trigger-list.md
+      - title: Filter list
+        path: reference/filter-list.md
+        release: R1
+        publish: true
+        was: extending/filter-list.md
+      - title: Settings and config.yaml.php
+        path: reference/config.md
+        release: later
+        publish: false
+      - title: Template variables
+        path: reference/template-variables.md
+        release: later
+        publish: false
+      - title: Twig filters, functions and tags
+        path: reference/twig.md
+        release: later
+        publish: false
+
+# Links shown in the navigation after the sections.
+links:
+  - title: Code reference
+    url: https://chyrp.net/code/
