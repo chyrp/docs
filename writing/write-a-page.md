@@ -20,7 +20,7 @@ Pages hold what doesn't belong in the stream of posts: About, opening hours, a l
 Chyrp opens the new page with "Page created!".
 
 > [!NOTE]
-> **Allow everyone to view?** starts unticked. A page published without it is private: only groups with **View Pages**, which on a new site is the Admin group alone, can open it. Everyone else gets "Access Denied". You see it because you're an administrator.
+> In 2.17.0, **Allow everyone to view?** starts unticked, so a page published without step 5 shows visitors "Access Denied" ([#738](https://github.com/chyrp/chyrp/issues/738)).
 
 ![The Page form with More Options open: Show in pages list?, Allow everyone to view? (1), Slug and Parent.](../images/writing/write-a-page/write-page-form.webp)
 
@@ -29,7 +29,7 @@ Chyrp opens the new page with "Page created!".
 | Field | What it does | Default |
 | --- | --- | --- |
 | **Show in pages list?** | Lists the page in your theme's pages list, which is the menu in Stardust+. Untick it for a page you link to yourself, such as a thank-you page. | Ticked |
-| **Allow everyone to view?** | Lets everyone who may view the site read the page. Unticked, only groups with **View Pages** can. | Unticked |
+| **Allow everyone to view?** | Lets everyone who may view the site read the page. Unticked, only groups with **View Pages** can, which on a new site is the Admin group alone. | Unticked in 2.17.0 |
 | **Slug** | The last part of the page's address. | Made from the title |
 | **Parent** | Another page this one belongs under. **----------** means none. | None |
 
