@@ -131,6 +131,25 @@ These are in `includes/controller/Admin.php`. `{section}` is `write`, `manage`, 
 
 Chyrp already knows which tab actions such as `manage_books`, `edit_book`, `delete_book` and `book_settings` belong to. Use `{section}_nav_pages` and `{section}_pages` for other names.
 
+### Notices {since 2.17}
+
+| Filter | What it changes | File |
+| --- | --- | --- |
+| `admin_notices($notices)` | The notices at the top of the admin page being drawn, next to the notice of a new Chyrp version. | `includes/class/Theme.php` |
+
+`$notices` is an array: add your notices as HTML and return it. They aren't kept, so add a notice again for as long as it applies. For the result of one action, use `Flash`.
+
+The filter runs for everybody who can open an admin page, so check permissions if a notice isn't for all of them, and escape values you put in it. It isn't called for AJAX requests or for pages without the admin's layout. An admin theme with a `layout.twig` of its own prints the notices from `theme.admin_notices`.
+
+```php
+static function admin_notices($notices) {
+    if (Visitor::current()->group->can('change_settings') and empty(Config::current()->my_key))
+        $notices[] = __('My Module needs a key. <a href="?action=my_settings">Enter it</a>.', 'my_module');
+
+    return $notices;
+}
+```
+
 ## Messages and e-mail
 
 | Filter | What it changes | File |
