@@ -1,46 +1,39 @@
 ---
 title: Chyrp documentation
-description: Install, write, manage and extend a Chyrp 2.x site.
+description: Install, write, manage, upgrade and extend a Chyrp 2.x site.
+checked: 2.17.0
 ---
 
 # Chyrp documentation
 
-Documentation for Chyrp 2.x.
+Welcome. This guide takes you from the download to a running, safe and up-to-date Chyrp site, and on to themes and modules of your own.
 
-Many pages come from the old Chyrp wiki and are being rewritten. A page with a notice at the top hasn't been checked against current Chyrp 2.x yet. [toc.yaml](toc.yaml) lists every page, including those still to be written.
+## New to Chyrp
+
+1. [What Chyrp is](start/what-chyrp-is.md)
+2. [Requirements](start/requirements.md)
+3. [Install Chyrp](start/install.md)
+4. [A tour of your site](start/tour.md)
+
+To try Chyrp before installing it, open the [demo](https://demo.chyrp.net/).
 
 ## Run your site
 
-- **Start here:** [Words used in Chyrp](start/terminology.md)
-- **Hosting:** [nginx](hosting/nginx.md), [Chyrp in a subfolder or at another address](hosting/subfolder.md)
-- **Upkeep:** [Upgrade Chyrp](upkeep/upgrade.md)
+- [Write a post](writing/write-a-post.md) and [Write a page](writing/write-a-page.md)
+- [Manage posts](managing/posts.md) and [Moderate comments](managing/comments.md)
+- [Change the theme](appearance/change-the-theme.md) and [Add features with modules and feathers](appearance/modules-and-feathers.md)
+- [Groups and permissions](people/groups.md)
 
-## Build themes, modules and feathers
+## Keep it running
 
-### Develop
+- Set up your web server: [Apache](hosting/apache.md), [nginx](hosting/nginx.md), [Caddy](hosting/caddy.md) or [Shared hosting](hosting/shared-hosting.md)
+- [Upgrade Chyrp](upkeep/upgrade.md) and [Back up your site](upkeep/backups.md)
+- [Keep your site safe](security/keep-your-site-safe.md)
 
-- [Modules](develop/modules.md)
-    - [Anatomy of a module](develop/module-anatomy.md)
-    - [Module guidelines](develop/module-guidelines.md)
-- [Feathers](develop/feathers.md)
-    - [Anatomy of a feather](develop/feather-anatomy.md)
-- [Triggers](develop/triggers.md)
-- [Anatomy of info.yaml](develop/info-yaml.md)
-- [Making an extension translatable](develop/translating.md)
-- [Routes and controllers](develop/routes.md)
+## Build themes and modules
 
-### Themes
+Start with [Extending Chyrp](develop/index.md). The [Code reference](https://chyrp.net/code/) lists Chyrp's classes and functions.
 
-Themes control the way a Chyrp site looks. They are written in Twig.
+## Something doesn't work
 
-- [Make a theme](themes/make-a-theme.md)
-- [Anatomy of a theme](themes/theme-anatomy.md)
-- [Layouts and templates](themes/layouts-and-templates.md)
-- [Twig in Chyrp](themes/twig-in-chyrp.md)
-- [Common theme elements](themes/common-elements.md)
-
-## Reference
-
-- [Trigger list](reference/trigger-list.md)
-- [Filter list](reference/filter-list.md)
-- [Code reference](https://chyrp.net/code/): Chyrp's classes and functions
+Start from what you see in [Troubleshooting](troubleshooting/index.md), or [Get help](start/get-help.md).

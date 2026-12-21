@@ -385,7 +385,9 @@ for (const path of markdownFiles) {
 
         if (link.image) {
             if (!link.text.trim()) error(path, line, `The picture ${target} has no alt text.`);
-            if (/\.(dark|phone)\.[a-z]+$/i.test(resolved))
+            // A picture taken only at a phone's width has no desktop file: the page names its .phone file.
+            const phoneOnly = /\.phone\.[a-z]+$/i.test(resolved) && !exists(resolved.replace(/\.phone(\.[a-z]+)$/i, '$1'));
+            if (/\.dark\.[a-z]+$/i.test(resolved) || (/\.phone\.[a-z]+$/i.test(resolved) && !phoneOnly))
                 error(path, line, `Name only the light picture; chyrp.net finds the dark and phone ones next to it: ${target}`);
             if (!exists(resolved)) {
                 error(path, line, `The picture ${target} doesn't exist.`);
@@ -434,11 +436,15 @@ for (const path of markdownFiles) {
 // Pictures nobody uses. One that shots.yaml takes may wait for its page; a release needs it used.
 
 const shots = new Set(
-    exists('shots.yaml') ? (parseYaml(read('shots.yaml')) || []).map((shot) => `images/${shot.page}/${shot.id}.webp`) : [],
+    exists('shots.yaml') ? (parseYaml(read('shots.yaml')) || []).map(
+              (shot) => `images/${shot.page}/${shot.id}${shot.widths?.length === 1 && shot.widths[0] === 'phone' ? '.phone' : ''}.webp`,
+          ) : [],
 );
 
 for (const path of allFiles.filter((f) => f.startsWith('images/') && imageExt.test(f))) {
-    const light = path.replace(/(\.phone)?(\.dark)?(\.[a-z]+)$/i, '$3');
+    let light = path.replace(/(\.phone)?(\.dark)?(\.[a-z]+)$/i, '$3');
+    const phone = twin(light, '.phone');
+    if (!exists(light) && exists(phone)) light = phone;
     if (!usedImages.has(light)) (shots.has(light) ? warn : error)(path, 1, `No page uses ${light}.`);
     else if (path !== light && !exists(light)) error(path, 1, `${path} has no light picture next to it.`);
 }
