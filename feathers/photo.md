@@ -21,7 +21,7 @@ A new site has only the Text feather. Go to **Extend → Feathers** and click **
 5. Click **More Options ↓** and describe the picture in **Alt-Text**.
 6. Click **Publish**.
 
-![The Write page with the Photo feather, More Options open, and the Alt-Text field marked.](../images/feathers/photo/feather-photo-form.webp)
+![The Write page with the Photo feather, More Options open, and the Alt-Text field ringed.](../images/feathers/photo/feather-photo-form.webp)
 
 ## The fields
 
@@ -37,7 +37,7 @@ Below the buttons, **More Options ↓** has three fields only the Photo feather 
 | --- | --- |
 | **Alt-Text** | What the picture shows, for readers who use a screen reader or whose browser doesn't load it. Without it, Chyrp uses the file's name, such as `IMG_2041.jpg`. |
 | **Source** | An address the picture links to, such as the photographer's page. Without it, clicking the picture opens the file itself. |
-| **From URL?** | The address of a picture on the web. Chyrp copies it to your site instead of the file you choose under **Photo**. |
+| **From URL?** | The address of a picture on the web, used when you choose no file under **Photo**. Chyrp copies the picture to your site. |
 
 ## Change the picture of a post
 
