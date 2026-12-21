@@ -23,7 +23,7 @@ Both come with Chyrp and wait under **Extend**. Your group needs **Toggle Extens
 
 Chyrp says "… module enabled." and moves it to **Enabled**. On a wide screen you can also drag a module from one side to the other.
 
-Read the messages that come with it. Comments, Likes, Categorize and Submission remind you to "update the permission settings for each group": their new permissions go only to the Admin group at first. Tick them for the other groups under **Manage → Groups**, or readers can't comment or like. See [Groups and permissions](../people/groups.md#when-you-enable-a-module).
+Read the messages that come with it. Comment System, Likes, Categorize and Submission remind you to "update the permission settings for each group": their new permissions go only to the Admin group at first. Tick them for the other groups under **Manage → Groups**, or readers can't comment or like. See [Groups and permissions](../people/groups.md#when-you-enable-a-module).
 
 Modules that save uploaded files, such as Attachments, warn you if the uploads folder is missing or can't be written to.
 
@@ -59,7 +59,7 @@ If you drag a module to **Disabled** instead, your browser asks the same questio
 | Likes | All likes |
 | Attachments | All attachments, with their files |
 
-Disabling a module also takes its permissions from every group, whichever you choose; only Likes keeps them when you keep its data. Comments and Attachments also forget their settings. When you enable a module again, tick its permissions again for groups other than Admin, and check its settings.
+Disabling a module also takes its permissions from every group, whichever you choose; only Likes keeps them when you keep its data. Comment System, Attachments, Aggregator and reCAPTCHA also forget their settings. When you enable a module again, tick its permissions again for groups other than Admin, and check its settings.
 
 > [!WARNING]
 > **Disable and Delete Data** can't be undone. Back up your site first if you might want the data again. See [Back up your site](../upkeep/backups.md).
@@ -77,18 +77,16 @@ Some modules do the same job in different ways and don't work together:
 
 Chyrp doesn't stop you from enabling both of a pair. Disable one before you enable the other.
 
-Some modules need another one enabled first. They say which under the **ⓘ**, and have no **Enable** button until it is.
-
 ## Add a module or feather from elsewhere
 
-**Get More Modules ›** at the bottom of **Extend → Modules** leads to the modules others share on chyrp.net; feathers are there too.
+**Get More Modules ›** at the bottom of **Extend → Modules** leads to the modules others share on chyrp.net, and **Get More Feathers ›** on **Extend → Feathers** to the feathers.
 
 1. Download the module or feather and unzip it. You get a folder, such as `gallery`.
 2. Upload the folder into the `modules` folder of your site, or into `feathers` for a feather, by FTP or your host's file manager.
 3. Go to **Extend → Modules** or **Extend → Feathers**. It is listed under **Disabled**.
 4. Click **Enable**.
 
-A module is listed only if its folder has a `.php` file with the folder's name and an `info.yaml`, such as `gallery/gallery.php`. If it doesn't show, the folder is probably one level too deep.
+A module is listed only if its folder has a `.php` file with the folder's name and an `info.yaml`, such as `gallery/gallery.php`. If it doesn't show, the folder is probably one level too deep. A module that needs another one says which under the **ⓘ**, and has no **Enable** button until that one is enabled.
 
 To remove one for good, disable it, then delete its folder from the server.
 
