@@ -24,7 +24,7 @@ This page sets up two kinds of writer: one who publishes on their own, and one w
 
 ![The New Group form for Writers, with the permissions for their own posts and drafts ticked.](../images/people/add-a-writer/writers-group.webp)
 
-Writers can now write, edit and delete their own posts, but not anyone else's. To let them write pages too, tick **Add Pages**; that also lets them edit and delete every page if you tick those, since pages have no "own" permissions.
+Writers can now write, edit and delete their own posts, but not anyone else's. To let them write pages too, tick **Add Pages**. Pages have no "own" permissions: **Edit Pages** and **Delete Pages** cover every page.
 
 ### Writers whose posts wait for you
 
@@ -64,7 +64,7 @@ They don't see **Settings** or **Extend**, and **Manage** shows them only their 
 4. Read it, and change what you need.
 5. Click **Publish**.
 
-The post goes live under the contributor's name. Your own group needs **View Drafts** and **Edit Drafts** for this; Admin has both.
+The post goes live under the contributor's name. Your own group needs **Edit Drafts** or **Edit Posts** for this, and **Add Posts**; Admin has them.
 
 ## What goes wrong
 
