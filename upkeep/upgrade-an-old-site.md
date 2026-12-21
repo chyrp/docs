@@ -33,14 +33,26 @@ The steps are those of [Upgrade Chyrp](upgrade.md). This page adds what is diffe
 ## Upgrade
 
 1. Copy your configuration files out of `includes/`. Depending on the version, they are any of: `config.php`, `database.php`, `config.yml.php`, `database.yml.php`, `config.yaml.php`, `database.yaml.php`.
-2. Copy your uploaded files: the folder `upload/` (1.x) or `uploads/` (2.x).
-3. Delete the old Chyrp files and upload the new release, as for a new install. Switch PHP to 8.3 or newer now.
-4. Put the configuration files back into `includes/`, all of them, with their old names.
-5. Put your uploaded files into `uploads/`, also those that were in `upload/`. Keep the `uploads/.htaccess` from the release.
-6. Open `upgrade.php` in your browser.
-7. If the upgrader asks for the security key, enter the `secure_hashkey` value from your old configuration file. If it shows no field for the key, your configuration has none yet: the upgrader adds one.
-8. Click **Upgrade me!**.
-9. Delete `install.php`.
+2. Add a key first, if your configuration has none. The upgrader asks for the `secure_hashkey` value and doesn't run without one. Sites from before Chyrp 1.1.3 have no `secure_hashkey` line. In the copy of `config.yml.php` or `config.yaml.php`, add this line, with a long random text of letters and digits instead of `your-key`:
+
+    ```yaml
+    secure_hashkey: your-key
+    ```
+
+    In a `config.php`, add it inside `class Config`, next to the other `var` lines:
+
+    ```php
+    var $secure_hashkey = "your-key";
+    ```
+
+3. Copy your uploaded files: the folder `upload/` (1.x) or `uploads/` (2.x).
+4. Delete the old Chyrp files and upload the new release, as for a new install. Switch PHP to 8.3 or newer now.
+5. Put the configuration files back into `includes/`, all of them, with their old names.
+6. Put your uploaded files into `uploads/`, also those that were in `upload/`. Keep the `uploads/.htaccess` from the release.
+7. Open `upgrade.php` in your browser.
+8. Enter the `secure_hashkey` value from your configuration file. If the upgrader shows **Add a key first** instead, the file it names has no key yet: add the line it shows, save the file and click **Reload**.
+9. Click **Upgrade me!**.
+10. Delete `install.php`.
 
 The upgrader's list is long for an old site: it converts the configuration, the groups and permissions, the posts and the users, step by step. Each line ends with **success!** or **failed!**.
 
@@ -61,6 +73,10 @@ Fix what the line under it says and run `upgrade.php` again. It skips what is al
 > These URLs belong to more than one post (by ID). Change the slugs of all but one under Manage → Posts, then run upgrade.php again.
 
 Old versions let two posts have the same address. Under **Manage → Posts**, edit all but one of the posts listed, give them a new **Slug** under **More Options**, and run the upgrader again.
+
+If the upgrader can't put a table's rows back, it says which file in `includes/` holds them. Delete that file once they are back in the database.
+
+If the upgrader points out `_users.bak.txt` or `_posts.bak.txt`, an earlier upgrade left them in Chyrp's folder, where anyone can open them. Keep a copy outside the site if you still need it, then delete them from the server.
 
 The other messages are in [Upgrade Chyrp](upgrade.md#when-a-task-fails).
 
