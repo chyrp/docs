@@ -20,7 +20,7 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 import YAML from 'yaml';
 import { capture, filename, open, WIDTHS } from './capture.mjs';
-import { checkout, freePort, PASSWORD, seed, serve } from './site.mjs';
+import { checkout, configure, freePort, PASSWORD, seed, serve } from './site.mjs';
 
 const root = new URL('../..', import.meta.url).pathname.replace(/\/$/, '');
 const DEFAULT_VERSION = 'v2.17.0';
@@ -120,8 +120,12 @@ function manifest() {
             mark: list(raw.mark).map((mark) => (typeof mark == 'string' ? { selector: mark, at: 'left' } : { at: 'left', ...mark })),
             highlight: list(raw.highlight),
             mask: list(raw.mask),
+            config: raw.config,
         };
 
+        if (entry.config !== undefined && (!entry.config || typeof entry.config != 'object' || Array.isArray(entry.config)))
+            fail('config is a mapping of settings, like "can_register: true".');
+        if (entry.config && entry.stage != 'site') fail('config needs a site.');
         if (!STAGES.includes(entry.stage)) fail(`stage must be one of ${STAGES.join(', ')}.`);
         if (!USERS.includes(entry.as)) fail(`as must be one of ${USERS.join(', ')}.`);
         if (entry.stage != 'site' && entry.as != 'guest') fail('the installer has no logins.');
@@ -306,7 +310,17 @@ async function main() {
 
         for (const user of ['admin', 'mara']) site.logins[user] = await login(site, user);
 
-        await pool(jobs('site'), PARALLEL, take);
+        // Pictures that change a setting are taken one at a time, after the others, and set it back.
+        const siteJobs = jobs('site');
+        await pool(siteJobs.filter((job) => !job.entry.config), PARALLEL, take);
+        for (const entry of entries.filter((entry) => entry.stage == 'site' && entry.config)) {
+            const before = configure(siteDir, entry.config);
+            try {
+                for (const job of siteJobs.filter((job) => job.entry == entry)) await take(job);
+            } finally {
+                configure(siteDir, before);
+            }
+        }
     } finally {
         await cleanup();
     }

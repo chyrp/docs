@@ -96,3 +96,12 @@ export function seed(root, address, date) {
         prepare('dates', date),
     ].join('').trim();
 }
+
+/*
+ * Sets the site's settings in `settings` (an object) and returns the values
+ * they had, to set them back with another call.
+ */
+export function configure(root, settings) {
+    const output = run('php', [...php, join(here, 'prepare.php'), 'config', root, JSON.stringify(settings)], { cwd: root });
+    return JSON.parse(output);
+}

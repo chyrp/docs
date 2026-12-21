@@ -32,6 +32,8 @@
 #              right, top, bottom, top-left or top-right instead of its left
 #   highlight  rings without a number
 #   mask       grey boxes over values that change from run to run
+#   config     settings the site has for this picture only, such as { can_register: true };
+#              these pictures are taken one at a time, after the others
 
 # Start here: Install Chyrp
 
@@ -145,6 +147,36 @@
   mask: ["#timezone"]
   alt: The General settings page with its default values.
 
+# Settings: Content settings
+
+- id: content-settings
+  page: settings/content
+  as: admin
+  url: /admin/?action=content_settings
+  shot: area
+  selector: ["#sub-nav", "#content_settings"]
+  alt: Settings → Content, from Posts Per Page and Next Page to Default Post Status.
+
+# Settings: User settings
+
+- id: user-settings
+  page: settings/users
+  as: admin
+  url: /admin/?action=user_settings
+  shot: area
+  selector: ["#sub-nav", "#user_settings"]
+  alt: Settings → Users, with Registration, Activate by email, Enable Recaptcha, the Gravatar choices and the default and guest groups.
+
+# Settings: Clean URLs and post addresses
+
+- id: route-settings
+  page: settings/clean-urls
+  as: admin
+  url: /admin/?action=route_settings
+  shot: area
+  selector: ["#sub-nav", "#route_settings"]
+  alt: Settings → Routes, with the Clean URLs checkbox, the Post View URL and the list of parts a post's address can have.
+
 # People: Users
 
 - id: manage-users
@@ -153,6 +185,95 @@
   url: /admin/?action=manage_users
   shot: screen
   alt: Manage Users, listing each user's name, e-mail address, group and the day they joined.
+
+- id: new-user
+  page: people/users
+  as: admin
+  url: /admin/?action=new_user
+  shot: element
+  selector: "#new_user"
+  alt: The New User form, with Login, Group and the password under Settings, and Full Name, E-Mail, Website, Bio and Approved? under Information.
+
+- id: delete-user
+  page: people/users
+  as: admin
+  url: /admin/?action=delete_user&id=3
+  shot: element
+  selector: "#content form.delete"
+  alt: Deleting the user teo, with the choice to attribute his posts and pages to another user or delete them.
+
+# People: Groups and permissions
+
+- id: manage-groups
+  page: people/groups
+  as: admin
+  url: /admin/?action=manage_groups
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  alt: Manage → Groups, with a box for each group saying how many members it has, and its edit and delete links.
+
+- id: edit-group
+  page: people/groups
+  as: admin
+  url: /admin/?action=edit_group&id=6
+  shot: element
+  selector: "#group_edit"
+  alt: The permissions of the Author group, sorted into Site, Posts, Drafts, Pages, Comments, Users, Groups and Other, with columns for viewing, adding, editing and deleting.
+
+# People: Let someone write for your site
+
+- id: writers-group
+  page: people/add-a-writer
+  as: admin
+  url: /admin/?action=new_group
+  steps:
+    - fill: { "#name": "Writers" }
+    - check: "#permission_view_site"
+    - check: "#permission_view_private"
+    - check: "#permission_view_scheduled"
+    - check: "#permission_add_post"
+    - check: "#permission_edit_own_post"
+    - check: "#permission_delete_own_post"
+    - check: "#permission_view_own_draft"
+    - check: "#permission_add_draft"
+    - check: "#permission_edit_own_draft"
+    - check: "#permission_delete_own_draft"
+    - check: "#permission_add_comment"
+    - check: "#permission_edit_own_comment"
+    - check: "#permission_delete_own_comment"
+  shot: element
+  selector: "#new_group"
+  alt: The New Group form named Writers, with the permissions for viewing the site and for their own posts, drafts and comments ticked.
+
+- id: writer-admin
+  page: people/add-a-writer
+  as: mara
+  url: /admin/?action=write_post&feather=text
+  shot: screen
+  alt: The admin as the Author Mara sees it, with only the Write and Manage tabs and the Write page for a Text post.
+
+# People: Registration and logging in
+
+- id: log-in
+  page: people/registration-and-login
+  url: /?action=login
+  steps:
+    - click: "#content .notice"
+    - wait: 600
+  shot: element
+  selector: "#content"
+  alt: The Log In form of Stardust+, with Username or e-mail address, Password, and the Lost Password? link under it.
+
+- id: register
+  page: people/registration-and-login
+  url: /?action=register
+  config: { can_register: true }
+  steps:
+    - click: "#content .notice"
+    - wait: 600
+  shot: element
+  selector: "#content"
+  alt: The Register form of Stardust+, with Username, E-Mail and the password twice.
 
 # Appearance: Add features with modules and feathers
 
@@ -195,6 +316,24 @@
   widths: [desktop, phone]
   highlight: ["#theme-toggle"]
   alt: The front page of a site with Stardust+, with the light and dark switch ringed at the top right.
+
+- id: theme-toggle
+  page: appearance/stardust
+  url: /
+  shot: element
+  selector: "body > header"
+  mark: ["#theme-toggle"]
+  alt: The top band of Stardust+ with the site's name, its description and the button for light and dark (1).
+
+# Appearance: Change the theme's colors
+
+- id: theme-editor
+  page: appearance/theme-colors
+  as: admin
+  url: /admin/?action=theme_editor&file=stylesheets/stardust.css
+  shot: element
+  selector: "#theme_editor_content"
+  alt: The Theme Editor with stardust.css open at the top, where the light colors are listed, and the theme's files on the left.
 
 # Reference: Permissions
 
