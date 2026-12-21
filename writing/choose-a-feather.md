@@ -20,10 +20,10 @@ Chyrp comes with eight feathers. A new site has only **Text** turned on.
 | [Photo](../feathers/photo.md) | One picture with a caption | **Title** (optional), **Photo**, **Caption** (optional) |
 | [Quote](../feathers/quote.md) | A quotation and who said it | **Quote**, **Source** (optional) |
 | [Link feather](../feathers/link.md) | Pointing readers to a page elsewhere | **Title** (optional), **URL**, **Description** (optional) |
-| Video | A YouTube or Vimeo video, or another site's embed code | **Title** (optional), **Video**, **Caption** (optional) |
-| Audio | A recording that plays on the page | **Title** (optional), **Audio File**, **Description** (optional) |
-| Chat | A conversation, one line per speaker | **Title** (optional), **Dialogue** |
-| File | A file for readers to download | **Title** (optional), **File**, **Caption** (optional) |
+| [Video](../feathers/video.md) | A YouTube or Vimeo video, or another site's embed code | **Title** (optional), **Video**, **Caption** (optional) |
+| [Audio](../feathers/audio.md) | A recording that plays on the page | **Title** (optional), **Audio File**, **Description** (optional) |
+| [Chat](../feathers/chat.md) | A conversation, one line per speaker | **Title** (optional), **Dialogue** |
+| [File](../feathers/file.md) | A file for readers to download | **Title** (optional), **File**, **Caption** (optional) |
 
 Some details worth knowing before you choose:
 

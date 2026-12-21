@@ -41,7 +41,7 @@ Change it when your site moves to another address. See [Move to a new host or ad
 
 Empty by default. Fill it in only if visitors should reach your site at another address than the one where Chyrp's files are, for example when Chyrp is in a `/chyrp` folder and your site should be at `/`.
 
-Links to posts, pages, tags and the feed then use the **Alternate URL**; the admin and Chyrp's own files stay at the **Chyrp URL**. The other address also needs an `index.php` that loads Chyrp's. The **?** next to the field explains it, and [Chyrp in a subfolder or at another address](../hosting/subfolder.md) has the steps.
+Links to posts, pages, tags and the feed then use the **Alternate URL**; the admin and Chyrp's own files stay at the **Chyrp URL**. The other address also needs an `index.php` that loads Chyrp's. The **?** next to the field gives that file's contents and the steps.
 
 To stop using it, empty the field and click **Update**. Your site's address is then the **Chyrp URL** again.
 
