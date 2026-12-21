@@ -31,15 +31,15 @@ The names are as they appear on **Extend → Modules**.
 | SmartyPants | Turns straight quotes, dashes and three dots into typographic ones | Nothing to set |
 | Submission | Lets visitors send you a text post at `/submit/`, which waits as a draft | **Manage → Groups**: the **Submit Articles** permission |
 | Textilize | Lets you write in Textile instead of Markdown | Nothing to set |
-| WordPress Post Types Importer | Imports WordPress links, quotes, videos and images with the matching feather | **Manage → Import** |
+| Wordpress Post Types Importer | Imports WordPress links, quotes, videos and images with the matching feather | **Manage → Import** |
 
 ## Turn a module on
 
 1. Go to **Extend → Modules**.
-2. Find the module under **Disabled**. Click the details icon before its name to read what it does.
+2. Find the module under **Disabled**. Click the details icon (ⓘ) at the end of its row to read what it does.
 3. Click **Enable**.
 
-![The Modules page, with the enabled modules on the left and the disabled ones on the right.](../images/modules/index/modules-extend-page.webp)
+![Extend → Modules, with the enabled modules on the left and the disabled ones on the right.](../images/modules/index/modules-extend-page.webp)
 
 You need the **Toggle Extensions** permission to see this page; the Admin group has it. On a computer you can also drag a module from **Disabled** to **Enabled**.
 
@@ -51,7 +51,7 @@ Some modules do the same job in different ways and must not be on at the same ti
 
 - **Textilize** conflicts with **Markdown** and with **SmartyPants**.
 
-On a wide screen, **Extend → Modules** draws a red line between two modules that conflict when one is on and the other off. Chyrp doesn't stop you from turning both on, but each text is then marked up twice. Turn one of them off.
+Chyrp doesn't stop you from turning both on, but each text is then marked up twice. Turn one of them off.
 
 ## Turn a module off
 
