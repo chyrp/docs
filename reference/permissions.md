@@ -6,7 +6,7 @@ checked: 2.17.0
 
 # Permissions
 
-A permission is something a group may do. Every user is in one group, and visitors who aren't logged in are in the guest group. To change what a group may do, go to **Manage → Groups**, click the group's name and tick or untick its permissions. [Groups and permissions](../people/groups.md) walks through it.
+A permission is something a group may do. Every user is in one group, and visitors who aren't logged in are in the guest group. To change what a group may do, go to **Manage → Groups**, click **edit** next to the group and tick or untick its permissions. [Groups and permissions](../people/groups.md) walks through it.
 
 The page for editing a group sorts the permissions under the headings below, with columns for viewing, adding, editing and deleting. This page lists them in the same order, with the key that modules and themes check with `can()`.
 
@@ -26,7 +26,7 @@ The installer makes five groups:
 
 Which group new users join, and which one guests are in, is set under **Settings → Users**: **Default User Group** is Member and **“Guest” Group** is Guest on a new site.
 
-Permissions that end in "Own", such as Edit Own Posts, cover what a user wrote while logged in. They do nothing for the guest group, because Chyrp can't tell one guest from another.
+Permissions with "Own" in their name, such as Edit Own Posts, cover what a user wrote while logged in. They do nothing for the guest group, because Chyrp can't tell one guest from another.
 
 ## Chyrp's own permissions
 
@@ -35,7 +35,7 @@ Permissions that end in "Own", such as Edit Own Posts, cover what a user wrote w
 | Permission | Key | What it allows | On a new site |
 | --- | --- | --- | --- |
 | View Site | `view_site` | See the site and open the admin area at all. Without it, a visitor sees "Access Denied" on every page except those to log in, log out, register and reset a password. | Admin, Member, Friend, Guest |
-| Change Settings | `change_settings` | Every page under **Settings**, the settings pages of modules, **Import** and **Export** under Manage, and choosing the theme. | Admin |
+| Change Settings | `change_settings` | Every page under **Settings**, the settings pages of modules, **Import** and **Export** under Manage, and the **Themes** page, where the theme is chosen. Also the notice of a new Chyrp version. | Admin |
 | Toggle Extensions | `toggle_extensions` | The **Extend** tab: enabling and disabling modules and feathers. | Admin |
 
 The links to **Themes** and to the Theme Editor are under Extend, so a group needs both Toggle Extensions and Change Settings to reach and use them.
@@ -109,7 +109,7 @@ A module adds its permissions when it's enabled and removes them when it's disab
 | Delete Aggregate | `delete_aggregate` | Aggregator | Other | Delete aggregates. |
 | Manage Attachments | `manage_attachments` | Attachments | Other | The **Manage → Attachments** page. Attachments also gives it to every group with Change Settings. |
 | Manage Categories | `manage_categorize` | Categorize | Other | Add, edit and delete categories under **Manage → Categories**. |
-| Submit Articles | `submit_article` | Submission | Other | Send a post through the form at `/submit/`, which is saved as a draft. |
+| Submit Articles | `submit_article` | Submission | Other | Send a post through the form at `/submit/`, or `/?action=submit` without clean URLs. It's saved as a draft. |
 
 Likes is the exception when it's disabled: it removes its permissions only if you choose to delete its data.
 
