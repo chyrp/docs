@@ -118,6 +118,168 @@
     - { selector: "#publish", at: top }
   alt: The Write page with the Text feather, with the title (1), the body (2), More Options (3), Save (4) and Publish (5).
 
+- id: write-more-options
+  page: writing/write-a-post
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "#more_options_link"
+    - wait: 600
+    - fill: { "#created_at": "2026-12-01 09:30:00" }
+  shot: area
+  selector: ["#more_options_link", "#more_options"]
+  padding: 16
+  alt: More Options open under a text post, with Status, Pinned?, Slug, Timestamp, Trackbacks, Category, Comment Status and Tags.
+
+# Writing: Choose a feather
+
+- id: write-feather-tabs
+  page: writing/choose-a-feather
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  shot: element
+  selector: "#sub-nav"
+  padding: 12
+  alt: The row of feather tabs on the Write page, Text, Audio, Chat, File, Link, Photo, Quote, Video and Page.
+
+- id: extend-feathers
+  page: writing/choose-a-feather
+  as: admin
+  url: /admin/?action=feathers
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  alt: Extend → Feathers, with the Enabled list on the left and the Disabled list on the right.
+
+# Writing: Format your text
+
+- id: editor-toolbar
+  page: writing/format-your-text
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  shot: area
+  selector: ["label[for=body_field]", ".chyrp-editor-toolbar"]
+  padding: 12
+  widths: [desktop, phone]
+  alt: The visual editor's toolbar above the Body field.
+
+# Writing: Drafts, scheduled and private posts
+
+- id: edit-draft-buttons
+  page: writing/drafts-and-private-posts
+  as: admin
+  url: /admin/?action=edit_post&id=34
+  shot: element
+  selector: "#edit_form .buttons"
+  padding: 24
+  highlight: ["#publish"]
+  alt: Editing a draft, with the Publish button next to Save.
+
+- id: schedule-post
+  page: writing/drafts-and-private-posts
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "#more_options_link"
+    - wait: 600
+    - select: { "#status": "scheduled" }
+    - fill: { "#created_at": "2027-01-05 09:00:00" }
+  shot: area
+  selector: ["label[for=status]", "#status", "label[for=created_at]", "#created_at"]
+  padding: 16
+  highlight: ["#status", "#created_at"]
+  alt: More Options with Status set to Scheduled and a Timestamp in the future.
+
+# Writing: Add pictures and files
+
+- id: editor-image-panel
+  page: writing/pictures-and-files
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "button[title='Insert image']"
+    - wait: ".chyrp-editor-panel img"
+  shot: area
+  selector: ["label[for=body_field]", ".chyrp-editor-toolbar", ".chyrp-editor-panel"]
+  padding: 12
+  alt: The editor's image panel with Upload, or URL, and the pictures already uploaded.
+
+- id: write-photo-form
+  page: writing/pictures-and-files
+  as: admin
+  url: /admin/?action=write_post&feather=photo
+  steps:
+    - fill: { "#title_field": "Nets on the quay" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  alt: The Photo feather's form, with Title, Photo with the largest file size, and Caption.
+
+# Writing: Tags and categories
+
+- id: write-tags-field
+  page: writing/tags-and-categories
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "#more_options_link"
+    - wait: 600
+    - fill: { "#tags": "boats, restoration, wren" }
+    - press: { "#tags": "End" }
+  shot: area
+  selector: ["label[for=tags]", "#tags", ".tags_select"]
+  padding: 12
+  alt: The Tags field with the tags already used on the site below it, three of them added to this post.
+
+- id: write-category-field
+  page: writing/tags-and-categories
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "#more_options_link"
+    - wait: 600
+    - select: { "select[name='option[category_id]']": "2" }
+  shot: area
+  selector: ["label[for=option_category_id]", "select[name='option[category_id]']"]
+  padding: 12
+  alt: The Category menu under More Options, set to Boats.
+
+# Writing: Write a page
+
+- id: write-page-form
+  page: writing/write-a-page
+  as: admin
+  url: /admin/?action=write_page
+  steps:
+    - fill: { "#title": "Opening hours" }
+    - click: "#more_options_link"
+    - wait: 600
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  mark: ["#public"]
+  alt: The Page form with More Options open, showing Show in pages list?, Allow everyone to view? (1), Slug and Parent.
+
+# Writing: Add a page to the menu
+
+- id: site-pages-list
+  page: writing/add-a-page-to-the-menu
+  as: guest
+  url: /
+  shot: area
+  selector: ["#sidebar > h2:first-of-type", "#sidebar > ul:first-of-type"]
+  padding: 16
+  alt: The Pages list in the sidebar of Stardust+, with two pages indented under their parents.
+
+- id: menu-reorder-pages
+  page: writing/add-a-page-to-the-menu
+  as: admin
+  url: /admin/?action=manage_pages
+  shot: area
+  selector: ["h2:has(+ #reorder_pages)", "#reorder_pages"]
+  padding: 16
+  widths: [desktop, phone]
+  alt: Reorder Pages under Manage → Pages, with pages nested under About and Wren.
+
 # Managing: Manage posts
 
 - id: manage-posts
@@ -126,6 +288,42 @@
   url: /admin/?action=manage_posts
   shot: screen
   alt: Manage Posts, listing the newest posts with their status, date and author.
+
+- id: edit-post
+  page: managing/posts
+  as: admin
+  url: /admin/?action=edit_post&id=30
+  shot: screen
+  mark: ["#content > a.boo"]
+  alt: Editing the post “Wren floats”, with the Delete button (1) at the top.
+
+- id: delete-post
+  page: managing/posts
+  as: admin
+  url: /admin/?action=delete_post&id=30
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  alt: The page that asks whether to delete a post, with DESTROY! and Cancel.
+
+# Managing: Manage pages
+
+- id: reorder-pages
+  page: managing/pages
+  as: admin
+  url: /admin/?action=manage_pages
+  shot: area
+  selector: ["h2:has(+ #reorder_pages)", "#reorder_pages"]
+  padding: 16
+  alt: Reorder Pages with the pages as a tree, ready to drag.
+
+- id: delete-page
+  page: managing/pages
+  as: admin
+  url: /admin/?action=delete_page&id=1
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  mark: ["#destroy_children"]
+  alt: Deleting a page that has child pages, with Delete children? (1), DESTROY! and Cancel.
 
 # Managing: Moderate comments
 
@@ -136,6 +334,52 @@
   selector: ["h2#comments", "ol.comments"]
   widths: [desktop, phone]
   alt: The comments under a post in Stardust+, with a reply under a comment.
+
+- id: manage-comments
+  page: managing/comments
+  as: admin
+  url: /admin/?action=manage_comments&query=boat
+  steps:
+    - check: "#comment_checkbox_32"
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  alt: Manage → Comments after searching for “boat”, with a waiting comment with the status Denied ticked, and the With selected buttons below the list.
+
+- id: manage-spam
+  page: managing/comments
+  as: admin
+  url: /admin/?action=manage_spam
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  alt: Manage → Spam with one spam comment and the Delete All button.
+
+- id: comment-settings
+  page: managing/comments
+  as: admin
+  url: /admin/?action=comment_settings
+  shot: element
+  selector: "#comment_settings"
+  padding: 16
+  alt: Settings → Comments with its fields from Akismet API Key to Look for New Ones.
+
+# Managing: Import and export
+
+- id: import-chyrp
+  page: managing/import-and-export
+  as: admin
+  url: /admin/?action=import
+  shot: area
+  selector: ["h2:has(+ #import_chyrp_form)", "#import_chyrp_form"]
+  padding: 16
+  alt: The Chyrp part of Manage → Import, with a field for each file of an export.
+
+- id: export-form
+  page: managing/import-and-export
+  as: admin
+  url: /admin/?action=export
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  alt: Manage → Export with Posts, Pages, Groups and Users ticked.
 
 # Settings: General settings
 
