@@ -190,13 +190,13 @@ Twig in Chyrp doesn't escape values. People who can write posts may use HTML in 
 | `no_value` | `true` leaves the field empty, also when editing. |
 | `class`, `classes` | Extra CSS classes: one as a string, or several as an array. |
 | `extra` | HTML to print after the field. |
-| `bookmarklet` | What the bookmarklet fills in: `url` or `page_url`, `title` or `page_title`, `page_link` (a link to the page) or `selection` (the selected text). |
+| `bookmarklet` | What the bookmarklet fills in: `url` or `page_url`, `title` or `page_title`, `page_link` (“via” and a link to the page, in brackets) or `selection` (the selected text). |
 
 Labels, notes and `extra` are printed as HTML.
 
-Posts can be edited in three places: the Write and Edit pages, the bookmarklet, and the form that opens on the site itself. They don't all support everything. The bookmarklet leaves out `checkbox` fields, `help`, `note` and `extra`, and the form on the site, which belongs to the theme, leaves out `help`, `note` and `extra` in Stardust+. To send people to the Edit page instead of using the form on the site, set `disable_ajax_edit: true` in `info.yaml`.
+Your fields are shown in three places: the Write and Edit pages, the bookmarklet, and the form for editing a post that opens on the site itself. They don't all support everything. The bookmarklet leaves out `checkbox` fields, `help`, `note` and `extra`, and the form on the site, which belongs to the theme, leaves out `help`, `note` and `extra` in Stardust+. To send people to the Edit page instead of using the form on the site, set `disable_ajax_edit: true` in `info.yaml`.
 
-A `checkbox` that isn't ticked isn't sent at all, so test for it with `!empty($_POST['name'])`. When a post is edited, the form doesn't tick it again from the saved value. A `select` with two choices does remember.
+A `checkbox` that isn't ticked isn't sent at all, so test for it with `!empty($_POST['name'])`. The form for editing a post doesn't tick it from the saved value, so use a `select` with two choices for a choice that has to be kept.
 
 ## Filters
 
@@ -220,7 +220,7 @@ public function stars($rating, $post) {
 }
 ```
 
-The stars are HTML now, so the template would have to print them without `| escape`.
+The stars are HTML now, so print them without `| escape` in the template and without `fix()` in `feed_content()`.
 
 ## Responding to triggers
 
