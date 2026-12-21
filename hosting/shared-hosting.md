@@ -6,18 +6,18 @@ checked: 2.17.0
 
 # Shared hosting
 
-On shared hosting you get web space, PHP and a database through a control panel such as cPanel, Plesk or DirectAdmin. You need no command line: the panel, an FTP program or the panel's file manager, and your browser are enough.
+On shared hosting you get web space, PHP and a database through your host's control panel. You need no command line: the panel, an FTP program or the panel's file manager, and your browser are enough. The names of the panel's pages differ from host to host.
 
 ## 1. Choose the PHP version
 
-Chyrp needs PHP 8.3 or newer. Most panels let you choose the version per site, on a page called something like **Select PHP Version**, **MultiPHP Manager** or **PHP Settings**.
+Chyrp needs PHP 8.3 or newer. Most panels let you choose the version for each site, on the panel's PHP page.
 
 1. Choose PHP 8.3 or newer for your domain.
 2. If the page lists extensions, make sure these are ticked: `gd`, `mbstring`, and `mysqli` for MySQL or `pdo_sqlite` for SQLite. See [Requirements](../start/requirements.md) for the others.
 
 ## 2. Create a database
 
-Most shared hosts offer MySQL or MariaDB. In cPanel it's **MySQL Databases**; other panels have a **Databases** page.
+Most shared hosts offer MySQL or MariaDB, on the panel's databases page.
 
 1. Create a database, such as `chyrp`. Many panels put your account name in front of it, as in `myaccount_chyrp`. Note the full name.
 2. Create a database user with a long password. Note the full user name and the password.
@@ -35,11 +35,11 @@ Download Chyrp and check the download as [Install Chyrp](../start/install.md#1-d
 
 1. Open the file manager and go to your web folder, often `public_html`.
 2. Upload `chyrp-X.Y.Z.zip`.
-3. Select the zip file and choose **Extract**. You get a folder named `chyrp`.
+3. Select the zip file and extract it. You get a folder named `chyrp`.
 4. Open `chyrp`, select everything in it, and move it up one level into `public_html`. For a site in a folder, such as `example.com/blog/`, move it into that folder instead.
 5. Delete the empty `chyrp` folder and the zip file.
 
-Most file managers hide files whose names start with a dot. Turn on **Show Hidden Files** in their settings to see `uploads/.htaccess` and `includes/caches/.htaccess`.
+Most file managers hide files whose names start with a dot. Turn on hidden files in the file manager's settings to see `uploads/.htaccess` and `includes/caches/.htaccess`.
 
 ### With FTP
 
@@ -57,11 +57,11 @@ On most shared hosts, PHP runs as your own account, so it can write to every fol
 
 ## 5. Turn on HTTPS
 
-Most panels give each domain a free certificate, on a page called **SSL/TLS**, **SSL Status** or **Let's Encrypt**. Turn it on, then make sure the addresses under **Settings → General** start with `https://`. See [General settings](../settings/general.md).
+Most panels give each domain a free certificate, on the panel's SSL or HTTPS page. Turn it on, then make sure the addresses under **Settings → General** start with `https://`. See [General settings](../settings/general.md).
 
 ## PHP settings
 
-The largest upload depends on PHP's `upload_max_filesize` and `post_max_size`. Many panels have a page for these, such as **MultiPHP INI Editor** or **PHP Settings**. If yours doesn't, put a file named `.user.ini` into Chyrp's folder:
+The largest upload depends on PHP's `upload_max_filesize` and `post_max_size`. Many panels let you change them on their PHP page. If yours doesn't, put a file named `.user.ini` into Chyrp's folder:
 
 ```ini
 upload_max_filesize = 32M

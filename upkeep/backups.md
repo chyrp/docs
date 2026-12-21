@@ -35,7 +35,7 @@ mysqldump --single-transaction --default-character-set=utf8mb4 -u chyrp -p chyrp
 
 `-u chyrp` is the database user, the last `chyrp` the database's name; both are in `includes/config.yaml.php` under `sql`. On MariaDB the command is also called `mariadb-dump`.
 
-On shared hosting, use the panel instead: in cPanel, **phpMyAdmin**, then your database, **Export**, **Quick** and **SQL**.
+On shared hosting, use phpMyAdmin from your host's control panel instead: choose your database, then **Export**, **Quick** and **SQL**.
 
 #### PostgreSQL
 
