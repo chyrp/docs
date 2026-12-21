@@ -737,7 +737,7 @@
   shot: element
   selector: "#write_form"
   padding: 16
-  mark: [".chyrp-editor-html"]
+  mark: [{ selector: ".chyrp-editor-html", at: right }]
   alt: The Write page with the Chat feather, the HTML button of the Dialogue field marked 1 and a conversation typed one line per message.
 
 - id: feather-chat-post
