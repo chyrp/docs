@@ -1,0 +1,62 @@
+# Pictures for the Feathers section. Format: see the screenshot tool's manifest.
+
+- id: feathers-extend-page
+  page: feathers/index
+  as: admin
+  url: /admin/?action=feathers
+  shot: element
+  selector: "#content"
+  padding: 16
+  widths: [desktop, phone]
+  alt: The Feathers page, with the enabled feathers on the left and the disabled ones on the right.
+
+- id: feather-text-form
+  page: feathers/text
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - fill: { "#title_field": "Low tide at the quay" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  mark: ["#title_field", "#publish"]
+  alt: The Write page with the Text feather, with Title, Body, and the Publish and Save buttons.
+
+- id: feather-photo-form
+  page: feathers/photo
+  as: admin
+  url: /admin/?action=write_post&feather=photo
+  steps:
+    - fill: { "#title_field": "The Mary Ellen, back from the yard" }
+    - click: "#more_options_link"
+    - wait: 600
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  mark: ["#photo_field", "#more_options input[name=\"option[alt_text]\"]"]
+  mask: ["#more_options #created_at"]
+  alt: The Write page with the Photo feather and More Options open, with the Photo field and the Alt-Text field marked.
+
+- id: feather-quote-form
+  page: feathers/quote
+  as: admin
+  url: /admin/?action=write_post&feather=quote
+  steps:
+    - fill: { "#source_field": "Mara Quinn, at the harbour meeting" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  alt: The Write page with the Quote feather, its Quote and Source fields.
+
+- id: feather-link-form
+  page: feathers/link
+  as: admin
+  url: /admin/?action=write_post&feather=link
+  steps:
+    - fill: { "#name_field": "Tide tables for December" }
+    - fill: { "#source_field": "https://example.com/tides/december" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  mark: ["#name_field", "#source_field"]
+  alt: The Write page with the Link feather, its Title and URL filled in.
