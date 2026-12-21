@@ -1,10 +1,10 @@
 ---
-title: File
-description: Upload a document, archive or other file for your readers to download.
+title: File feather
+description: Upload a PDF, spreadsheet, archive or other file to Chyrp and post it with a download link, its size and a caption.
 checked: 2.17.0
 ---
 
-# File
+# File feather
 
 The File feather posts a file for readers to download: a PDF, a spreadsheet, an e-book, an archive. Chyrp keeps it in your uploads folder, and the post shows a link to it with its size.
 

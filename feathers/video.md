@@ -1,10 +1,10 @@
 ---
-title: Video
-description: Post a YouTube or Vimeo video, or another site's player, with a caption.
+title: Video feather
+description: Post a YouTube or Vimeo video in Chyrp, or another site's player by its embed code, with a caption under it.
 checked: 2.17.0
 ---
 
-# Video
+# Video feather
 
 The Video feather shows a video from another site on your own. Paste a YouTube or Vimeo address and Chyrp puts the player in the post. For any other site, paste the embed code it gives you. The video stays on that site; nothing is uploaded to yours.
 
@@ -68,4 +68,4 @@ In the feed, the entry holds the player, then the caption. Its title is the post
 - **The post shows the address as plain text.** The address has no `https://` in front. Edit the post and paste the whole address.
 - **The player is empty or says the video is unavailable.** The owner of the video doesn't allow it on other sites, or has made it private. Link to it with the [Link feather](link.md) instead.
 
-Next: [Audio](audio.md)
+Next: [Audio feather](audio.md)

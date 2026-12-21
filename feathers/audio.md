@@ -1,10 +1,10 @@
 ---
-title: Audio
-description: Upload a recording and post it with a player and a description.
+title: Audio feather
+description: Upload a recording, song or podcast episode to Chyrp and post it with a player, a description and an enclosure in the feed.
 checked: 2.17.0
 ---
 
-# Audio
+# Audio feather
 
 The Audio feather posts a sound file: a recording, a song, an episode of a podcast. Chyrp keeps the file in your uploads folder, and readers play it in the post with their browser's own player.
 
@@ -62,4 +62,4 @@ In the feed, the entry's content is the description, and the recording is attach
 - **"Couldn't copy the file. Files can only be copied from public web addresses."** The address in **From URL?** isn't a public sound file. Open it in a browser to check, or download the file and choose it instead.
 - **The player shows but doesn't play.** The reader's browser can't play that type, or the file isn't in the uploads folder. Upload an MP3, and see [Folders Chyrp writes to](../hosting/writable-folders.md) if files go missing.
 
-Next: [Chat](chat.md)
+Next: [Chat feather](chat.md)

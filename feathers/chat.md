@@ -1,10 +1,10 @@
 ---
-title: Chat
-description: Post a conversation line by line, with your own lines marked and names linked.
+title: Chat feather
+description: Post a conversation or chat log in Chyrp, one message per line, with your own lines marked and the speakers' names linked.
 checked: 2.17.0
 ---
 
-# Chat
+# Chat feather
 
 The Chat feather posts a conversation: a chat log, an interview, something overheard. You write one message per line with the speaker's name in front, and Chyrp sets it out as a dialogue.
 
@@ -73,4 +73,4 @@ In the feed, the entry holds the conversation as a list, one message per item. I
 - **A line is missing.** It had no name with a colon or angle brackets in front. Add the speaker's name.
 - **A name in the title bar has a time in front.** A chat without a title is named after its first line as you typed it, time included. Give the post a **Title**.
 
-Next: [File](file.md)
+Next: [File feather](file.md)

@@ -206,19 +206,19 @@ sections:
         path: feathers/link.md
         release: R1
         publish: true
-      - title: Video
+      - title: Video feather
         path: feathers/video.md
         release: R1
         publish: true
-      - title: Audio
+      - title: Audio feather
         path: feathers/audio.md
         release: R1
         publish: true
-      - title: Chat
+      - title: Chat feather
         path: feathers/chat.md
         release: R1
         publish: true
-      - title: File
+      - title: File feather
         path: feathers/file.md
         release: R1
         publish: true

@@ -44,4 +44,4 @@ In the feed, the entry links to the other site as well, and its content is the d
 - **"URL can't be empty."** You clicked **Publish** or **Save** without an address.
 - **The link leads to `http://` instead of `https://`.** You left out the start of the address. Edit the post and paste the whole address into **URL**.
 
-Next: [Video](video.md)
+Next: [Video feather](video.md)
