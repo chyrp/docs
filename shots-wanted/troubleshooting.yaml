@@ -1,0 +1,40 @@
+# Pictures for the Troubleshooting section. Format: see the screenshot tool's manifest.
+
+- id: routes-clean-urls
+  page: troubleshooting/not-found
+  as: admin
+  url: /admin/?action=route_settings
+  shot: element
+  selector: "#route_settings"
+  padding: 16
+  mark: ["#clean_urls"]
+  alt: The Routes settings, with Clean URLs? marked.
+
+- id: edit-user-approved
+  page: troubleshooting/email
+  as: admin
+  url: /admin/?action=edit_user&id=5
+  shot: element
+  selector: "#user_edit"
+  padding: 16
+  mark: ["#approved", "#group"]
+  alt: Editing a user, with the Approved? box and the Group menu marked.
+
+- id: photo-max-size
+  page: troubleshooting/uploads
+  as: admin
+  url: /admin/?action=write_post&feather=photo
+  shot: area
+  selector: ["label[for='photo_field']", "#photo_field"]
+  padding: 16
+  alt: The Photo field on the Write page, with the largest file size next to its label.
+
+- id: lost-password-form
+  page: troubleshooting/locked-out
+  as: guest
+  url: /?action=lost_password
+  shot: element
+  selector: "form[action*='lost_password']"
+  padding: 16
+  widths: [desktop, phone]
+  alt: The Lost Password form.
