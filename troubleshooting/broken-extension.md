@@ -47,7 +47,7 @@ See [Add features with modules and feathers](../appearance/modules-and-feathers.
 
 ## Two modules that clash
 
-Some modules do the same work in different ways and can't run together: Textilize conflicts with Markdown and with SmartyPants. The Modules page joins such pairs with a red line, but lets you enable both. If your posts look wrong after you enabled one of them, disable the other on **Extend → Modules**, or remove it from `enabled_modules:`. See [Modules](../modules/index.md).
+Some modules do the same work in different ways and can't run together: Textilize conflicts with Markdown and with SmartyPants. Chyrp lets you enable both. If your posts look wrong after you enabled one of them, disable the other on **Extend → Modules**, or remove it from `enabled_modules:`. See [Modules](../modules/index.md).
 
 ## A theme is broken or missing
 
