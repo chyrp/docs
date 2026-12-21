@@ -1,0 +1,135 @@
+# Takes the docs' screenshots from a throwaway Chyrp site (npm run shots) and
+# opens a pull request with the pictures that changed and the new chyrp-version.
+#
+# Chyrp's tools/publish.sh starts it with a "chyrp-release" repository dispatch
+# once a release is on Chyrp's main, for the repositories in its chyrp.notify
+# list. It can also be run by hand from the Actions tab, for a release or a
+# commit. On a pull request that changes the tool or shots.yaml, it takes the
+# pictures for chyrp-version and keeps them as an artifact to look at.
+#
+# A pull request opened with the workflow's token doesn't start other
+# workflows: close and reopen it, or push to its branch, to run the checks.
+
+name: Shots
+
+on:
+  repository_dispatch:
+    types: [chyrp-release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Chyrp release (v2.17.0) or commit; empty for the latest release"
+        required: false
+  pull_request:
+    paths:
+      - tools/shots/**
+      - shots.yaml
+      - package.json
+      - package-lock.json
+      - .github/workflows/shots.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PHP_VERSION: "8.4"
+  NODE_VERSION: "24"
+  UPSTREAM: chyrp/chyrp
+
+jobs:
+  shots:
+    name: Take the screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Pick the Chyrp version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ github.event.inputs.version }}
+          TAG: ${{ github.event.client_payload.tag }}
+        run: |
+          case "$EVENT" in
+            pull_request) wanted="v$(cat chyrp-version)" ;;
+            repository_dispatch) wanted="$TAG" ;;
+            *) wanted="$INPUT" ;;
+          esac
+          [ -n "$wanted" ] || wanted="$(gh api "repos/$UPSTREAM/releases/latest" --jq .tag_name)"
+          [[ "$wanted" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && wanted="v$wanted"
+
+          if [[ "$wanted" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            release=true
+          elif [[ "$wanted" =~ ^[0-9a-f]{7,40}$ ]]; then
+            release=false
+          else
+            echo "::error::Unexpected Chyrp version: $wanted"
+            exit 1
+          fi
+          echo "wanted=$wanted" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          # The database drivers a host usually has, so the installer offers what it offers there.
+          extensions: gd, mbstring, pdo_sqlite, pdo_mysql, pdo_pgsql
+          coverage: none
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+
+      - name: Take the screenshots
+        env:
+          WANTED: ${{ steps.version.outputs.wanted }}
+        run: npm run shots -- --version "$WANTED"
+
+      - name: Keep the pictures
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shots
+          path: images/
+          if-no-files-found: ignore
+
+      - name: Open a pull request
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANTED: ${{ steps.version.outputs.wanted }}
+          RELEASE: ${{ steps.version.outputs.release }}
+        run: |
+          [ "$RELEASE" = true ] && echo "${WANTED#v}" > chyrp-version
+          git add images chyrp-version
+          if git diff --cached --quiet; then
+            echo "::notice::No picture changed for Chyrp $WANTED."
+            exit 0
+          fi
+
+          branch="shots/$WANTED"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --quiet -c "$branch"
+          git commit --quiet -m "Screenshots for Chyrp $WANTED"
+          git push --quiet --force origin "$branch"
+
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$branch" --title "Screenshots for Chyrp $WANTED" --body \
+              "The pictures that changed with Chyrp $WANTED, taken by \`npm run shots\`.$([ "$RELEASE" = true ] && printf ' chyrp-version says %s now.' "${WANTED#v}")
+
+          Before merging: look at each picture, and fix the text of the pages whose screens changed."
+          fi
