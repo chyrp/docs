@@ -17,6 +17,7 @@ Chyrp runs as the web server's user, not as you. It needs to write to a few plac
 | `STOP! Before you go any further, you must create a .htaccess file in Chyrp's install directory` | The installer | Chyrp's own folder, once, or create `.htaccess` yourself with the lines the installer shows |
 | `CHMOD /includes/caches to 777.` | The installer's **Done!** page | `includes/caches/` |
 | `Could not set "enabled_modules" configuration setting because /includes/config.yaml.php is not writable.` (any setting's name) | The admin, after you save settings or enable an extension | `includes/config.yaml.php` |
+| `Please CHMOD /uploads/ to 777.` or `Please create the /uploads/ directory at your Chyrp install's root and CHMOD it to 777.` | **Extend**, after you enable the Photo, Audio or File feather or the Attachments module | `uploads/` |
 | `Couldn't upload file. CHMOD uploads/ to 777 and try again.` | The Write page, after an upload | `uploads/` |
 | **Database Error** with `attempt to write a readonly database` | Any page that saves something | The SQLite file and its folder |
 | `The file couldn't be saved.` | The Theme Editor | The theme's files |
