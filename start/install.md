@@ -46,7 +46,7 @@ On macOS and Linux, `chyrp-2.17.0.zip: OK` means the download is complete and un
 
 ## 2. Create a database
 
-Create an empty database and a database user who may do everything in it. On a hosting panel, such as cPanel or Plesk, this is a "MySQL Databases" or "Databases" page; see [Shared hosting](../hosting/shared-hosting.md). On your own server:
+Create an empty database and a database user who may do everything in it. On shared hosting, you do this in your host's control panel; see [Shared hosting](../hosting/shared-hosting.md#2-create-a-database). On your own server:
 
 <!-- tabs -->
 
@@ -98,7 +98,7 @@ The web server needs to write to these folders:
 - `includes/`, where the installer writes the configuration file, `config.yaml.php`.
 - `includes/caches/`, for templates and thumbnails.
 - `uploads/`, for uploaded files.
-- The main folder, if you want the installer to write the `.htaccess` file for clean URLs on Apache. If it can't, it tells you what to put in that file yourself.
+- The main folder, where the installer writes the `.htaccess` file for clean URLs on Apache. If it can't write there and there's no `.htaccess` yet, the installer stops and shows the lines to put into that file. Create it, on any web server: see [If the installer stops](#if-the-installer-stops).
 
 On many shared hosts this is already the case. If not, see [Folders Chyrp writes to](../hosting/writable-folders.md).
 
