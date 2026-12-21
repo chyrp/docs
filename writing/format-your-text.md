@@ -93,7 +93,7 @@ Two modules split a post with a marker on a line of its own:
 | `<!--more-->` | **Read More** | Lists such as the home page show the post up to the marker, followed by a "Read More »" link to the whole post. `<!--more(Keep reading)-->` sets the link's words. |
 | `<!--page-->` | **Paging** | Splits the post into pages, with links to the next and previous page. |
 
-Type `<!--more-->` in either view of the editor. Type `<!--page-->` in the HTML view, or with the editor off.
+Type `<!--more-->` in either view of the editor. Type `<!--more(Keep reading)-->` and `<!--page-->` in the HTML view, or with the editor off.
 
 ## What goes wrong
 
@@ -101,6 +101,6 @@ Type `<!--more-->` in either view of the editor. Type `<!--page-->` in the HTML 
 
 **The formatting changed after enabling or disabling a module.** Markdown, Textile and SmartyPants format posts each time they're shown, so they change old posts too. Disable the module again to go back.
 
-**"Can't switch to the visual editor"** The text has HTML that the visual editor would remove. Keep editing in the HTML view.
+**"Can't switch to the visual editor: this content uses …"** The text has HTML that the visual editor would remove. Keep editing in the HTML view.
 
 Next: [Drafts, scheduled and private posts](drafts-and-private-posts.md)
