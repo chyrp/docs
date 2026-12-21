@@ -593,3 +593,225 @@
   selector: "#group_edit"
   padding: 16
   alt: The permissions of the Member group, sorted under Site, Posts, Drafts, Pages, Comments, Users, Groups and Other.
+
+# Feathers: Feathers
+
+- id: feathers-extend-page
+  page: feathers/index
+  as: admin
+  url: /admin/?action=feathers
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  padding: 16
+  widths: [desktop, phone]
+  alt: Extend → Feathers, with every feather enabled and the Disabled list empty.
+
+# Feathers: Text
+
+- id: feather-text-form
+  page: feathers/text
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - fill: { "#title_field": "Low tide at the quay" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  alt: The Write page with the Text feather, with Title, Body, and the Publish and Save buttons.
+
+# Feathers: Photo
+
+- id: feather-photo-form
+  page: feathers/photo
+  as: admin
+  url: /admin/?action=write_post&feather=photo
+  steps:
+    - fill: { "#title_field": "The Mary Ellen, back from the yard" }
+    - click: "#more_options_link"
+    - wait: 600
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  highlight: ["#more_options input[name=\"option[alt_text]\"]"]
+  mask: ["#more_options #created_at"]
+  alt: The Write page with the Photo feather and More Options open, with the Alt-Text field ringed.
+
+# Feathers: Quote
+
+- id: feather-quote-form
+  page: feathers/quote
+  as: admin
+  url: /admin/?action=write_post&feather=quote
+  steps:
+    - fill: { "#source_field": "Mara Quinn, at the harbour meeting" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  alt: The Write page with the Quote feather, its Quote and Source fields.
+
+# Feathers: Link
+
+- id: feather-link-form
+  page: feathers/link
+  as: admin
+  url: /admin/?action=write_post&feather=link
+  steps:
+    - fill: { "#name_field": "Tide tables for December" }
+    - fill: { "#source_field": "https://example.com/tides/december" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  alt: The Write page with the Link feather, its Title and URL filled in.
+
+# Modules: Modules
+
+- id: modules-extend-page
+  page: modules/index
+  as: admin
+  url: /admin/?action=modules
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  padding: 16
+  widths: [desktop, phone]
+  alt: Extend → Modules, with the enabled modules on the left and the disabled ones on the right.
+
+- id: modules-disable-confirm
+  page: modules/index
+  as: admin
+  url: /admin/?action=disable&module=comments&confirm
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  padding: 16
+  alt: The question Chyrp asks before it turns off the Comment System, with its three buttons.
+
+# Modules: Comments
+
+- id: comments-guest-permissions
+  page: modules/comments
+  as: admin
+  url: /admin/?action=edit_group&id=5
+  shot: element
+  selector: "div.field[aria-labelledby=\"permissions_comments\"]"
+  padding: 16
+  highlight: ["#permission_add_comment"]
+  alt: The Comments permissions of the Guest group, with Add Comments ticked.
+
+- id: comments-settings
+  page: modules/comments
+  as: admin
+  url: /admin/?action=comment_settings
+  steps:
+    - uncheck: "#allow_nested_comments"
+  shot: element
+  selector: "#comment_settings"
+  padding: 16
+  alt: The Comments settings page.
+
+# Modules: Tags
+
+- id: tags-write-field
+  page: modules/tags
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "#more_options_link"
+    - wait: 600
+  shot: element
+  selector: "#more_options p:has(#tags)"
+  padding: 10
+  alt: The Tags field under More Options, with the site's existing tags listed below it.
+
+- id: tags-manage
+  page: modules/tags
+  as: admin
+  url: /admin/?action=manage_tags
+  steps:
+    - hover: ".tag_cloud .tag_wrap:first-child"
+  shot: area
+  selector: ["#sub-nav", "#post-26"]
+  padding: 16
+  alt: Manage → Tags, with all tags at the top, the edit and delete icons of one tag showing, and the posts and their tags below.
+
+# Modules: Categorize
+
+- id: categorize-new
+  page: modules/categorize
+  as: admin
+  url: /admin/?action=add_category
+  steps:
+    - fill: { "#name": "Harbour life" }
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  padding: 16
+  alt: The New Category form with its Name, URL and Show on home? fields.
+
+# Modules: Attachments
+
+- id: attachments-settings
+  page: modules/attachments
+  as: admin
+  url: /admin/?action=attachment_settings
+  shot: element
+  selector: "#attachment_settings"
+  padding: 16
+  alt: The Attachments settings page.
+
+# Modules: Theme Editor
+
+- id: theme-editor-page
+  page: modules/theme-editor
+  as: admin
+  url: /admin/?action=theme_editor
+  shot: element
+  selector: "#theme_editor_content"
+  padding: 16
+  alt: The Theme Editor, with the theme's files on the left and the open file on the right.
+
+# Troubleshooting: "Not found" with clean URLs
+
+- id: routes-clean-urls
+  page: troubleshooting/not-found
+  as: admin
+  url: /admin/?action=route_settings
+  shot: element
+  selector: "#route_settings"
+  padding: 16
+  highlight: ["#clean_urls"]
+  alt: The Routes settings, with Clean URLs? ringed.
+
+# Troubleshooting: E-mail isn't sent
+
+- id: edit-user-approved
+  page: troubleshooting/email
+  as: admin
+  url: /admin/?action=edit_user&id=5
+  shot: element
+  selector: "#user_edit"
+  padding: 16
+  mark:
+    - { selector: "#approved", at: right }
+    - { selector: "#group", at: right }
+  alt: Editing a user, with the Approved? box (1) and the Group menu (2) marked.
+
+# Troubleshooting: Uploads fail or are too large
+
+- id: photo-max-size
+  page: troubleshooting/uploads
+  as: admin
+  url: /admin/?action=write_post&feather=photo
+  shot: area
+  selector: ["label[for='photo_field']", "#photo_field"]
+  padding: 12
+  alt: The Photo field on the Write page, with the largest file size next to its label.
+
+# Troubleshooting: Locked out of the admin
+
+- id: lost-password-form
+  page: troubleshooting/locked-out
+  as: guest
+  url: /?action=lost_password
+  shot: element
+  selector: "form[action*='lost_password']"
+  padding: 16
+  widths: [desktop, phone]
+  alt: The Lost Password form.
