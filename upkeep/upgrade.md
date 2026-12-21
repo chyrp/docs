@@ -57,7 +57,7 @@ The upgrader first asks you to make sure you're ready.
 
 If the key is wrong, the upgrader says "That is not this site's security key." Copy the value again: only the letters and digits after `secure_hashkey:`, without quotation marks.
 
-The upgrader then lists each task it did, each with **success!** or **failed!**, and ends with **Done!**. Only the tasks your site needs are listed: from one release to the next, that's often only "Clearing the template cache...". Under the list:
+The upgrader then lists each task it did, each with **success!** or **failed!**, and ends with **Done!**. Only the tasks your site needs are listed: from one release to the next, that's often a line or two, or none. Under the list:
 
 - **What now?** says to look for failed tasks, to run the upgrader again for modules and feathers that have upgrade tasks, and to delete `upgrade.php` when you're done.
 - **Tips** link to **General Settings** and **Manage Groups**, to check your time zone and the permissions.
