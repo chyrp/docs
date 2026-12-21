@@ -12,7 +12,7 @@ A Chyrp site has two sides: the site your visitors see, and the admin, where you
 
 This is what visitors see, here with Stardust+, the theme Chyrp comes with.
 
-![A Chyrp site: the site's name at the top, posts on the left and the sidebar on the right.](../images/start/tour/tour-site.webp)
+![A Chyrp site: the site's name at the top, posts on the left and the sidebar on the right.](../images/appearance/stardust/stardust-front.webp)
 
 - **The header** has your site's name and description, set under **Settings → General**. The button on the right switches between light and dark.
 - **The posts**, newest first. Under each post are its date and, with the matching modules on, its categories, comments and tags. When you're logged in and allowed to, **Edit** and **Delete** links appear there too.
@@ -37,10 +37,10 @@ Once you're logged in, the sidebar says "Welcome," with your name, and has three
 
 When you're logged in and may write or change settings, a bar appears at the top of every page of the site.
 
-![The admin bar: Write, Add Page, Your Drafts, Admin and Close.](../images/start/tour/tour-admin-bar.webp)
+![The admin bar above the site's header: Write, Add Page, Your Drafts, Admin and Close.](../images/start/tour/admin-bar.webp)
 
 | Link | What it does | Who sees it |
-|---|---|---|
+| --- | --- | --- |
 | **Write** | Opens the Write page for a new post. It says **Write Draft** for people who may only write drafts. | People who may add posts or drafts |
 | **Add Page** | Opens the Write page for a new page. | People who may add pages |
 | **Your Drafts** | Lists your drafts on the site. | People who may view drafts |
@@ -53,11 +53,13 @@ What each person sees depends on their group. See [Groups and permissions](../pe
 
 The admin is at `/admin/` on your site, such as `https://example.com/admin/`. It has the same parts on every page.
 
-![The top of the admin: the four tabs (1), the pages of the open tab (2) and the light and dark button (3).](../images/start/tour/tour-admin.webp)
+![The admin on the Write page, with the four tabs (1), View Site (2), the light and dark button (3) and Log Out (4).](../images/start/tour/admin-write.webp)
 
-- **The tabs (1):** Write, Manage, Settings and Extend. Click your site's name on the left to go back to the site.
-- **The pages of the tab (2):** each tab has its own row of pages. On a phone, they're under a **Menu** button.
-- **The bar under the tabs:** "Hello," with your name, **View Site ›** to open the site, the light and dark button **(3)**, and **Log Out ›**.
+- **The tabs (1):** Write, Manage, Settings and Extend. Your site's name, on the left, leads back to the site.
+- **The pages of the tab:** each tab has its own row of pages under the tabs, such as Text, Page and the other feathers under Write.
+- **The bar under the tabs:** "Hello," with your name, **View Site ›** (2) to open the site, the light and dark button (3), and **Log Out ›** (4).
+
+On a phone, the pages of the tab are under a **Menu** button.
 
 Messages appear at the top of the page: what was saved, what went wrong, and a notice when a new Chyrp release is out.
 

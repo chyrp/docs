@@ -15,7 +15,7 @@ Chyrp needs **PHP 8.3 or newer**. Every change is tested on PHP 8.6. On an older
 ### PHP extensions
 
 | Extension | What Chyrp uses it for | |
-|---|---|---|
+| --- | --- | --- |
 | MySQLi | Connecting to MySQL or MariaDB. | Needed for MySQL and MariaDB |
 | PDO with `pdo_pgsql` | Connecting to PostgreSQL. | Needed for PostgreSQL |
 | PDO with `pdo_sqlite` | Connecting to SQLite. | Needed for SQLite |

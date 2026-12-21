@@ -106,12 +106,12 @@ On many shared hosts this is already the case. If not, see [Folders Chyrp writes
 
 Open `install.php` in your browser, for example `https://example.com/install.php`. The installer is one page with three parts.
 
-![The installer: Database Setup, Website Setup and Admin Account.](../images/start/install/install-form.webp)
+![The installer, before anything is filled in: Database Setup, Website Setup and Admin Account.](../images/start/install/installer-empty.webp)
 
 ### Database Setup
 
 | Field | What to enter |
-|---|---|
+| --- | --- |
 | **Adapter** | Your database: MySQL (for MySQL and MariaDB), SQLite 3 or PostgreSQL. MySQL is chosen at first. Only databases whose PHP extension is installed are listed. |
 | **Host** | The database server's address. "localhost" is right on most hosts. Some hosts give you another name in their panel. |
 | **Username** | The database user. |
@@ -119,14 +119,14 @@ Open `install.php` in your browser, for example `https://example.com/install.php
 | **Database** | The database's name. For SQLite, the full path of the file to create, such as `/var/lib/chyrp/site.db`. |
 | **Table Prefix** | Optional. Something like `chyrp_`, if the database also holds tables of other software. Chyrp then starts the name of each of its tables with it. |
 
-When you choose **SQLite 3**, the Host, Username, Password and Table Prefix fields disappear, and **Database** asks for the full path.
+When you choose **SQLite 3** under **Adapter** (1), the Host, Username, Password and Table Prefix fields disappear, and **Database** (2) asks for the full path.
 
-![With SQLite 3 chosen, only the database's full path is left.](../images/start/install/install-sqlite.webp)
+![The installer filled in for SQLite, with the Adapter (1) and the database file (2) marked.](../images/start/install/installer-sqlite.webp)
 
 ### Website Setup
 
 | Field | What to enter |
-|---|---|
+| --- | --- |
 | **Site Name** | Your site's name, shown at the top of every page and in the browser's tab. It says "My Awesome Site" until you change it. |
 | **Description** | Optional. One sentence about your site. Stardust+ shows it under the name, and search engines may show it too. |
 | **What time is it?** | Your time zone. Each entry shows the current time there: pick the one that shows your time. Chyrp suggests the server's time zone, or Atlantic/Reykjavik, which is UTC, if the server has none. |
@@ -136,7 +136,7 @@ You can change all three later under **Settings → General**.
 ### Admin Account
 
 | Field | What to enter |
-|---|---|
+| --- | --- |
 | **Username** | The name you log in with. It says "admin" at first. A name of your own is harder to guess. |
 | **Password** and **Password (again)** | A long password, twice. |
 | **E-Mail Address** | Your address. You can also log in with it, and Lost Password sends its links there. |
@@ -147,7 +147,7 @@ Click **Install! →**.
 
 The installer says "Done!" and lists what to do next.
 
-![The installer's "Done!" page.](../images/start/install/install-done.webp)
+![The installer's last screen, saying that Chyrp has been installed.](../images/start/install/installer-done.webp)
 
 1. Delete `install.php` from your web space.
 2. Click **Take me to my site! →**.
@@ -181,7 +181,7 @@ A tour of the site and the admin is next: [A tour of your site](tour.md).
 The installer lists what's wrong at the top of the page, in red. Fix it and click **Install! →** again: what you entered is kept.
 
 | The installer says | What to do |
-|---|---|
+| --- | --- |
 | Chyrp's includes directory is not writable by the server. | Let the web server write to `includes/`. See [Folders Chyrp writes to](../hosting/writable-folders.md). |
 | STOP! Before you go any further, you must create a .htaccess file in Chyrp's install directory and put this in it: | The web server can't write to the main folder. Create a file named `.htaccess` there with the lines the installer shows, or make an empty `.htaccess` the server can write to. On nginx and Caddy the file isn't used, but the installer still asks for it. |
 | Could not connect to the specified database: | The host, user, password or database name is wrong, or the user has no rights to the database. The message under it comes from the database and says which. |

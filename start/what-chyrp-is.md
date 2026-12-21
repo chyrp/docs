@@ -8,7 +8,7 @@ checked: 2.17.0
 
 Chyrp is a lightweight blogging engine. It runs on PHP with MySQL, MariaDB, PostgreSQL or SQLite, and it is free software under the MIT license. You install it on your own web space and run your blog, a group blog or a site of pages from your browser.
 
-![The front page of a Chyrp site with the Stardust+ theme: posts on the left, pages, tags and archives on the right.](../images/start/what-chyrp-is/what-site-home.webp)
+![The front page of a Chyrp site with the Stardust+ theme: posts on the left, pages, tags and archives on the right.](../images/appearance/stardust/stardust-front.webp)
 
 ## Posts and pages
 
@@ -21,7 +21,7 @@ A **page** stands on its own, such as "About" or "Contact us". Pages don't appea
 Every post is made with a **feather**. A feather decides which fields the Write form has and how the theme shows the post. Chyrp comes with eight:
 
 | Feather | For |
-|---|---|
+| --- | --- |
 | Text | Writing with an optional title. |
 | Photo | A picture, with a title and a caption. |
 | Quote | A quotation and its source. |
@@ -33,7 +33,7 @@ Every post is made with a **feather**. A feather decides which fields the Write 
 
 A new site has only Text turned on. You turn on the others under **Extend → Feathers**, and each one gets its own tab on the Write page.
 
-![The Write tab with a tab for each feather that is turned on, and one for pages.](../images/start/what-chyrp-is/what-write-feathers.webp)
+![The Write tab with a tab for each feather that is turned on, and one for pages.](../images/start/what-chyrp-is/write-feathers.webp)
 
 ## Modules: extra features
 

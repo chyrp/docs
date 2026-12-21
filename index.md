@@ -24,7 +24,7 @@ This is the user's guide to Chyrp 2.x: how to install it, write and manage your 
 - **Settings:** [General](settings/general.md), [Content](settings/content.md), [Users](settings/users.md), [Clean URLs and post addresses](settings/clean-urls.md)
 - **People:** [Users](people/users.md), [Groups and permissions](people/groups.md), [Let someone write for your site](people/add-a-writer.md), [Registration and logging in](people/registration-and-login.md)
 - **Appearance:** [Change the theme](appearance/change-the-theme.md), [Stardust+](appearance/stardust.md), [Change the theme's colors](appearance/theme-colors.md), [Add features with modules and feathers](appearance/modules-and-feathers.md)
-- **Feathers:** [Overview](feathers/index.md), [Text](feathers/text.md), [Photo](feathers/photo.md), [Quote](feathers/quote.md), [Link](feathers/link.md)
+- **Feathers:** [Overview](feathers/index.md), [Text](feathers/text.md), [Photo](feathers/photo.md), [Quote](feathers/quote.md), [Links](feathers/link.md)
 - **Modules:** [Overview](modules/index.md), [Comments](modules/comments.md), [Tags](modules/tags.md), [Categorize](modules/categorize.md), [Markdown](modules/markdown.md), [Attachments](modules/attachments.md), [Sitemap](modules/sitemap.md), [Theme Editor](modules/theme-editor.md), [reCAPTCHA](modules/recaptcha.md)
 
 ## Keep it running
