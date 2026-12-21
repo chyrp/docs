@@ -35,6 +35,16 @@
 #   config     settings the site has for this picture only, such as { can_register: true };
 #              these pictures are taken one at a time, after the others
 
+# Start here: What Chyrp is
+
+- id: write-feathers
+  page: start/what-chyrp-is
+  as: admin
+  url: /admin/?action=write_post
+  shot: element
+  selector: "#sub-nav"
+  alt: The Write tab, with a tab for each feather that is turned on, and one for pages.
+
 # Start here: Install Chyrp
 
 - id: installer-empty
@@ -97,6 +107,14 @@
   shot: screen
   widths: [phone]
   alt: The admin on a phone, with the Menu of the Manage tab open.
+
+- id: admin-bar
+  page: start/tour
+  as: admin
+  url: /
+  shot: area
+  selector: ["#controls", "#header"]
+  alt: The admin bar at the top of the site, with Write, Add Page, Your Drafts, Admin and Close.
 
 # Writing: Write a post
 
@@ -815,3 +833,34 @@
   padding: 16
   widths: [desktop, phone]
   alt: The Lost Password form.
+# Upkeep: Upgrade Chyrp
+
+- id: upgrader-halt
+  page: upkeep/upgrade
+  url: /upgrade.php
+  shot: element
+  selector: .window
+  alt: The upgrader's first screen, "Halt!", with the field for the security key and the "Upgrade me!" button.
+
+# Upkeep: Move to a new host or address
+
+- id: move-addresses
+  page: upkeep/move
+  as: admin
+  url: /admin/?action=general_settings
+  steps:
+    - fill: { "#chyrp_url": "https://example.org" }
+  shot: area
+  selector: ["p:has(#chyrp_url)", "p:has(#url)"]
+  mark: [{ selector: "#chyrp_url", at: right }]
+  alt: The Chyrp URL and Alternate URL fields under Settings → General, with the new address in Chyrp URL (1).
+
+# Security: Keep your site safe
+
+- id: content-xmlrpc
+  page: security/keep-your-site-safe
+  as: admin
+  url: /admin/?action=content_settings
+  shot: element
+  selector: "p:has(#enable_xmlrpc)"
+  alt: The Enable XML-RPC Support setting under Settings → Content, turned off.
