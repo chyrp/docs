@@ -100,7 +100,7 @@ rm chyrp/install.php
 
 `--exclude .htaccess` keeps the new `uploads/.htaccess` from the release.
 
-Then copy your own themes, modules and feathers from `chyrp.old`, give the web server its folders back as in [Folders Chyrp writes to](../hosting/writable-folders.md), and open `upgrade.php`.
+Then copy `.htaccess`, if you have one, and your own themes, modules and feathers from `chyrp.old`, give the web server its folders back as in [Folders Chyrp writes to](../hosting/writable-folders.md), and open `upgrade.php`.
 
 When the site works, delete `chyrp.old`.
 
