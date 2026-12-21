@@ -1,7 +1,7 @@
 ---
 title: Anatomy of a feather
 description: Build a feather for reviews, from its info.yaml to its fields, filters and help.
-checked: 2.11.1
+checked: 2.17.0
 ---
 
 # Anatomy of a feather
@@ -30,7 +30,7 @@ author:
   url: https://example.com/
 ```
 
-See [Anatomy of info.yaml Files](info-yaml.md) for everything you can put in it.
+See [Anatomy of info.yaml](info-yaml.md) for everything you can put in it.
 
 ## The class
 
@@ -117,7 +117,7 @@ See [Anatomy of info.yaml Files](info-yaml.md) for everything you can put in it.
     }
 ```
 
-The class is named after the folder, in camel case: `review` becomes `Review`, and `book_review` becomes `BookReview`. Write it exactly like that, capitals included, or the feather's filters won't run. It extends [`Feathers`](https://github.com/chyrp/chyrp/blob/main/includes/class/Feathers.php) and implements the [`Feather`](https://github.com/chyrp/chyrp/blob/main/includes/class/Feather.php) interface, which requires `submit()`, `update()`, `title()`, `excerpt()` and `feed_content()`.
+The class is named after the folder, in camel case: `review` becomes `Review`, and `book_review` becomes `BookReview`. Write it exactly like that, capitals included, or the feather's filters won't run. It extends [`Feathers`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Feathers.php) and implements the [`Feather`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Feather.php) interface, which requires `submit()`, `update()`, `title()`, `excerpt()` and `feed_content()`.
 
 ### `submit()`
 
@@ -163,7 +163,7 @@ Returns the HTML for feed readers.
 {% endblock %}
 ```
 
-Without this file, Chyrp shows an error on every page that should show a review. Include a template for the Stardust theme with your feather, and tell people where to put it.
+Without this file, Chyrp shows an error on every page that should show a review. Include a template for Stardust+, the theme that comes with Chyrp, with your feather, and tell people where to put it.
 
 Twig in Chyrp doesn't escape values. People who can write posts may use HTML in them, so `item` and `body` are printed as they are, like the title and body of a Text post. The rating is never meant to be HTML, so it's escaped with `| escape`. Do the same with any value that should be plain text, and use `fix($text, true)` when you print one from PHP.
 
@@ -186,7 +186,7 @@ Twig in Chyrp doesn't escape values. People who can write posts may use HTML in 
 | `options` | The choices of a `select`, as `value => name`. |
 | `checked` | `true` ticks a `checkbox`. |
 | `multiple` | The string `'true'` lets people choose several files in a `file` field. PHP then gets them as a list. |
-| `value` | A value to fill in, instead of the one saved with the post. Pass it through `fix($value, true)`. |
+| `value` | A value to fill in, instead of the one saved with the post. Pass text through `fix($value, true, true)` first, as the feathers that come with Chyrp do, so that an entity such as `&lt;` stays as it was written. |
 | `no_value` | `true` leaves the field empty, also when editing. |
 | `class`, `classes` | Extra CSS classes: one as a string, or several as an array. |
 | `extra` | HTML to print after the field. |
@@ -194,7 +194,7 @@ Twig in Chyrp doesn't escape values. People who can write posts may use HTML in 
 
 Labels, notes and `extra` are printed as HTML.
 
-Posts can be edited in three places: the Write and Edit pages, the bookmarklet, and the form that opens on the site itself. They don't all support everything. The bookmarklet leaves out `checkbox` fields, `note` and `extra`, and the form on the site, which belongs to the theme, leaves out `help`, `note` and `extra` in Stardust. To send people to the Edit page instead of using the form on the site, set `disable_ajax_edit: true` in `info.yaml`.
+Posts can be edited in three places: the Write and Edit pages, the bookmarklet, and the form that opens on the site itself. They don't all support everything. The bookmarklet leaves out `checkbox` fields, `help`, `note` and `extra`, and the form on the site, which belongs to the theme, leaves out `help`, `note` and `extra` in Stardust+. To send people to the Edit page instead of using the form on the site, set `disable_ajax_edit: true` in `info.yaml`.
 
 A `checkbox` that isn't ticked isn't sent at all, so test for it with `!empty($_POST['name'])`. When a post is edited, the form doesn't tick it again from the saved value. A `select` with two choices does remember.
 
@@ -247,13 +247,13 @@ public function add_options($options, $post = null) {
     $options[] = array('attr' => 'option[isbn]',
                        'label' => __('ISBN', 'review'),
                        'type' => 'text',
-                       'value' => isset($post->isbn) ? fix($post->isbn, true) : '');
+                       'value' => isset($post->isbn) ? fix($post->isbn, true, true) : '');
 
     return $options;
 }
 ```
 
-The keys are the same as for `setField()`, except that the `options` of a `select` are a list of arrays with `value`, `name` and `selected`. With a name like `option[isbn]`, Chyrp saves the value with the post, so `submit()` and `update()` don't have to.
+The keys are the same as for `setField()`, except that the `options` of a `select` are a list of arrays with `value`, `name` and `selected`. With a name like `option[isbn]`, Chyrp saves the value with the post, so `submit()` and `update()` don't have to. The part in brackets starts with a letter or `_` and has only letters, digits, `_`, `.` and `-`; Chyrp drops options with other names, and those named after the post's own columns.
 
 ### Help
 
@@ -313,4 +313,4 @@ These are all optional and work the same as in a module:
 - `static function __uninstall($confirm)` runs when it's disabled.
 - `upgrades.php` in the feather's folder runs with Chyrp's upgrader.
 
-See [Anatomy of a Module](module-anatomy.md#enabling-and-disabling) for how to use them.
+See [Anatomy of a module](module-anatomy.md#enabling-and-disabling) for how to use them.

@@ -1,7 +1,7 @@
 ---
 title: Anatomy of info.yaml
 description: Every field of the info.yaml file that modules, feathers and themes have.
-checked: 2.11.1
+checked: 2.17.0
 ---
 
 # Anatomy of info.yaml
@@ -42,7 +42,7 @@ confirm: Do you want to delete all the books?
 
 | Key | What it's for |
 | --- | --- |
-| `confirm` | A question to ask when someone drags the extension to Disabled. The answer is passed to `__uninstall()`. See [Enabling and disabling](module-anatomy.md#enabling-and-disabling). |
+| `confirm` | A question about deleting the extension's data, asked when someone disables it. The answer is passed to `__uninstall()`. Without it, disabling never offers to delete data. See [Enabling and disabling](module-anatomy.md#enabling-and-disabling). |
 | `help` | Adds a help icon on the Extend page. The value is an ID: `help: reading_list` runs the trigger `help_reading_list`, which returns the title and text to show. Triggers only reach enabled extensions, so the help is empty until then. See [Help](feather-anatomy.md#help). |
 | `uploader` | `true` if the extension stores uploads. When it's enabled, Chyrp checks that the uploads folder exists and can be written to, and shows a message if not. |
 
@@ -72,7 +72,7 @@ if (module_enabled('tags'))
 | --- | --- |
 | `type` | The content type of the theme's pages. `text/html` if you leave it out. |
 
-Themes can have keys of their own. Their templates read them from `theme`: `color: green` becomes `$theme.color`.
+Themes can have keys of their own. Their templates read them from `theme`: `color: green` becomes `$theme.color`. The one exception is `url`: in templates, `$theme.url` is the address of the theme's folder.
 
 A theme's picture isn't in `info.yaml`. It's the file `screenshot.png` in the theme's folder. Themes for the admin area, in `admin/themes/`, use the same keys, apart from `type`.
 

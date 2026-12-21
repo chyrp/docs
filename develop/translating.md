@@ -1,7 +1,7 @@
 ---
 title: Making an extension translatable
 description: Mark the text of a module, feather or theme for translation with gettext.
-checked: 2.11.1
+checked: 2.17.0
 ---
 
 # Making an extension translatable
@@ -37,7 +37,8 @@ For text that Chyrp itself already has, such as "Update" or "Access Denied", lea
 These are translated without a function:
 
 - `name`, `description`, `notifications` and `confirm` in `info.yaml`
-- the names of permissions, as in `Group::add_permission('manage_books', 'Manage Books')`
+
+The names of permissions, as in `Group::add_permission('manage_books', 'Manage Books')`, are collected into the `.pot` file as well. The pages for adding and editing groups look them up in Chyrp's own translations, though, not in your module's.
 
 Translations don't escape anything. Escape the values you fill in, as everywhere else: `_f('Added by %s', array(fix($name, true)), 'reading_list')`.
 
@@ -49,7 +50,7 @@ In a theme's templates, leave the domain out: `${ "Archives" | translate }`. In 
 
 Chyrp has a tool that collects the texts, `tools/gettext.php`. It isn't in the release download, only in [Chyrp's GitHub repository](https://github.com/chyrp/chyrp). Clone that, put your extension in its folder there, and run this in Chyrp's main folder:
 
-```text
+```sh
 mkdir -p modules/reading_list/locale
 php tools/gettext.php ./modules/reading_list/ --domain=reading_list --project="Reading List 1.0.0" --maintainer="Your Name <you@example.com>" > modules/reading_list/locale/en_US.pot
 ```
