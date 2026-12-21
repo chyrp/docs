@@ -41,4 +41,4 @@ In the feed, the entry holds the quote as a quotation and the source after it.
 - **"Quote can't be empty."** You clicked **Publish** or **Save** with nothing in **Quote**.
 - **Two dashes before the source.** Remove the dash you typed in **Source**.
 
-Next: [Link](link.md)
+Next: [The Link feather](link.md)
