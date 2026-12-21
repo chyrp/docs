@@ -28,6 +28,8 @@ example.com {
 }
 ```
 
+Caddy gets the certificate for `example.com` and sends visitors from `http://` to `https://` by itself. For that, the domain's DNS records must point to the server, and ports 80 and 443 must be open to the internet. See [Automatic HTTPS](https://caddyserver.com/docs/automatic-https) in Caddy's documentation.
+
 On Debian and Ubuntu, PHP-FPM's socket is named after its version, such as `/run/php/php8.4-fpm.sock`. With PHP-FPM listening on a port, write `php_fastcgi 127.0.0.1:9000`.
 
 The `/` in `(\.|/|$)` matters on Caddy. `php_fastcgi` runs `uploads/script.php` for an address such as `/uploads/script.php/anything`, so the rule has to refuse that address too.
