@@ -431,11 +431,15 @@ for (const path of markdownFiles) {
     }
 }
 
-// Pictures nobody uses
+// Pictures nobody uses. One that shots.yaml takes may wait for its page; a release needs it used.
+
+const shots = new Set(
+    exists('shots.yaml') ? (parseYaml(read('shots.yaml')) || []).map((shot) => `images/${shot.page}/${shot.id}.webp`) : [],
+);
 
 for (const path of allFiles.filter((f) => f.startsWith('images/') && imageExt.test(f))) {
     const light = path.replace(/(\.phone)?(\.dark)?(\.[a-z]+)$/i, '$3');
-    if (!usedImages.has(light)) error(path, 1, `No page uses ${light}.`);
+    if (!usedImages.has(light)) (shots.has(light) ? warn : error)(path, 1, `No page uses ${light}.`);
     else if (path !== light && !exists(light)) error(path, 1, `${path} has no light picture next to it.`);
 }
 

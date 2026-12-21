@@ -1,0 +1,197 @@
+# The docs' screenshots. `npm run shots` takes each of them, light and dark, from a
+# throwaway Chyrp site and writes images/<section>/<page>/<id>.webp and <id>.dark.webp,
+# plus <id>.phone.webp and <id>.phone.dark.webp when the phone width is asked for.
+# A page names only the light file: ![alt](../images/writing/write-a-post/write-text-form.webp)
+#
+# The site: Chyrp at chyrp-version, on SQLite, at https://example.com, filled by Chyrp's
+# tools/seed.php (the harbour town "Port Ellery Notes"; users admin, mara, teo, june and
+# pieter) as if today were 1 December 2026. Clean URLs are off: a post is at
+# /?action=view&url=<slug>.
+#
+#   id         lowercase words joined by hyphens, unique in this file
+#   page       <section>/<page>: the page's path in toc.yaml without .md
+#   alt        the picture's alt text; the page may say something else
+#   as         admin, mara (an Author) or guest; default guest
+#   url        where the picture starts, from /
+#   stage      installer (the installer's form, before installing), installed (its
+#              "Done!" page, takes no url) or site (default)
+#   steps      done in order, one action each:
+#                click: <selector>          menu: <selector> (the same as click)
+#                fill: { <selector>: text } select: { <selector>: option value }
+#                check: <selector>          uncheck: <selector>
+#                hover: <selector>          press: <key> or { <selector>: <key> }
+#                scroll: <selector> or <y>  wait: <milliseconds> or <selector>
+#   shot       full (the whole page, default), screen (what the window shows),
+#              element (one selector) or area (around several selectors, or clip:
+#              { x, y, width, height } in CSS pixels)
+#   selector   for element and area
+#   padding    room around an element or area, in CSS pixels; default 16
+#   widths     desktop (1280 px) and phone (390 px); default desktop
+#   mark       numbered rings, 1, 2, ... in the order given; the text says "(1)". Each is a
+#              selector, or { selector: ..., at: ... } to put the number at the ring's
+#              right, top, bottom, top-left or top-right instead of its left
+#   highlight  rings without a number
+#   mask       grey boxes over values that change from run to run
+
+# Start here: Install Chyrp
+
+- id: installer-empty
+  page: start/install
+  stage: installer
+  url: /install.php
+  shot: element
+  selector: .window
+  mask: ["#timezone"]
+  alt: Chyrp's installer, before anything is filled in.
+
+- id: installer-sqlite
+  page: start/install
+  stage: installer
+  url: /install.php
+  steps:
+    - select: { "#adapter": sqlite }
+    - fill:
+        "#database": /var/www/data/chyrp.db
+        "#name": Port Ellery Notes
+        "textarea[name=description]": A shared notebook from a harbour town at the end of a long road.
+        "#password_1": correct-horse-battery
+        "#password_2": correct-horse-battery
+        "#email": you@example.com
+  shot: element
+  selector: .window
+  mask: ["#timezone"]
+  mark: ["#adapter", "#database"]
+  alt: The installer filled in for a SQLite database, with the database type (1) and the database file (2) marked.
+
+- id: installer-done
+  page: start/install
+  stage: installed
+  shot: element
+  selector: .window
+  alt: The installer's last screen, saying that Chyrp has been installed.
+
+# Start here: A tour of your site
+
+- id: admin-write
+  page: start/tour
+  as: admin
+  url: /admin/
+  shot: screen
+  widths: [desktop, phone]
+  mark:
+    - "#navigation"
+    - { selector: "#welcome a:not(.right)", at: bottom }
+    - { selector: "#theme-toggle", at: bottom }
+    - { selector: "#welcome a.right", at: bottom }
+  alt: The admin opens on the Write page, with the tabs Write, Manage, Settings and Extend (1), View Site (2), the switch for dark mode (3) and Log Out (4).
+
+- id: admin-phone-menu
+  page: start/tour
+  as: admin
+  url: /admin/?action=manage_posts
+  steps:
+    - menu: .menu-button
+    - wait: 400
+  shot: screen
+  widths: [phone]
+  alt: The admin on a phone, with the Menu of the Manage tab open.
+
+# Writing: Write a post
+
+- id: write-text-form
+  page: writing/write-a-post
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - fill:
+        "#title_field": Low tide at the quay
+        ".chyrp-editor-surface [contenteditable]": The water went out further than anyone remembered, and half the town came down to look at the mud.
+  shot: element
+  selector: "#write_form"
+  mark:
+    - "#title_field"
+    - .chyrp-editor
+    - "#more_options_link"
+    - { selector: "#save", at: top }
+    - { selector: "#publish", at: top }
+  alt: The Write page with the Text feather, with the title (1), the body (2), More Options (3), Save (4) and Publish (5).
+
+# Managing: Manage posts
+
+- id: manage-posts
+  page: managing/posts
+  as: admin
+  url: /admin/?action=manage_posts
+  shot: screen
+  alt: Manage Posts, listing the newest posts with their status, date and author.
+
+# Managing: Moderate comments
+
+- id: post-comments
+  page: managing/comments
+  url: /?action=view&url=wren-floats
+  shot: area
+  selector: ["h2#comments", "ol.comments"]
+  widths: [desktop, phone]
+  alt: The comments under a post in Stardust+, with a reply under a comment.
+
+# Settings: General settings
+
+- id: general-settings
+  page: settings/general
+  as: admin
+  url: /admin/?action=general_settings
+  shot: full
+  mask: ["#timezone"]
+  alt: The General settings page with its default values.
+
+# People: Users
+
+- id: manage-users
+  page: people/users
+  as: admin
+  url: /admin/?action=manage_users
+  shot: screen
+  alt: Manage Users, listing each user's name, e-mail address, group and the day they joined.
+
+# Appearance: Add features with modules and feathers
+
+- id: modules
+  page: appearance/modules-and-feathers
+  as: admin
+  url: /admin/?action=modules
+  shot: screen
+  alt: Extend → Modules, with the enabled modules on the left and the disabled ones on the right.
+
+- id: module-disable-question
+  page: appearance/modules-and-feathers
+  as: admin
+  url: /admin/?action=modules
+  steps:
+    - click: "#module_comments .enable_button"
+    - wait: "#content form"
+  shot: area
+  selector: ["#sub-nav", "#content"]
+  alt: The question Chyrp asks before disabling the Comment System, with Disable and Keep Data, Disable and Delete Data and Cancel.
+
+# Appearance: Change the theme
+
+- id: themes
+  page: appearance/change-the-theme
+  as: admin
+  url: /admin/?action=themes
+  shot: screen
+  alt: Extend → Themes, with Stardust+ in use.
+
+# Appearance: Stardust+
+
+- id: stardust-front
+  page: appearance/stardust
+  url: /
+  steps:
+    - click: "#content .notice"
+    - wait: 600
+  shot: screen
+  widths: [desktop, phone]
+  highlight: ["#theme-toggle"]
+  alt: The front page of a site with Stardust+, with the light and dark switch ringed at the top right.
