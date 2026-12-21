@@ -1,0 +1,153 @@
+# Pictures wanted for the Writing section (writer package b).
+# Seed post ids used below: 34 is the draft "Wren, part four: oars".
+# Shots that click "#more_options_link" expect More Options to be closed when the page loads:
+# the admin keeps it open with the cookie "show_more_options", so clear cookies between shots
+# or use a fresh browser context for each one.
+
+- id: write-more-options
+  page: writing/write-a-post
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "#more_options_link"
+    - wait: 600
+  shot: element
+  selector: "#more_options"
+  padding: 16
+  alt: More Options open under a text post, with Status, Pinned?, Slug, Timestamp, Trackbacks, Category, Comment Status and Tags.
+
+- id: write-feather-tabs
+  page: writing/choose-a-feather
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  shot: element
+  selector: "#sub-nav"
+  padding: 12
+  widths: [desktop, phone]
+  alt: The row of feather tabs on the Write page, Text, Audio, Chat, File, Link, Photo, Quote, Video and Page.
+
+- id: extend-feathers
+  page: writing/choose-a-feather
+  as: admin
+  url: /admin/?action=feathers
+  shot: element
+  selector: "#content"
+  alt: The Feathers page under Extend, with the Enabled and Disabled lists.
+
+- id: edit-draft-buttons
+  page: writing/drafts-and-private-posts
+  as: admin
+  url: /admin/?action=edit_post&id=34
+  shot: element
+  selector: "#edit_form .buttons"
+  padding: 24
+  highlight: ["#publish"]
+  alt: Editing a draft, with the Publish button next to Save.
+
+- id: schedule-post
+  page: writing/drafts-and-private-posts
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "#more_options_link"
+    - wait: 600
+    - select: { "#status": "scheduled" }
+    - fill: { "#created_at": "2027-01-05 09:00:00" }
+  shot: element
+  selector: "#more_options"
+  padding: 16
+  highlight: ["#status", "#created_at"]
+  alt: More Options with Status set to Scheduled and a Timestamp in the future.
+
+- id: editor-toolbar
+  page: writing/format-your-text
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  shot: element
+  selector: ".chyrp-editor-toolbar"
+  padding: 12
+  widths: [desktop, phone]
+  alt: The visual editor's toolbar above the Body field.
+
+- id: editor-image-panel
+  page: writing/pictures-and-files
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "button[title='Insert image']"
+    - wait: ".chyrp-editor-panel img"
+  shot: area
+  selector: [".chyrp-editor-toolbar", ".chyrp-editor-panel"]
+  padding: 12
+  alt: The editor's image panel with Upload, or URL, and the pictures already uploaded.
+
+- id: write-photo-form
+  page: writing/pictures-and-files
+  as: admin
+  url: /admin/?action=write_post&feather=photo
+  steps:
+    - fill: { "#title_field": "Nets on the quay" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  alt: The Photo feather's form, with Title, Photo with the largest file size, and Caption.
+
+- id: write-tags-field
+  page: writing/tags-and-categories
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "#more_options_link"
+    - wait: 600
+    - fill: { "#tags": "boats, restoration, wren" }
+    - press: { "#tags": "End" }
+  shot: area
+  selector: ["label[for=tags]", "#tags", ".tags_select"]
+  padding: 12
+  alt: The Tags field with the tags already used on the site below it, three of them added to this post.
+
+- id: write-category-field
+  page: writing/tags-and-categories
+  as: admin
+  url: /admin/?action=write_post&feather=text
+  steps:
+    - click: "#more_options_link"
+    - wait: 600
+    - select: { "select[name='option[category_id]']": "2" }
+  shot: area
+  selector: ["label[for=option_category_id]", "select[name='option[category_id]']"]
+  padding: 12
+  alt: The Category menu under More Options, set to Boats.
+
+- id: write-page-form
+  page: writing/write-a-page
+  as: admin
+  url: /admin/?action=write_page
+  steps:
+    - fill: { "#title": "Opening hours" }
+    - click: "#more_options_link"
+    - wait: 600
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  mark: ["#public"]
+  alt: The Page form with More Options open, showing Show in pages list?, Allow everyone to view? (1), Slug and Parent.
+
+- id: site-pages-list
+  page: writing/add-a-page-to-the-menu
+  as: guest
+  url: /
+  shot: area
+  selector: ["#sidebar > h2:first-of-type", "#sidebar > ul:first-of-type"]
+  padding: 16
+  alt: The Pages list in the sidebar of Stardust+, with two pages indented under their parents.
+
+- id: menu-reorder-pages
+  page: writing/add-a-page-to-the-menu
+  as: admin
+  url: /admin/?action=manage_pages
+  shot: element
+  selector: "#reorder_pages"
+  padding: 16
+  widths: [desktop, phone]
+  alt: Reorder Pages under Manage → Pages, with pages nested under About and Wren.
