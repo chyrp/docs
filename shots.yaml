@@ -85,6 +85,16 @@
 
 # Start here: A tour of your site
 
+- id: site-front
+  page: start/tour
+  url: /
+  steps:
+    - click: "#content .notice"
+    - wait: 600
+  shot: screen
+  widths: [desktop, phone]
+  alt: The front page of a Chyrp site with Stardust+, with the site's name at the top, posts on the left and the sidebar on the right.
+
 - id: admin-write
   page: start/tour
   as: admin

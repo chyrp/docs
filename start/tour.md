@@ -12,7 +12,7 @@ A Chyrp site has two sides: the site your visitors see, and the admin, where you
 
 This is what visitors see, here with Stardust+, the theme Chyrp comes with.
 
-![A Chyrp site: the site's name at the top, posts on the left and the sidebar on the right.](../images/appearance/stardust/stardust-front.webp)
+![A Chyrp site: the site's name at the top, posts on the left and the sidebar on the right.](../images/start/tour/site-front.webp)
 
 - **The header** has your site's name and description, set under **Settings → General**. The button on the right switches between light and dark.
 - **The posts**, newest first. Under each post are its date and, with the matching modules on, its categories, comments and tags. When you're logged in and allowed to, **Edit** and **Delete** links appear there too.

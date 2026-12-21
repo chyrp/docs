@@ -8,7 +8,7 @@ checked: 2.17.0
 
 Chyrp is a lightweight blogging engine. It runs on PHP with MySQL, MariaDB, PostgreSQL or SQLite, and it is free software under the MIT license. You install it on your own web space and run your blog, a group blog or a site of pages from your browser.
 
-![The front page of a Chyrp site with the Stardust+ theme: posts on the left, pages, tags and archives on the right.](../images/appearance/stardust/stardust-front.webp)
+![The front page of a Chyrp site with the Stardust+ theme: posts on the left, pages, tags and archives on the right.](../images/start/tour/site-front.webp)
 
 ## Posts and pages
 
