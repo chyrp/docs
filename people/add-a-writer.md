@@ -18,7 +18,7 @@ This page sets up two kinds of writer: one who publishes on their own, and one w
 4. Under **Site**, tick **View Site**.
 5. Under **Posts**, tick **View Private Posts**, **View Scheduled Posts**, **Add Posts**, **Edit Own Posts** and **Delete Own Posts**.
 6. Under **Drafts**, tick **View Own Drafts**, **Add Drafts**, **Edit Own Drafts** and **Delete Own Drafts**.
-7. If you use the Comments module, under **Comments** tick **Add Comments**, **Edit Own Comments** and **Delete Own Comments**.
+7. If you use the Comment System module, under **Comments** tick **Add Comments**, **Edit Own Comments** and **Delete Own Comments**.
 8. Leave everything under **Users** and **Groups** unticked, and **Change Settings** and **Toggle Extensions** too.
 9. Click **Add Group**.
 

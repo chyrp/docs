@@ -38,14 +38,14 @@ Each post shows its contents the way its feather draws it, then a black label wi
 
 - the time it was posted, which links to the post's own page
 - its category, with the Categorize module
-- the number of comments, with the Comments module
-- its tags, with the Tags module
+- the number of comments, with the Comment System module
+- its tags, with the Tagginator module
 
 Next to the label, people who may change the post see **Edit** and **Delete**. Under it, the Likes module shows its heart.
 
 A dotted band with the date comes before the first post of each day. A pinned post has a red **!** and stays above all others.
 
-At the end of the list, **Next →** and **← Previous** lead to older and newer posts, with "Page 1 of 8" between them. **Settings → Content → Next Page** can load the next posts in place instead.
+At the end of the list, **Next →** and **← Previous** lead to older and newer posts, and "Page 1 of 8" next to them. **Settings → Content → Next Page** can load the next posts in place instead.
 
 ### The sidebar
 

@@ -47,7 +47,7 @@ To stop using it, empty the field and click **Update**. Your site's address is t
 
 ### Contact E-Mail Address
 
-Your address, filled in from the installer. The e-mails that ask new users to activate their account come from it, and so do the Comments module's e-mails about new comments. Lost-password e-mails are sent with the server's own sender address, which PHP's `sendmail_from` setting or your host decides.
+Your address, filled in from the installer. The e-mails that ask new users to activate their account come from it, and so do the Comment System module's e-mails about new comments. Lost-password e-mails are sent with the server's own sender address, which PHP's `sendmail_from` setting or your host decides.
 
 Use an address at your own domain if you can. Many mail servers turn away messages that claim to come from a free mail service but are sent from another server. When e-mail doesn't arrive, see [E-mail isn't sent](../troubleshooting/email.md).
 

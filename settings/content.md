@@ -72,7 +72,7 @@ The web server must be able to write to it. Chyrp warns when you enable a feathe
 
 ### Enable Trackbacking
 
-Lets other sites send your posts a trackback: a short note that they wrote about or linked to the post. With the Comments module on, trackbacks appear with the post's comments and wait in **Manage → Comments**, depending on the module's settings. See [Moderate comments](../managing/comments.md).
+Lets other sites send your posts a trackback: a short note that they wrote about or linked to the post. With the Comment System module on, trackbacks appear with the post's comments and wait in **Manage → Comments**, depending on the module's settings. See [Moderate comments](../managing/comments.md).
 
 Turn it off if you only get spam this way.
 
