@@ -64,7 +64,7 @@
   steps:
     - select: { "#adapter": sqlite }
     - fill:
-        "#database": /var/www/data/chyrp.db
+        "#database": /var/lib/chyrp/site.db
         "#name": Port Ellery Notes
         "textarea[name=description]": A shared notebook from a harbour town at the end of a long road.
         "#password_1": correct-horse-battery
