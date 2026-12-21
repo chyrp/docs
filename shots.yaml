@@ -692,6 +692,88 @@
   padding: 16
   alt: The Write page with the Link feather, its Title and URL filled in.
 
+# Feathers: Video
+
+- id: feather-video-form
+  page: feathers/video
+  as: admin
+  url: /admin/?action=write_post&feather=video
+  steps:
+    - fill: { "#title_field": "Saturday film club: Sintel" }
+    - fill: { "#video_field": "https://www.youtube.com/watch?v=eRsGyueVLvQ" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  highlight: ["label[for=\"video_field\"] .help"]
+  alt: The Write page with the Video feather, a YouTube address in the Video field and its help icon ringed.
+
+# Feathers: Audio
+
+- id: feather-audio-form
+  page: feathers/audio
+  as: admin
+  url: /admin/?action=write_post&feather=audio
+  steps:
+    - fill: { "#title_field": "The harbour bell at low water" }
+    - click: "#more_options_link"
+    - wait: 600
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  highlight: ["#from_url"]
+  mask: ["#more_options #created_at"]
+  alt: The Write page with the Audio feather and More Options open, with the From URL? field ringed.
+
+# Feathers: Chat
+
+- id: feather-chat-form
+  page: feathers/chat
+  as: admin
+  url: /admin/?action=write_post&feather=chat
+  steps:
+    - fill: { "#title_field": "Overheard at the till" }
+    - click: ".chyrp-editor-html"
+    - fill: { "#dialogue_field": "Customer: Do you have that book with the blue cover?\nJune (me): Which one?\nCustomer: It was about a woman. Or possibly a lighthouse.\nJune (me): To the Lighthouse?" }
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  mark: [".chyrp-editor-html"]
+  alt: The Write page with the Chat feather, the HTML button of the Dialogue field marked 1 and a conversation typed one line per message.
+
+- id: feather-chat-post
+  page: feathers/chat
+  as: guest
+  url: /?action=view&url=band-practice-abridged
+  shot: element
+  selector: "article.post.chat"
+  padding: 16
+  alt: A chat post in Stardust+, each line starting with the speaker's name, the writer's own name in another color.
+
+# Feathers: File
+
+- id: feather-file-form
+  page: feathers/file
+  as: admin
+  url: /admin/?action=write_post&feather=file
+  steps:
+    - fill: { "#title_field": "Sourdough schedule (printable)" }
+    - click: "#more_options_link"
+    - wait: 600
+  shot: element
+  selector: "#write_form"
+  padding: 16
+  mask: ["#more_options #created_at"]
+  alt: The Write page with the File feather and More Options open, with the Source, From URL? and Mime type fields.
+
+- id: feather-file-post
+  page: feathers/file
+  as: guest
+  url: /?action=view&url=sourdough-schedule-printable
+  shot: element
+  selector: "article.post.file"
+  padding: 16
+  alt: A file post in Stardust+, with the title, the download link with the file's size, and the caption.
+
 # Modules: Modules
 
 - id: modules-extend-page
