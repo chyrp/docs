@@ -9,7 +9,7 @@ checked: 2.17.0
 Chyrp works on Apache with PHP, as `mod_php` or through PHP-FPM. Three `.htaccess` files do the server's part of the work:
 
 | File | What it does |
-|---|---|
+| --- | --- |
 | `.htaccess` in Chyrp's folder | Sends addresses that aren't files to `index.php`, for [clean URLs](../settings/clean-urls.md). The installer writes it. |
 | `uploads/.htaccess` | Stops scripts in `uploads/` from running, and tells browsers to use the file type the server sends. It comes with Chyrp. |
 | `includes/caches/.htaccess` | Stops scripts in `includes/caches/` from running. It comes with Chyrp. |
@@ -46,10 +46,10 @@ On shared hosting they're almost always on already.
 </VirtualHost>
 ```
 
-With less, things go wrong in ways that are easy to miss:
+With less, part of it silently stops working:
 
 | `AllowOverride` | Clean URLs | Scripts in `uploads/` |
-|---|---|---|
+| --- | --- | --- |
 | `None` | "Not Found" for every post | **Run** |
 | `FileInfo` only | Work | Every file in `uploads/` gives "500 Internal Server Error" |
 | `FileInfo AuthConfig` or `All` | Work | Refused with "403 Forbidden" |

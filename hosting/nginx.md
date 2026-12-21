@@ -1,133 +1,114 @@
 ---
 title: nginx
-description: Run Chyrp on nginx with clean URLs.
+description: Configure nginx and PHP-FPM for Chyrp, with clean URLs and uploads that can't run as scripts.
+checked: 2.17.0
 ---
 
 # nginx
 
-> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
-> Use the server settings under [Requirements](https://github.com/chyrp/chyrp#requirements) in the Chyrp README instead. They also stop uploaded files from running as scripts, which the examples below don't.
+nginx doesn't read `.htaccess` files, so the rules that Apache takes from Chyrp's `.htaccess` files go into the site's nginx configuration. Chyrp needs two things from it:
 
-Chyrp works almost perfectly on any server as long as it can execute .PHP files. The only catch is `.htaccess`/`mod_rewrite` support provided by Apache, but the extend of Chyrp's requirement of that ends with redirecting requests that do not point to a file to Chyrp's `index.php`. Below are the respective configurations for other servers on how to accomplish this (if you have another, please add it!).
+- **Clean URLs:** addresses that aren't files go to `index.php`.
+- **Uploads that can't run as scripts:** PHP and other scripts in `uploads/` and `includes/caches/` are refused, and uploaded files are sent with `X-Content-Type-Options: nosniff`.
 
-## Nginx
+## A server block for Chyrp
 
-Nginx supports URL rewrites, using either `try_files` or the `if` directive.  The Nginx author says it is best to avoid the `if` directive, if at all possible.  These two examples should be functionally equivalent, the first one using `try_files` is preferred.
-
-### Enable clean URL rewrites, preferred method with `try_files`
+This is a complete site for Chyrp at `https://example.com/`, with PHP-FPM. Change the root folder, the server name and the address of PHP-FPM to your own:
 
 ```nginx
 server {
+    listen 80;
+    server_name example.com;
+    root /var/www/chyrp;
+    index index.php;
 
-        # snipped        
+    # Clean URLs: everything that isn't a file goes to Chyrp.
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
 
-        location / {
-                index   index.php;
-                try_files $uri $uri/ /index.php;
+    # Uploaded files are never run as scripts.
+    location ^~ /uploads/ {
+        add_header X-Content-Type-Options "nosniff" always;
+        location ~* \.(php\d*|pht|phtm|phtml|phar|phps|pgif|shtml|shtm|stm|cgi|fcgi|pl|py|rb|sh|asp|aspx|jsp)(\.|$) {
+            deny all;
         }
+    }
 
-        # prevent twig files from being downloaded directly
-        location ~ .*\.twig$ {
-                deny all;
+    # Neither are files in Chyrp's cache.
+    location ^~ /includes/caches/ {
+        location ~* \.(php\d*|pht|phtm|phtml|phar|phps|pgif|shtml|shtm|stm|cgi|fcgi|pl|py|rb|sh|asp|aspx|jsp)(\.|$) {
+            deny all;
         }
+    }
 
-
-        location ~.*\.php$ {
-                # snipped - don't put the rewrite rule here!
-        }
+    location ~ \.php$ {
+        try_files $uri =404;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
 }
 ```
 
-### Enable clean URL rewrites, with the `if` directive
+The `^~` in front of `/uploads/` and `/includes/caches/` makes nginx use those blocks instead of the one that runs PHP, wherever they are in the file.
+
+On Debian and Ubuntu, PHP-FPM's socket is named after its version, such as `/run/php/php8.4-fpm.sock`. Many other setups use `127.0.0.1:9000`.
+
+For HTTPS, add your certificate as for any other site, or let Certbot do it.
+
+After a change, check the configuration and reload nginx:
+
+```sh
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+## Chyrp in a folder
+
+For Chyrp at `https://example.com/blog/`, put the folder's path into the three blocks:
 
 ```nginx
-server {
+    location /blog/ {
+        try_files $uri $uri/ /blog/index.php?$args;
+    }
 
-        # snipped        
-
-        if (!-e $request_filename) {
-                rewrite ^/.*$ /index.php last;
+    location ^~ /blog/uploads/ {
+        add_header X-Content-Type-Options "nosniff" always;
+        location ~* \.(php\d*|pht|phtm|phtml|phar|phps|pgif|shtml|shtm|stm|cgi|fcgi|pl|py|rb|sh|asp|aspx|jsp)(\.|$) {
+            deny all;
         }
+    }
 
-        # prevent twig files from being downloaded directly
-        location ~ .*\.twig$ {
-                deny all;
+    location ^~ /blog/includes/caches/ {
+        location ~* \.(php\d*|pht|phtm|phtml|phar|phps|pgif|shtml|shtm|stm|cgi|fcgi|pl|py|rb|sh|asp|aspx|jsp)(\.|$) {
+            deny all;
         }
-
-
-        location ~.*\.php$ {
-                # snipped - don't put the rewrite rule here!
-        }
-}
+    }
 ```
 
-## Lighttpd
+The `root` stays the web root, the folder that contains `blog/`.
 
-The easiest way is to use `mod_magnet`, which makes it possible to use a Lua script to rewrite URLs. This is necessary since the regular `mod_rewrite` is not handle to check whether a file exists or not.
+If you keep uploads elsewhere (**Uploads Path** under **Settings → Content**), change `/uploads/` to match.
 
-This little tutorial is based on the [Drupal example](http://redmine.lighttpd.net/projects/1/wiki/AbsoLUAtion) on the Lighttpd wiki.
+## The installer and .htaccess
 
-So, first enable `mod_magnet`. Then create the following LUA file (named `chyrp.lua` for example):
+The installer asks for a `.htaccess` file even on nginx, if the web server can't write to Chyrp's folder. nginx doesn't use the file, but the installer stops without it: create an empty `.htaccess` that the web server may write to, or one with the lines the installer shows.
 
-```lua
--- little helper function
-function file_exists(path)
-  local attr = lighty.stat(path)
-  if (attr) then
-      return true
-  else
-      return false
-  end
-end
-function removePrefix(str, prefix)
-  return str:sub(1,#prefix+1) == prefix.."/" and str:sub(#prefix+2)
-end
+## Check that it works
 
--- prefix without the trailing slash -- **change it as needed!**
-local prefix = '/'
+1. Turn on clean URLs under **Settings → Routes**, as [Clean URLs and post addresses](../settings/clean-urls.md) describes.
+2. Open a post. Its address looks like `/2026/12/12/my-post/` and the post appears.
+3. Create a file named `test.php` in `uploads/` that contains `<?php echo "runs";`.
+4. Open `https://example.com/uploads/test.php`. nginx must answer "403 Forbidden". If the page says "runs", the `/uploads/` block is missing or doesn't match your folder.
+5. Delete `test.php`.
 
--- the magic ;)
-if (not file_exists(lighty.env["physical.path"])) then
-    -- file still missing. pass it to the fastcgi backend
-    request_uri = removePrefix(lighty.env["uri.path"], prefix)
-    if request_uri then
-      lighty.env["uri.path"]          = prefix .. "/index.php" 
-      local uriquery = lighty.env["uri.query"] or "" 
-      lighty.env["uri.query"] = uriquery .. (uriquery ~= "" and "&" or "") .. "q=" .. request_uri
-      lighty.env["physical.rel-path"] = lighty.env["uri.path"]
-      lighty.env["request.orig-uri"]  = lighty.env["request.uri"]
-      lighty.env["physical.path"]     = lighty.env["physical.doc-root"] .. lighty.env["physical.rel-path"]
-    end
-end
--- fallthrough will put it back into the lighty request loop
--- that means we get the 304 handling for free. ;)
-```
+## When something goes wrong
 
-And then add to your config file:
+- **"404 Not Found" from nginx for every post:** the `try_files` line is missing, or its path doesn't match Chyrp's folder.
+- **Every page downloads as a file, or shows PHP code:** the `\.php$` block is missing or points to the wrong PHP-FPM address.
+- **"502 Bad Gateway":** PHP-FPM isn't running, or `fastcgi_pass` names the wrong socket.
 
-```text
-$HTTP["host"] == "my-awesome-site.com" {
-        index-file.names = ( "index.php" )
-        url.access-deny = ( ".twig" )
-        magnet.attract-physical-path-to = ( "/etc/lighttpd/chyrp.lua" )
-}
-```
+See also ["Not found" with clean URLs](../troubleshooting/not-found.md) and [A blank page or "500"](../troubleshooting/blank-page.md).
 
-Restart Lighttpd and enjoy.
-
-Note: Apparently there's a bug with lighttpd in loading CSS and Images, you might want to read this: <http://redmine.lighttpd.net/boards/2/topics/1484>
-
-And here's how **drahnr** got his Chyrp site hosted on lighttpd, managed to get it working.
-
-```text
-fixed it
-mimetype.assign = (".html" => "text/html",
-                   ".txt" => "text/plain",
-                   ".jpg" => "image/jpeg",
-                   ".png" => "image/png",
-                   ".css" => "text/css")
-the line with text/css was missing
-this was the sole reason for the css vendetta
-this is the fault of the default config shipping lighty
-(usually this is not required, dunno why lighty got this wrong this time)
-```
+Related: [Apache](apache.md), [Caddy](caddy.md), [Folders Chyrp writes to](writable-folders.md)
