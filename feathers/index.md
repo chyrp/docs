@@ -17,7 +17,7 @@ Chyrp comes with eight feathers. A new site has only **Text** turned on.
 | [Text](text.md) | An article, a note, anything written | **Title** (optional), **Body** |
 | [Photo](photo.md) | A picture with a caption | **Title** (optional), **Photo**, **Caption** (optional) |
 | [Quote](quote.md) | Something someone said or wrote | **Quote**, **Source** (optional) |
-| [Link feather](link.md) | A link to another site, with your note on it | **Title** (optional), **URL**, **Description** (optional) |
+| [Link](link.md) | A link to another site, with your note on it | **Title** (optional), **URL**, **Description** (optional) |
 | [Video](video.md) | A video, by its address or its embed code | **Title** (optional), **Video**, **Caption** (optional) |
 | [Audio](audio.md) | A sound file with a player | **Title** (optional), **Audio File**, **Description** (optional) |
 | [Chat](chat.md) | A conversation, line by line | **Title** (optional), **Dialogue** |
@@ -28,10 +28,10 @@ Photo, Audio and File upload files to your site's uploads folder. The largest fi
 ## Turn a feather on
 
 1. Go to **Extend → Feathers**.
-2. Find the feather under **Disabled**. Click the details icon before its name to read what it does.
+2. Find the feather under **Disabled**. Click the details icon (ⓘ) at the end of its row to read what it does.
 3. Click **Enable**.
 
-![The Feathers page, with the enabled feathers on the left and the disabled ones on the right.](../images/feathers/index/feathers-extend-page.webp)
+![Extend → Feathers, with every feather enabled and the Disabled list empty.](../images/feathers/index/feathers-extend-page.webp)
 
 The feather now has a tab on the **Write** page. You need the **Toggle Extensions** permission to see the Feathers page; the Admin group has it.
 
