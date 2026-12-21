@@ -21,16 +21,16 @@ This is what visitors see, here with Stardust+, the theme Chyrp comes with.
 
 On a phone, the sidebar moves below the posts.
 
-The first time someone visits, the site shows "By browsing this website you are agreeing to our use of cookies." You can turn that off under **Settings → General**.
+The first time someone visits, the site shows "By browsing this website you are agreeing to our use of cookies." To turn that off, untick **Notify visitors about cookies?** under **Settings → General**.
 
 ## Log in
 
 Click **Log In** in the sidebar. You can log in with your username or your e-mail address. **Lost Password?** sends you a link to set a new password.
 
-Once you're logged in, the sidebar says "Welcome," with your name, and has three links:
+Once you're logged in, the sidebar says "Welcome," with your name, and has these links:
 
 - **User Controls**: your full name, e-mail address, website, avatar and password.
-- **Toggle Admin Bar**: shows or hides the admin bar.
+- **Toggle Admin Bar**: shows or hides the admin bar, for people who have one.
 - **Log Out**.
 
 ## The admin bar
