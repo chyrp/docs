@@ -14,7 +14,7 @@ Three limits decide how large a file you can upload: two in PHP, and one in the 
 | --- | --- | --- |
 | `Couldn't upload photo.` (or `Couldn't upload file.`, `Couldn't upload audio file.`) | The file is larger than PHP's `upload_max_filesize`. | [Raise PHP's limits](#raise-phps-limits) |
 | **Access Denied** with `Invalid security key.`, right after you upload | The whole form, file included, is larger than PHP's `post_max_size`. PHP then drops everything in the form, including its security key. | [Raise PHP's limits](#raise-phps-limits) |
-| `413 Request Entity Too Large` on a plain page | The web server refused the upload before PHP saw it. | [Raise the web server's limit](#raise-the-web-servers-limit) |
+| `413 Request Entity Too Large` on a plain page, or the browser's own page for error 413 | The web server refused the upload before PHP saw it. | [Raise the web server's limit](#raise-the-web-servers-limit) |
 | `Attachments can be at most 10 MB.` | The file is larger than the Attachments module's own limit. | [Raise the Attachments limit](#raise-the-attachments-limit) |
 | **Invalid Extension** with `Only *.jpg, *.jpeg, *.png, *.gif, and *.bmp files are accepted.` (the list depends on the feather) | The feather doesn't take this type of file. | [Use a type the feather takes](#use-a-type-the-feather-takes) |
 | **Invalid Extension** with `Files of this type can't be uploaded.` | The file could run as a script on the server, such as a `.php` file. | Chyrp never accepts these. Put the file in a `.zip` archive to share it. |
@@ -47,7 +47,7 @@ To check, open the Write page of the Photo feather again. The size next to **Pho
 
 #### Apache
 
-Apache sets no limit unless `LimitRequestBody` is in its settings. If you or your host set one, raise it in the same place, in bytes, and reload Apache:
+Apache accepts up to 1 GB unless `LimitRequestBody` sets another limit. If you or your host set a lower one, raise it in the same place, in bytes, and reload Apache:
 
 ```apache
 LimitRequestBody 75497472
