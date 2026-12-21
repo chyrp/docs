@@ -17,7 +17,7 @@ Chyrp comes with eight feathers. A new site has only **Text** turned on.
 | [Text](text.md) | An article, a note, anything written | **Title** (optional), **Body** |
 | [Photo](photo.md) | A picture with a caption | **Title** (optional), **Photo**, **Caption** (optional) |
 | [Quote](quote.md) | Something someone said or wrote | **Quote**, **Source** (optional) |
-| [Link](link.md) | A link to another site, with your note on it | **Title** (optional), **URL**, **Description** (optional) |
+| [Link feather](link.md) | A link to another site, with your note on it | **Title** (optional), **URL**, **Description** (optional) |
 | [Video](video.md) | A video, by its address or its embed code | **Title** (optional), **Video**, **Caption** (optional) |
 | [Audio](audio.md) | A sound file with a player | **Title** (optional), **Audio File**, **Description** (optional) |
 | [Chat](chat.md) | A conversation, line by line | **Title** (optional), **Dialogue** |
