@@ -15,7 +15,7 @@ Everything on this page happens on your site, not in the admin, so it looks the 
 3. Type your **Password**.
 4. Click **Log In**.
 
-![The Log In form of Stardust+, with the Lost Password? and Register links under it.](../images/people/registration-and-login/log-in.webp)
+![The Log In form of Stardust+, with the Lost Password? link under it.](../images/people/registration-and-login/log-in.webp)
 
 Chyrp says "Logged in." and takes you back to the page you came from. You stay logged in on that browser for 30 days, until you log out.
 
@@ -76,7 +76,7 @@ When an activation e-mail never arrives, you can activate the account yourself.
 5. Click **Update**.
 
 > [!WARNING]
-> Always choose the group in step 4. An account that hasn't been activated is still in the "Guest" group, which the list leaves out, so the list shows its first group instead: **Admin**. Clicking **Update** without changing it makes the new user an administrator.
+> Always choose the group in step 4: for an account that was never activated, the list shows **Admin**, and **Update** would make the user an administrator.
 
 ## What goes wrong
 
