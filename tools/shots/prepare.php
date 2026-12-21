@@ -9,10 +9,14 @@
  *
  *   php tools/shots/prepare.php dates <site folder> <YYYY-MM-DD>
  *       After tools/seed.php: moves every date so that the seed's "today" is that day.
+ *
+ *   php tools/shots/prepare.php config <site folder> <JSON object>
+ *       Sets these settings and prints the values they had, as a JSON object.
  */
 
 $usage = "Usage: php prepare.php address <site folder> <URL>\n".
-         "       php prepare.php dates <site folder> <YYYY-MM-DD>\n";
+         "       php prepare.php dates <site folder> <YYYY-MM-DD>\n".
+         "       php prepare.php config <site folder> <JSON object>\n";
 
 function fail($message) {
     fwrite(STDERR, $message);
@@ -25,7 +29,8 @@ if (PHP_SAPI != 'cli' or $argc != 4)
 list(, $mode, $site, $value) = $argv;
 $site = realpath($site);
 
-if (!$site or !in_array($mode, array('address', 'dates')) or
+if (!$site or !in_array($mode, array('address', 'dates', 'config')) or
+    ($mode == 'config' and !is_array(json_decode($value, true))) or
     ($mode == 'dates' and !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) or
     ($mode == 'address' and !preg_match('~^https?://[^/]+$~', $value)))
     fail($usage);
@@ -53,6 +58,16 @@ if ($mode == 'address') {
     # Checked "today" forever after: the setting keeps its default, the check never runs.
     $config->set('check_updates_last', 4102444800);
     echo "The site's address is $value.\n";
+    exit;
+}
+
+if ($mode == 'config') {
+    $before = array();
+    foreach (json_decode($value, true) as $name => $setting) {
+        $before[$name] = $config->$name ?? null;
+        $config->set($name, $setting);
+    }
+    echo json_encode($before, JSON_FORCE_OBJECT)."\n";
     exit;
 }
 
