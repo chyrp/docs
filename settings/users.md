@@ -54,7 +54,7 @@ Turn it off if you don't want your visitors' browsers to load pictures from Grav
 
 ### Default Gravatar
 
-What Gravatar shows for an e-mail address that has no picture there: **Gravatar logo**, **Mystery person** (the default, a grey silhouette), **Identicon**, **Monster**, **Wavatar**, **Retro**, **Robot** or **Blank**. All but the first two are patterns made from the address, so each person gets their own.
+What Gravatar shows for an e-mail address that has no picture there: **Gravatar logo**, **Mystery person** (the default, a grey silhouette), **Identicon**, **Monster**, **Wavatar**, **Retro**, **Robot** or **Blank**. **Identicon**, **Monster**, **Wavatar**, **Retro** and **Robot** are patterns made from the address, so each person gets their own.
 
 ## Groups
 
