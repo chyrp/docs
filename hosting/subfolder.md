@@ -23,7 +23,7 @@ Now that that's set up, create a `index.php` in your alternate location, and put
 
 ```php
 <?php
-	require "path/to/chyrp/index.php";
+    require "path/to/chyrp/index.php";
 ?>
 ```
 

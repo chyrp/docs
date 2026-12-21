@@ -115,7 +115,7 @@ $HTTP["host"] == "my-awesome-site.com" {
 
 Restart Lighttpd and enjoy.
 
-Note: Apparently there's a bug with lighttpd in loading CSS and Images, you might want to read this: http://redmine.lighttpd.net/boards/2/topics/1484
+Note: Apparently there's a bug with lighttpd in loading CSS and Images, you might want to read this: <http://redmine.lighttpd.net/boards/2/topics/1484>
 
 And here's how **drahnr** got his Chyrp site hosted on lighttpd, managed to get it working.
 
