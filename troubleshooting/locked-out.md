@@ -77,7 +77,7 @@ Chyrp keeps your login in a cookie for the address you logged in at, then sends 
 
 1. Look at the address bar after you log in.
 2. Log in at exactly that address, by opening its `/?action=login`.
-3. Go to **Settings → General** and check **Chyrp URL**. It must be the address you want your site at, starting with `https://` if your site has HTTPS.
+3. Go to **Settings → General** and check **Chyrp URL**, and **Alternate URL** if it's filled in: Chyrp sends you there after you log in. It must be the address you want your site at, starting with `https://` if your site has HTTPS.
 4. Click **Update**.
 
 `www.example.com` and `example.com` count as the same site, so this only happens with other differences.
@@ -94,7 +94,7 @@ With clean URLs on and a server that doesn't send clean addresses to Chyrp, the 
 
 ### "This request came from another site."
 
-Chyrp refuses a form that comes from an address that isn't the site's own. You see this when you log in at an address Chyrp doesn't know, for example a new domain that isn't in **Chyrp URL** yet, behind a proxy that changes the address. Log in at the address in **Chyrp URL**, or put the new address there.
+Chyrp refuses a form sent from a page at an address that isn't the site's own. This happens behind a proxy or CDN that passes requests on to your server under another host name, while the address in your browser isn't in **Chyrp URL** either. Set `chyrp_url` and `url` in `includes/config.yaml.php` to the address in your browser, save the file and log in again.
 
 ## Your account isn't active yet
 
@@ -105,7 +105,7 @@ The message is **Your account isn't active yet.** The account was created with *
 - If it's your only admin account, set it active in the database:
 
 ```sql
-UPDATE users SET approved = 1 WHERE login = 'admin';
+UPDATE users SET approved = TRUE WHERE login = 'admin';
 ```
 
 ## Your group may not use the admin
