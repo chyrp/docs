@@ -1,70 +1,115 @@
 ---
 title: Upgrade Chyrp
-description: Upgrade a Chyrp 2.x site to the latest release.
+description: Upgrade a Chyrp 2.x site to the latest release, step by step, with the upgrader's screens.
+checked: 2.17.0
 ---
 
 # Upgrade Chyrp
 
-> **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
-> Chyrp no longer updates itself. Follow [Upgrading](https://github.com/chyrp/chyrp#upgrading) in the Chyrp README instead.
+Each Chyrp release fixes problems, and many fix security problems. Upgrading means replacing Chyrp's files with the new ones, keeping your own, and running the upgrader. It takes about a quarter of an hour.
 
-## How to upgrade
+This page is for sites on Chyrp 2.6 or newer. For older sites, see [Upgrade an old site](upgrade-an-old-site.md).
 
-### Automatic
+## Know when a release is out
 
-If you are using chyrp v2.2 or greater, there is a new feature which will automatically download and upgrade your site. It also provides dashboard notifications about new version releases.
+The admin checks GitHub for a new release once a day and says so at the top of its pages: "Chyrp vX.Y.Z is available, you have vX.Y.Z." **Learn More** opens the new release's notes, with buttons to download it and to open its release page. The check is on unless you turned off **Check for Updates?** under **Settings → General**.
 
-### Manual Upgrade
+Your version is at the bottom of every admin page, such as "v2.17.0". All releases are on the [releases page](https://github.com/chyrp/chyrp/releases).
 
-If you are on a version prior to 2.2 or upgrading to 2.2, you need to do a manual upgrade.
+## Before you start
 
-#### Make a Backup
+1. Read the release notes of every version between yours and the new one. They're in the changelog, `CHANGELOG.md`, and on the releases page. Look for a part called **Upgrading**: some releases need a step of their own.
+2. [Back up your site](backups.md): the database and the whole Chyrp folder.
+3. Find your security key. Open `includes/config.yaml.php` in a text editor or your host's file manager and copy the value after `secure_hashkey:`, a string of 32 letters and digits. The upgrader asks for it.
 
-We don't expect that any thing will go wrong in the upgrade but backups are always a good idea in these cases. Just zip up your Chyrp directory and set that file aside somewhere. You probably won't need it...
+## Upgrade
 
-#### Disable Old Modules & Feathers
+1. Download the new release and check the download, as [Install Chyrp](../start/install.md#1-download-chyrp) describes.
+2. Copy these from your site to a safe place, as they are yours and not part of the release:
+    - Your configuration file. In Chyrp 2.6 and later, that's `includes/config.yaml.php`.
+    - The `uploads/` folder.
+    - Themes, modules and feathers that didn't come with Chyrp: their folders in `themes/`, `modules/` and `feathers/`.
+    - Your own `favicon.ico`, if you replaced Chyrp's.
+    - `.htaccess` in Chyrp's folder, if you added rules of your own to it.
+3. Under **Extend → Modules** and **Extend → Feathers**, disable the modules and feathers that didn't come with Chyrp. Click **Disable**, and if Chyrp asks, keep their data.
+4. Delete Chyrp's files from your site and upload the new ones in their place, as for a new install.
+5. Put back what you kept:
+    - `config.yaml.php` into `includes/`.
+    - Your uploaded files into `uploads/`. Keep the `uploads/.htaccess` that comes with the release.
+    - Your own themes, modules and feathers into their folders.
+    - Your `favicon.ico` and `.htaccess`.
+6. Open `upgrade.php` in your browser, such as `https://example.com/upgrade.php`, and run the upgrader as described below.
+7. Enable your own modules and feathers again, then run `upgrade.php` once more. It also runs their upgrade tasks.
+8. Delete `install.php` and `upgrade.php`. The next release brings them back.
+9. Open your site and the admin, and check that everything is there.
 
-Modules and Feathers are version specific and leaving them enabled could cause your Chyrp installation to become unstable.
+> [!TIP]
+> If you upload with FTP, make sure your FTP program shows hidden files, so that the new `uploads/.htaccess` and `includes/caches/.htaccess` go up too.
 
-#### Copy your Configuration File
+## The upgrader
 
-Make a copy of config.yaml.php and put it in a different directory.
+The upgrader first asks you to make sure you're ready.
 
-#### Delete Old Directories & Files
+![The upgrader's first screen, "Halt!", with the field for the security key and the "Upgrade me!" button.](../images/upkeep/upgrade/upgrader-halt.webp)
 
-Delete the following:
+1. Paste your security key, the `secure_hashkey` value, into the field.
+2. Click **Upgrade me!**.
 
-* includes/
-* admin/
-* index.php
-* upgrade.php
+If the key is wrong, the upgrader says "That is not this site's security key." Copy the value again, without the space after `secure_hashkey:` and without quotation marks.
 
-NOTE: If you are installing from git you may also want to move the modules and feathers directories to modules.old and feathers.old.
+The upgrader then lists each task it did, each with **success!** or **failed!**, and ends with **Done!**. Only the tasks your site needs are listed: from one release to the next, that's often only "Clearing the template cache...". Under the list:
 
-#### Put the New Files in Place
+- **What now?** says to look for failed tasks, to run the upgrader again for modules and feathers that have upgrade tasks, and to delete `upgrade.php` when you're done.
+- **Tips** link to **General Settings** and **Manage Groups**, to check your time zone and the permissions.
+- **All done!** takes you to your site.
 
-You need to replace the files you just deleted:
+The upgrader only does what is left to do. Running it again is safe, and is the way to finish a task that failed after you fixed its cause.
 
-* includes/
-* admin/
-* index.php
-* upgrade.php
+### When a task fails
 
-NOTE: If you are installing from git you may want to add the latest versions of the modules and feathers.
+The line under a failed task says what to do. The common ones:
 
-#### Run the Upgrader
+| The upgrader says | What to do |
+| --- | --- |
+| These URLs belong to more than one post (by ID). | Two posts have the same slug. Change all but one under **Manage → Posts** (**Edit**, then **More Options**), then run `upgrade.php` again. The same goes for pages under **Manage → Pages**. |
+| These e-mail addresses belong to more than one user. | Change or delete those users under **Manage → Users**, then run `upgrade.php` again. |
+| These logins differ only in letter case. | Change all but one of them under **Manage → Users**, then run `upgrade.php` again. |
+| Try creating the file and/or CHMODding it to 777 temporarily. | The upgrader couldn't write `.htaccess`. Make Chyrp's folder or the file writable for a moment, run the upgrader, and make it read-only again. See [Folders Chyrp writes to](../hosting/writable-folders.md). |
 
-The upgrader is located at yourdomain.com/chyrp_dir/upgrade.php or wherever you installed it. This should be a two click process and take you back to your main website page. You may need to login again to the admin section after you complete the upgrade.
+### "Appending to .htaccess file"
 
-#### Upgrade Your Modules and Feathers
+On Apache, the upgrader looks for its own rewrite rules in `.htaccess` and adds them if they aren't there. The installer writes a slightly different version, so the first upgrade after installing adds a second block. Both blocks work together; you can leave them.
 
-You need to download new versions of your Modules and Feathers. The old versions may work but why take your chances.  
-Once you have installed each module and enable it run the upgrader again.
+## Upgrade with a terminal
 
-NOTE: If the new modules are not available you can try re-enabling the old modules. (But expect small code errors if you do.)
+On your own server, the same steps look like this. The example keeps the old site in `chyrp.old` until the new one works:
 
-NOTE: If you are installing from git you can copy the modules/ and feathers/ directories to your installation.
+```sh
+cd /var/www
+curl -LO https://github.com/chyrp/chyrp/releases/download/v2.17.0/chyrp-2.17.0.tar.gz
+curl -LO https://github.com/chyrp/chyrp/releases/download/v2.17.0/chyrp-2.17.0.tar.gz.sha256
+sha256sum -c chyrp-2.17.0.tar.gz.sha256
 
-#### Debugging
+mv chyrp chyrp.old
+tar -xzf chyrp-2.17.0.tar.gz        # unpacks into chyrp/
 
-If you have done everything the way It was prescribed you shouldn't have any problems. However if you do run into problems you can search for your answer on the Chyrp Forum or on irc://irc.freenode.net/#chyrp
+cp chyrp.old/includes/config.yaml.php chyrp/includes/
+rsync -a --exclude .htaccess chyrp.old/uploads/ chyrp/uploads/
+rm chyrp/install.php
+```
+
+`--exclude .htaccess` keeps the new `uploads/.htaccess` from the release.
+
+Then copy your own themes, modules and feathers from `chyrp.old`, give the web server its folders back as in [Folders Chyrp writes to](../hosting/writable-folders.md), and open `upgrade.php`.
+
+When the site works, delete `chyrp.old`.
+
+## If something goes wrong
+
+- **A blank page or an error after copying the files:** run `upgrade.php`. Until it has run, the site may show errors.
+- **"Template Missing":** the theme the site used isn't there. Put your theme's folder back into `themes/`, or choose another theme under **Extend → Themes**.
+- **The admin looks broken:** your browser still has the old styles. Reload the page, or empty the browser's cache.
+- **Groups can't do what they could before:** a release may have added permissions. Tick them under **Manage → Groups**. See [Groups and permissions](../people/groups.md).
+- **You want the old version back:** restore the backup of the database and the folder, as [Back up your site](backups.md) describes.
+
+Related: [Upgrade an old site](upgrade-an-old-site.md), [Back up your site](backups.md)
