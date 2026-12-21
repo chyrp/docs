@@ -1,11 +1,17 @@
+---
+title: Triggers
+description: How modules and feathers respond to the triggers and filters Chyrp runs.
+checked: 2.11.1
+---
+
 # Triggers
 
 Triggers are how modules and feathers add to Chyrp without changing its files. At many points Chyrp runs a trigger with a name, such as `add_post`, and every enabled module that has a method of that name gets to run.
 
 There are two kinds:
 
-- A **call** says that something happened, or that this is the place to print something. See the [trigger list](trigger-list.md).
-- A **filter** hands you a value that you can change. See the [filter list](filter-list.md).
+- A **call** says that something happened, or that this is the place to print something. See the [trigger list](../reference/trigger-list.md).
+- A **filter** hands you a value that you can change. See the [filter list](../reference/filter-list.md).
 
 ## Responding to a call
 

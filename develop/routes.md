@@ -1,10 +1,15 @@
-# Routes
+---
+title: Routes and controllers
+description: How Chyrp turns an address into an action, and how to add routes of your own.
+---
+
+# Routes and controllers
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 
-(originally from http://chyrp.net/community/comments.php?DiscussionID=871)
+(originally from <http://chyrp.net/community/comments.php?DiscussionID=871>)
 
-Routes are what determine what you want to do or where you want to go with the given URL. It's their job to parse the URL, and figure out what to do from there, by trying things that "look like" the URL should go there. For example, viewing a post by http://example.com/my-post, which looks like viewing a basic action like http://example.com/drafts. It will attempt to run the "view post" action first, and if that fails it'll just keep going until 1) one works or 2) it throws a 404.
+Routes are what determine what you want to do or where you want to go with the given URL. It's their job to parse the URL, and figure out what to do from there, by trying things that "look like" the URL should go there. For example, viewing a post by `http://example.com/my-post`, which looks like viewing a basic action like `http://example.com/drafts`. It will attempt to run the "view post" action first, and if that fails it'll just keep going until 1) one works or 2) it throws a 404.
 
 Custom routes are just ways of mapping a certain URL (relative to your install) to a particular action, so when they view that URL it is interpreted as whatever you set it to.
 
@@ -16,7 +21,7 @@ routes:
   stuff: tag;name=stuff
 ```
 
-This would map "http://example.com/blog" to "http://example.com/index", which is another way of saying just "http://example.com/". It would also map "http://example.com/stuff" to the "view tag" page, with "stuff" being the tag being viewed.
+This would map `http://example.com/blog` to `http://example.com/index`, which is another way of saying just `http://example.com/`. It would also map `http://example.com/stuff` to the "view tag" page, with "stuff" being the tag being viewed.
 
 It basically goes like this:
 
@@ -46,7 +51,7 @@ routes:
   (name): tag
 ```
 
-This would seemingly conflict with the "(url)", since "http://example.com/this-is-a-tag" and "http://example.com/this-is-a-post" are essentially one and the same, in terms of appearance – it's ambiguous.
+This would seemingly conflict with the "(url)", since `http://example.com/this-is-a-tag` and `http://example.com/this-is-a-post` are essentially one and the same, in terms of appearance – it's ambiguous.
 
 So what Route does is toss them both in the "try" queue. It loops through that queue and calls the appropriate methods or controller actions. It will stop at the first action that doesn't return "false" (indicating failure or a suboptimal route, e.g. a post or tag wasn't found). (The method/controller action is responsible for displaying the page, so all Route has to do is stop.)
 

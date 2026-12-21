@@ -1,6 +1,12 @@
-# Trigger List
+---
+title: Trigger list
+description: Every trigger Chyrp calls, with its arguments and the file that calls it.
+checked: 2.11.1
+---
 
-These are the [triggers](triggers.md) that Chyrp 2.11.1 calls, with the arguments they pass. Triggers that change a value are in the [filter list](filter-list.md).
+# Trigger list
+
+These are the [triggers](../develop/triggers.md) that Chyrp 2.11.1 calls, with the arguments they pass. Triggers that change a value are in the [filter list](filter-list.md).
 
 Parts in braces are filled in while Chyrp runs: `admin_{action}` is `admin_manage_posts` on the Manage Posts page. The files are in [Chyrp's repository](https://github.com/chyrp/chyrp).
 
@@ -25,7 +31,7 @@ These are in the order they run. Chyrp refuses forms sent from other sites only 
 
 The return value of `main_{action}`, `admin_{action}` and `route_{action}` matters. `false` means that you didn't handle the action, and Chyrp goes on looking. `true` means that you did. With anything else, or nothing, the action counts as handled too, but if Chyrp has a page of its own for that action, that still runs.
 
-Nothing checks permissions for you in these. See [Checks every admin page needs](module-anatomy.md#checks-every-admin-page-needs).
+Nothing checks permissions for you in these. See [Checks every admin page needs](../develop/module-anatomy.md#checks-every-admin-page-needs).
 
 ## AJAX requests
 
@@ -60,13 +66,13 @@ Check the permission and the security key here as well.
 | `update_group($group, $old)` | After a group is changed. | `includes/model/Group.php` |
 | `delete_group($group)` | Before a group is deleted. | `includes/class/Model.php` |
 
-The `delete_` triggers work for every [model](module-anatomy.md#the-model), also a module's own: `delete_{model}($object)`.
+The `delete_` triggers work for every [model](../develop/module-anatomy.md#the-model), also a module's own: `delete_{model}($object)`.
 
 ## Settings
 
 | Trigger | When it runs | File |
 | --- | --- | --- |
-| `change_setting($setting, $value, $overwrite)` | When a setting is set, just before it's saved. | `includes/class/Config.php` |
+| `change_setting($setting, $value, $overwrite)` | When a setting is set, before it's saved. | `includes/class/Config.php` |
 
 ## Templates of the Stardust theme
 
@@ -76,7 +82,7 @@ Other themes may not have all of these.
 | --- | --- | --- |
 | `head()` | At the end of `<head>`. | `layouts/default.twig` |
 | `sidebar()` | In the sidebar. | `content/sidebar.twig` |
-| `contact_link()` | Where the link to the contact form goes. The Contact module prints it, since Chyrp 2.14.0; pass a form's name to link to another of its [forms](filter-list.md#contact). | `layouts/default.twig` |
+| `contact_link()` | In the footer, a place where a module can add a link, such as one to a contact form. | `layouts/default.twig` |
 | `end_content()` | At the end of the page, before `</body>`. | `layouts/default.twig` |
 | `user_register()` | In the registration form. | `forms/user/register.twig` |
 | `user_controls()` | In the form where people change their own account. | `forms/user/controls.twig` |
@@ -187,18 +193,6 @@ These only run if the module is enabled.
 | `manage_comments_column($comment)` | In each row on those pages. Print a `<td>`. | `pages/admin/manage_comments.twig`, `pages/admin/manage_spam.twig` |
 
 Categorize also calls `manage_comments_column_header()` on its own page, in `modules/categorize/pages/admin/manage_category.twig`, but has no matching trigger for the rows. Check `Route::current()->action` if your column shouldn't be there.
-
-### Contact
-
-The Contact module comes with Chyrp 2.14.0 and later.
-
-| Trigger | When it runs | File in `modules/contact/` |
-| --- | --- | --- |
-| `add_contact_message($message)` | After a message is saved, before it's e-mailed. | `model.ContactMessage.php` |
-| `contact_sent($message)` | After a message is saved and e-mailed. `$message->emailed` is 0 if the e-mail failed. | `ContactForm.php` |
-| `delete_contact_message($message)` | Before a message is deleted, also when that's because of its age. | `model.ContactMessage.php` |
-
-`$message` is a `ContactMessage` with the columns `form`, `name`, `email`, `message`, `page` and `user_id`. `$message->answers()` returns the answers to other fields, each with a `label`, a `value` and the `text` to show. All of it is what the visitor typed, so escape it when you print it.
 
 ### Others
 

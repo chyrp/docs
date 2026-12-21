@@ -1,0 +1,20 @@
+// Markdown lint for the docs. tools/check/check.mjs does the checks this can't.
+{
+  "config": {
+    "default": true,
+    // Prose is one paragraph per line.
+    "MD013": false,
+    // Michelf Markdown, which renders the docs on chyrp.net, needs four spaces for a nested list.
+    "MD007": { "indent": 4 },
+    // The title is in the front matter and repeated as the "#" heading.
+    "MD025": { "front_matter_title": "" },
+    // Tabs use "####" headings under any level; check.mjs checks heading levels.
+    "MD001": false,
+    "MD024": { "siblings_only": true },
+    // Notes and warnings may follow each other.
+    "MD028": false,
+    "MD033": { "allowed_elements": ["kbd", "br", "sub", "sup", "details", "summary"] }
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**", "LICENSE"]
+}

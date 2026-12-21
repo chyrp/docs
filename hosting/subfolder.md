@@ -1,4 +1,9 @@
-# Using an Alternate URL
+---
+title: Chyrp in a subfolder or at another address
+description: Keep Chyrp in a folder of its own and serve the site from the folder above.
+---
+
+# Chyrp in a subfolder or at another address
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 
@@ -18,7 +23,7 @@ Now that that's set up, create a `index.php` in your alternate location, and put
 
 ```php
 <?php
-	require "path/to/chyrp/index.php";
+    require "path/to/chyrp/index.php";
 ?>
 ```
 

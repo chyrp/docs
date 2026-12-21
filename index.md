@@ -1,50 +1,46 @@
+---
+title: Chyrp documentation
+description: Install, write, manage and extend a Chyrp 2.x site.
+---
+
 # Chyrp documentation
 
 Documentation for Chyrp 2.x.
 
-These pages come from the old Chyrp wiki and are being rewritten. A page with a notice at the top hasn't been checked against current Chyrp 2.x yet.
+Many pages come from the old Chyrp wiki and are being rewritten. A page with a notice at the top hasn't been checked against current Chyrp 2.x yet. [toc.yaml](toc.yaml) lists every page, including those still to be written.
 
-* [Terminology](terminology.md)
-* [Web servers](server-software.md)
-* [Using an alternate URL](alternate-url.md)
-* [How to Upgrade Chyrp](upgrading.md)
+## Run your site
 
-## Extending Chyrp
+- **Start here:** [Words used in Chyrp](start/terminology.md)
+- **Hosting:** [nginx](hosting/nginx.md), [Chyrp in a subfolder or at another address](hosting/subfolder.md)
+- **Upkeep:** [Upgrade Chyrp](upkeep/upgrade.md)
 
-* [Triggers](extending/triggers.md)
-    * [Trigger List](extending/trigger-list.md)
-    * [Filter List](extending/filter-list.md)
-* [Making an Extension Translatable](extending/translating.md)
-* [Anatomy of info.yaml Files](extending/info-yaml.md)
-* [Routes](routes.md)
+## Build themes, modules and feathers
 
-### Twig
+### Develop
 
-Twig is the Chyrp templating engine, and [Themes](themes/themes.md) are written in Twig.
-
-* [Twig Reference](themes/twig-reference.md)
-* [Common theme elements](themes/common-elements.md)
-* [Building default.twig](themes/default-twig.md)
+- [Modules](develop/modules.md)
+    - [Anatomy of a module](develop/module-anatomy.md)
+    - [Module guidelines](develop/module-guidelines.md)
+- [Feathers](develop/feathers.md)
+    - [Anatomy of a feather](develop/feather-anatomy.md)
+- [Triggers](develop/triggers.md)
+- [Anatomy of info.yaml](develop/info-yaml.md)
+- [Making an extension translatable](develop/translating.md)
+- [Routes and controllers](develop/routes.md)
 
 ### Themes
 
-Themes control the way a Chyrp installation looks and behaves.
+Themes control the way a Chyrp site looks. They are written in Twig.
 
-* [Themes](themes/themes.md)
-    * [Anatomy of a Theme](themes/theme-anatomy.md)
-    * [Triggers](extending/triggers.md)
+- [Make a theme](themes/make-a-theme.md)
+- [Anatomy of a theme](themes/theme-anatomy.md)
+- [Layouts and templates](themes/layouts-and-templates.md)
+- [Twig in Chyrp](themes/twig-in-chyrp.md)
+- [Common theme elements](themes/common-elements.md)
 
-### Feathers
+## Reference
 
-Feathers define the creation and display logic for specific types of content (for example, you might have specialized feathers for text posts, image posts, video posts, quotes, and so on).
-
-* [Feathers](extending/feathers.md)
-    * [Anatomy of a Feather](extending/feather-anatomy.md)
-
-### Modules
-
-Modules add new functionality to Chyrp.
-
-* [Modules](extending/modules.md)
-    * [Module Guidelines](extending/module-guidelines.md)
-    * [Anatomy of a Module](extending/module-anatomy.md)
+- [Trigger list](reference/trigger-list.md)
+- [Filter list](reference/filter-list.md)
+- [Code reference](https://chyrp.net/code/): Chyrp's classes and functions

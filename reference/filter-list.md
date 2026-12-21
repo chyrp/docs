@@ -1,6 +1,12 @@
-# Filter List
+---
+title: Filter list
+description: Every filter Chyrp runs, what it changes and the file that runs it.
+checked: 2.11.1
+---
 
-These are the filters that Chyrp 2.11.1 runs. [Triggers](triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
+# Filter list
+
+These are the filters that Chyrp 2.11.1 runs. [Triggers](../develop/triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
 
 The first argument is the value to change. Parts in braces are filled in while Chyrp runs: `{model}_grab` is `post_grab` for posts. The files are in [Chyrp's repository](https://github.com/chyrp/chyrp).
 
@@ -20,7 +26,7 @@ Filters with two names run one after the other, the general one first. Respond t
 | `preview_{feather}($content, $field, $feather)` | The text of a field in the preview on the Write page, for one feather. | `includes/ajax.php` |
 | `preview($content, $field, $feather)` | The same for all of them, after the one above. | `includes/ajax.php` |
 
-For posts, it's the feather that decides which of these a field goes through, with [`setFilter()`](feather-anatomy.md#filters). The ones that come with Chyrp use the names above, and other feathers may use others.
+For posts, it's the feather that decides which of these a field goes through, with [`setFilter()`](../develop/feather-anatomy.md#filters). The ones that come with Chyrp use the names above, and other feathers may use others.
 
 ## Posts
 
@@ -46,7 +52,7 @@ For posts, it's the feather that decides which of these a field goes through, wi
 | `edit_post_options($options, $post)` | The options in the form for an existing post. | `includes/controller/Admin.php`, `includes/ajax.php` |
 | `post_options($options, $post)` | The options in both. For a new post there is no second argument. | `includes/controller/Admin.php`, `includes/ajax.php` |
 
-[Extra options](feather-anatomy.md#extra-options) shows what an option looks like.
+[Extra options](../develop/feather-anatomy.md#extra-options) shows what an option looks like.
 
 ## Pages, users and groups
 
@@ -68,7 +74,7 @@ For posts, it's the feather that decides which of these a field goes through, wi
 
 ## Models
 
-These work for every [model](module-anatomy.md#the-model): posts, pages, users, groups and those of modules. They're in `includes/class/Model.php`.
+These work for every [model](../develop/module-anatomy.md#the-model): posts, pages, users, groups and those of modules. They're in `includes/class/Model.php`.
 
 | Filter | What it changes |
 | --- | --- |
@@ -125,6 +131,25 @@ These are in `includes/controller/Admin.php`. `{section}` is `write`, `manage`, 
 
 Chyrp already knows which tab actions such as `manage_books`, `edit_book`, `delete_book` and `book_settings` belong to. Use `{section}_nav_pages` and `{section}_pages` for other names.
 
+### Notices {since 2.17}
+
+| Filter | What it changes | File |
+| --- | --- | --- |
+| `admin_notices($notices)` | The notices at the top of the admin page being drawn, next to the notice of a new Chyrp version. | `includes/class/Theme.php` |
+
+`$notices` is an array: add your notices as HTML and return it. They aren't kept, so add a notice again for as long as it applies. For the result of one action, use `Flash`.
+
+The filter runs for everybody who can open an admin page, so check permissions if a notice isn't for all of them, and escape values you put in it. It isn't called for AJAX requests or for pages without the admin's layout. An admin theme with a `layout.twig` of its own prints the notices from `theme.admin_notices`.
+
+```php
+static function admin_notices($notices) {
+    if (Visitor::current()->group->can('change_settings') and empty(Config::current()->my_key))
+        $notices[] = __('My Module needs a key. <a href="?action=my_settings">Enter it</a>.', 'my_module');
+
+    return $notices;
+}
+```
+
 ## Messages and e-mail
 
 | Filter | What it changes | File |
@@ -174,61 +199,6 @@ These only run if the module is enabled.
 | `cacher_regenerate_triggers($triggers)` | The names of the triggers that clear the whole cache. | `cacher/cacher.php` |
 | `cacher_regenerate_posts_triggers($triggers)` | The names of the triggers that clear the cached page of one post. Their first argument needs a `post()` method that returns the post. | `cacher/cacher.php` |
 | `sitemap_urls($entries)` | The addresses in the sitemap. Each is an array with `loc` and optionally `lastmod`. | `sitemap/sitemap.php` |
-
-### Contact
-
-With these, another module can add forms and fields to the Contact module, which comes with Chyrp 2.14.0 and later.
-
-| Filter | What it changes | File in `modules/contact/` |
-| --- | --- | --- |
-| `contact_forms($forms)` | The forms, by name. Each is an array with a `title` and an `intro`. | `ContactForm.php` |
-| `contact_fields($fields, $form)` | The fields of the form with the name `$form`, by name. | `ContactForm.php` |
-| `contact_errors($errors, $values, $form)` | What's wrong with a message, as texts by field name. An error with any other key is shown above the form. The message is only sent if there are none. | `ContactForm.php` |
-| `contact_recipients($addresses, $form, $choices)` | The e-mail addresses that a message goes to. `$choices` has the values of the `select` and `checkbox` fields. | `ContactForm.php` |
-| `contact_mail($mail, $message)` | The `subject` and `body` of the e-mail, which is plain text. | `ContactForm.php` |
-
-Names of forms and fields start with a small letter and have only small letters, digits and underscores, at most 50. A field is an array with any of these:
-
-| Key | What it is |
-| --- | --- |
-| `label` | The text next to the field. |
-| `type` | `text` (the default), `email`, `textarea`, `select` or `checkbox`. |
-| `required` | `true` if it can't be left empty. |
-| `max` | The most characters it can have. |
-| `options` | For `select`: the texts to choose from, by value. |
-| `autocomplete` | The HTML attribute that lets browsers fill it in. |
-
-This module adds a second form with a choice, and sends one of the options to someone else:
-
-```php
-class Booking extends Modules {
-    static function contact_forms($forms) {
-        $forms['booking'] = array('title' => __('Book a Table', 'booking'));
-        return $forms;
-    }
-
-    static function contact_fields($fields, $form) {
-        if ($form == 'booking')
-            $fields['place'] = array('label' => __('Where', 'booking'),
-                                     'type' => 'select',
-                                     'required' => true,
-                                     'options' => array('inside' => __('Inside', 'booking'),
-                                                        'garden' => __('In the garden', 'booking')));
-
-        return $fields;
-    }
-
-    static function contact_recipients($addresses, $form, $choices) {
-        return ($form == 'booking' and $choices['place'] == 'garden') ? array('garden@example.com') : $addresses;
-    }
-}
-```
-
-Its form is at `/?action=contact&form=booking`. To link to it in a template, use `${ trigger.call("contact_link", "booking") }`.
-
-Never use an address that a visitor typed as a recipient: anyone could then make your site send mail to others. That's why `contact_recipients` only gets the values of fields with fixed options.
-
-A theme can change how the form looks with its own `forms/contact/new.twig`, and the page it's on with `pages/contact.twig`. Start from `modules/contact/forms/new.twig`, and keep the hidden fields.
 
 ## Filters in templates
 

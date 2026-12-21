@@ -1,4 +1,9 @@
-# Themes
+---
+title: Make a theme
+description: 'How a theme is built: its folders, its Twig templates and what it can call.'
+---
+
+# Make a theme
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 
@@ -51,4 +56,4 @@ The common structure of a theme is:
 
 ## See Also
 
-[Twig Reference](twig-reference.md)
+[Twig Reference](twig-in-chyrp.md)

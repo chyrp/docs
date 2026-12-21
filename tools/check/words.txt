@@ -1,0 +1,13 @@
+# Words and phrases the pages never use. The checks read this file.
+# One entry per line, matched as whole words in any case, outside code.
+# An entry that starts with "re:" is a regular expression.
+
+simply
+just
+easy
+obviously
+please note
+plugin
+plugins
+Chyrp Lite
+re:\bsmall (?:blog|blogging|engine|platform|CMS|codebase|footprint)\b

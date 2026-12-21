@@ -1,4 +1,10 @@
-# Anatomy of info.yaml Files
+---
+title: Anatomy of info.yaml
+description: Every field of the info.yaml file that modules, feathers and themes have.
+checked: 2.11.1
+---
+
+# Anatomy of info.yaml
 
 Every module, feather and theme has an `info.yaml` in its folder. Chyrp shows it on the Extend pages and uses some of it when the extension is enabled.
 

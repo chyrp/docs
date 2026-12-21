@@ -1,4 +1,10 @@
-# Anatomy of a Module
+---
+title: Anatomy of a module
+description: 'Two modules from start to finish: settings, the sidebar, a database table, a permission and pages of their own.'
+checked: 2.11.1
+---
+
+# Anatomy of a module
 
 This page goes through two modules. The first one shows a message in the sidebar and has a settings page. The second one has a database table, a permission, a page on the site and a page in the admin area.
 
@@ -90,7 +96,7 @@ See [Anatomy of info.yaml Files](info-yaml.md) for everything you can put in it.
 
 The class is named after the folder, in camel case: `announcement` becomes `Announcement`, and `reading_list` becomes `ReadingList`. It extends [`Modules`](https://github.com/chyrp/chyrp/blob/main/includes/class/Modules.php).
 
-`settings_nav`, `admin_announcement_settings` and `sidebar` are [triggers](triggers.md). Chyrp runs them at certain points, and every public method with a trigger's name gets called. The [trigger list](trigger-list.md) and the [filter list](filter-list.md) show which ones there are.
+`settings_nav`, `admin_announcement_settings` and `sidebar` are [triggers](triggers.md). Chyrp runs them at certain points, and every public method with a trigger's name gets called. The [trigger list](../reference/trigger-list.md) and the [filter list](../reference/filter-list.md) show which ones there are.
 
 `sidebar` comes from the theme. Stardust runs it, but another theme may not.
 
@@ -404,7 +410,7 @@ To use more than one part of the address, such as `/book/3/`, add a route in `__
 Route::current()->add('book/(id)/', 'book');
 ```
 
-`main_book` then finds the number in `$_GET['id']`. Remove the route in `__uninstall()` with `Route::current()->remove('book/(id)/')`. See [Routes](../routes.md) for more.
+`main_book` then finds the number in `$_GET['id']`. Remove the route in `__uninstall()` with `Route::current()->remove('book/(id)/')`. See [Routes](routes.md) for more.
 
 ### The page in the admin area
 

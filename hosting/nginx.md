@@ -1,4 +1,9 @@
-# Other Server Software
+---
+title: nginx
+description: Run Chyrp on nginx with clean URLs.
+---
+
+# nginx
 
 > **From the old wiki, last edited in 2012.** This page hasn't been checked against current Chyrp 2.x yet.
 > Use the server settings under [Requirements](https://github.com/chyrp/chyrp#requirements) in the Chyrp README instead. They also stop uploaded files from running as scripts, which the examples below don't.
@@ -110,7 +115,7 @@ $HTTP["host"] == "my-awesome-site.com" {
 
 Restart Lighttpd and enjoy.
 
-Note: Apparently there's a bug with lighttpd in loading CSS and Images, you might want to read this: http://redmine.lighttpd.net/boards/2/topics/1484
+Note: Apparently there's a bug with lighttpd in loading CSS and Images, you might want to read this: <http://redmine.lighttpd.net/boards/2/topics/1484>
 
 And here's how **drahnr** got his Chyrp site hosted on lighttpd, managed to get it working.
 
