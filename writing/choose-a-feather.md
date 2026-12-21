@@ -30,7 +30,7 @@ Some details worth knowing before you choose:
 - **Video:** paste the address of a YouTube or Vimeo video, such as `https://www.youtube.com/watch?v=…`, and Chyrp embeds the player. For other sites, paste the embed code from their **Share** or **Embed** button. The help icon next to **Video** says the same.
 - **Audio:** takes MP3, M4A, MP4, OGA, OGG and WebM files.
 - **Photo:** takes JPEG, PNG, GIF and BMP files.
-- **File:** takes any file except types that a web server could run as a program, such as `.php`.
+- **File:** takes documents, spreadsheets, e-books, archives, pictures, audio and video in common formats, such as PDF, DOCX, ODT, EPUB, ZIP, JPEG, MP3 and MP4. Other types, such as `.exe` or `.php`, are refused.
 - **Chat:** write one line per message, starting with the speaker's name and a colon, such as `Mara: The tide's out.` The help icon next to **Dialogue** explains how to mark yourself and link a name.
 
 The size of an upload is limited by your server; the limit is shown next to the field, for example "(Max. file size: 2M)". See [Add pictures and files](pictures-and-files.md).
