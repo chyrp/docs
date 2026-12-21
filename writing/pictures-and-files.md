@@ -54,7 +54,7 @@ To replace the picture of a photo post, edit the post and choose a new file unde
 | Feather | What to upload | More Options |
 | --- | --- | --- |
 | Audio | An MP3, M4A, MP4, OGA, OGG or WebM file under **Audio File**. Readers get a player. | **From URL?** |
-| File | Any file under **File**, except types a web server could run as a program, such as `.php`. Readers get a download link. | **Source**, **From URL?**, **Mime type** |
+| File | A document, spreadsheet, e-book, archive, picture, sound or video under **File**, such as a PDF, DOCX, EPUB or ZIP file. Readers get a download link. | **Source**, **From URL?**, **Mime type** |
 | Video | Nothing: paste a YouTube or Vimeo address, or an embed code, under **Video**. | |
 
 ## Where uploads go
