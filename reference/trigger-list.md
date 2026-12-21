@@ -1,12 +1,12 @@
 ---
 title: Trigger list
 description: Every trigger Chyrp calls, with its arguments and the file that calls it.
-checked: 2.11.1
+checked: 2.17.0
 ---
 
 # Trigger list
 
-These are the [triggers](../develop/triggers.md) that Chyrp 2.11.1 calls, with the arguments they pass. Triggers that change a value are in the [filter list](filter-list.md).
+These are the [triggers](../develop/triggers.md) that Chyrp 2.17.0 calls, with the arguments they pass. Triggers that change a value are in the [filter list](filter-list.md).
 
 Parts in braces are filled in while Chyrp runs: `admin_{action}` is `admin_manage_posts` on the Manage Posts page. The files are in [Chyrp's repository](https://github.com/chyrp/chyrp).
 
@@ -20,7 +20,7 @@ These are in the order they run. Chyrp refuses forms sent from other sites only 
 | --- | --- | --- |
 | `runtime()` | After modules and feathers are loaded and the visitor is known. Also runs for AJAX requests, feeds, scripts and XML-RPC. | `includes/common.php` |
 | `parse_url($route)` | While Chyrp works out the action from the address. Set `$route->action` to choose it yourself. | `includes/class/Route.php` |
-| `can_not_view_site()` | When the visitor's group may not view the site. If anything responds, it replaces the "Access Denied" page. | `index.php`, `admin/index.php`, `includes/ajax.php` |
+| `can_not_view_site()` | When the visitor's group may not view the site. If anything responds, it replaces the "Access Denied" page. On the site it doesn't run for the pages to log in, log out, register and reset a password. | `index.php`, `admin/index.php`, `includes/ajax.php` |
 | `route_init($route)` | Before the action runs. | `includes/class/Route.php` |
 | `main_{action}($main)` | For an action on the site. | `includes/class/Route.php` |
 | `admin_{action}($admin)` | For an action in the admin area. | `includes/class/Route.php` |
@@ -74,9 +74,9 @@ The `delete_` triggers work for every [model](../develop/module-anatomy.md#the-m
 | --- | --- | --- |
 | `change_setting($setting, $value, $overwrite)` | When a setting is set, before it's saved. | `includes/class/Config.php` |
 
-## Templates of the Stardust theme
+## Templates of the Stardust+ theme
 
-Other themes may not have all of these.
+Stardust+ is the theme that comes with Chyrp, in `themes/stardust/`. Other themes may not have all of these.
 
 | Trigger | Where it is | File in `themes/stardust/` |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ These are all in `admin/themes/default/`.
 | `edit_page_options($page)` | In the options of an existing page. | `partials/page_fields.twig` |
 | `new_user_fields()` | In the form for a new user. | `pages/new_user.twig` |
 | `edit_user_fields($user)` | In the form for an existing user. | `pages/edit_user.twig` |
-| `delete_user_form($user)` | In the form that confirms deleting a user. Chyrp passes the user since 2.14.0. | `pages/delete_user.twig` |
+| `delete_user_form($user)` | In the form that confirms deleting a user. Chyrp passes the user since 2.14. | `pages/delete_user.twig` |
 | `manage_posts_column_header()` | In the table's header on Manage Posts. Print a `<th>`. | `pages/manage_posts.twig` |
 | `manage_posts_column($post)` | In each row on Manage Posts. Print a `<td>`. | `pages/manage_posts.twig` |
 | `manage_pages_column_header()` | The same for pages. | `pages/manage_pages.twig` |
@@ -192,6 +192,8 @@ These only run if the module is enabled.
 | `manage_comments_column_header()` | In the table's header on Manage Comments and Manage Spam. Print a `<th>`. | `pages/admin/manage_comments.twig`, `pages/admin/manage_spam.twig` |
 | `manage_comments_column($comment)` | In each row on those pages. Print a `<td>`. | `pages/admin/manage_comments.twig`, `pages/admin/manage_spam.twig` |
 
+Since 2.17, the comment that `add_comment`, `update_comment` and `delete_comment` get isn't marked up: its `body` is the text as it was written. See [Text](filter-list.md#text) in the filter list.
+
 Categorize also calls `manage_comments_column_header()` on its own page, in `modules/categorize/pages/admin/manage_category.twig`, but has no matching trigger for the rows. Check `Route::current()->action` if your column shouldn't be there.
 
 ### Others
@@ -210,8 +212,14 @@ Categorize also calls `manage_comments_column_header()` on its own page, in `mod
 
 Chyrp has a tool that lists the triggers in the source, `tools/triggers.php`. It isn't in the release download, only in [Chyrp's GitHub repository](https://github.com/chyrp/chyrp). In a clone of that, run:
 
-```text
+```sh
 php tools/triggers.php
 ```
 
-`composer run triggers` writes the result to the file `triggers_list`. The tool covers Chyrp itself, but not modules, feathers or themes, and it misses calls that are spread over several lines, calls that pass a list of names, and names that are put together while Chyrp runs.
+`composer run triggers` writes the result to the file `triggers_list`. By default the tool covers Chyrp itself, but not modules, feathers or themes. To include the modules, feathers and theme that come with Chyrp, give it a shorter list of folders to skip:
+
+```sh
+php tools/triggers.php --exclude=.git,tests,tools
+```
+
+The tool misses calls that are spread over several lines, calls that pass a list of names, and names that are put together while Chyrp runs. This page adds those by hand.
