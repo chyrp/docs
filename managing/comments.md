@@ -16,7 +16,7 @@ Comments come with the Comment System module. On a new site, every comment waits
 4. Tick **Add Comments**, and click **Update**.
 5. Do the same for **Member** and any other group that may comment.
 
-The module gives its permissions to the Admin group only; until you tick **Add Comments** for them, guests and members see no comment form. For what each comment permission does, see [Groups and permissions](../people/groups.md).
+The module gives its permissions to the Admin group only, so until you tick **Add Comments** for them, guests and members see no comment form. For what each comment permission does, see [Groups and permissions](../people/groups.md).
 
 Comments then show under each post on your site, with a form to add one.
 
@@ -77,7 +77,7 @@ Comments marked as spam leave **Manage → Comments** and go to **Manage → Spa
 
 - To rescue a comment, tick it and click **approve**, or **deny** to keep it hidden.
 - To delete some, tick them and click **delete**.
-- To delete all spam at once, click **Delete All**. It doesn't ask first.
+- To delete all spam at once, click **Delete All**. In 2.17.0 it deletes them without asking first ([#740](https://github.com/chyrp/chyrp/issues/740)).
 
 ![Manage → Spam with one spam comment and the Delete All button.](../images/managing/comments/manage-spam.webp)
 
@@ -127,6 +127,6 @@ Under **More Options** of the post, set **Comment Status**:
 
 **Every comment goes to Spam.** **Default Comment Status** is set to **Spam**. Set it to **Denied** or **Approved**.
 
-**Search on the Spam page shows ordinary comments.** In this release, **Search…** on **Manage → Spam** searches the comments that aren't spam. Look through the spam list itself instead.
+**Search on the Spam page shows ordinary comments.** In 2.17.0, **Search…** on **Manage → Spam** searches the comments that aren't spam ([#740](https://github.com/chyrp/chyrp/issues/740)); look through the spam list itself instead.
 
 Next: [Import and export](import-and-export.md)
