@@ -208,20 +208,20 @@ sections:
         publish: true
       - title: Video
         path: feathers/video.md
-        release: later
-        publish: false
+        release: R1
+        publish: true
       - title: Audio
         path: feathers/audio.md
-        release: later
-        publish: false
+        release: R1
+        publish: true
       - title: Chat
         path: feathers/chat.md
-        release: later
-        publish: false
+        release: R1
+        publish: true
       - title: File
         path: feathers/file.md
-        release: later
-        publish: false
+        release: R1
+        publish: true
   - id: modules
     title: Modules
     pages:
