@@ -1,6 +1,6 @@
 ---
 title: A tour of your site
-description: Find your way around your site, the admin bar and the four tabs of the admin.
+description: 'Find your way around a Chyrp site: the public site, the admin bar, and the Write, Manage, Settings and Extend tabs of the admin.'
 checked: 2.17.0
 ---
 

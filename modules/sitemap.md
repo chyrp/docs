@@ -1,10 +1,10 @@
 ---
-title: Sitemap
-description: Give search engines a list of your public posts and pages with an XML sitemap.
+title: Sitemap module
+description: Serve an XML sitemap of your Chyrp site's public posts and pages, and tell Google and other search engines where it is.
 checked: 2.17.0
 ---
 
-# Sitemap
+# Sitemap module
 
 The Sitemap module serves an XML sitemap: a list of your site's addresses that search engines read to find every post and page. It updates itself whenever someone asks for it, so a new post is in it at once.
 

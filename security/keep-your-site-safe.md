@@ -1,6 +1,6 @@
 ---
 title: Keep your site safe
-description: Go through the checklist that keeps a Chyrp site safe, from upgrades and uploads to HTTPS, passwords and groups.
+description: 'A security checklist for Chyrp sites: upgrades, install files, uploads, HTTPS, the config file, passwords, groups and extensions.'
 checked: 2.17.0
 ---
 

@@ -1,10 +1,10 @@
 ---
-title: Theme Editor
-description: Edit your theme's templates, styles and scripts in the browser.
+title: Theme Editor module
+description: Edit a Chyrp theme's Twig templates, CSS, JavaScript and info.yaml in the browser, without FTP.
 checked: 2.17.0
 ---
 
-# Theme Editor
+# Theme Editor module
 
 The Theme Editor module lets you change the files of the theme your site uses without an FTP program: its Twig templates, its CSS, its JavaScript and its `info.yaml`. You see the change on your site as soon as you save.
 

@@ -1,6 +1,6 @@
 ---
 title: Feathers
-description: Learn what each of Chyrp's eight feathers posts, and turn on the ones you need.
+description: What each of Chyrp's eight feathers, or post types, is for, from text and photo to chat and file, and how to turn them on and off.
 checked: 2.17.0
 ---
 

@@ -41,8 +41,8 @@ checked: 2.17.0
 ---
 ```
 
-- `title`: the same as in `toc.yaml`.
-- `description`: one sentence, what the reader can do after reading the page.
+- `title`: the same as in `toc.yaml`. Search results show it with "– Chyrp docs" after it, so it has to make sense on its own: "Markdown module", not "Markdown". No two pages share a title.
+- `description`: one sentence of 50 to 160 characters that says what the reader gets from the page, in the words people search for. Search results show it under the title. Don't start with "This page" or repeat the title, and don't use the same description twice.
 - `since`: only for a feature added in Chyrp 2.6 or later.
 - `checked`: the Chyrp release you checked every step and picture against. Old wiki pages that haven't been rewritten yet have none.
 
@@ -51,8 +51,9 @@ checked: 2.17.0
 - The Markdown is [Markdown Extra](https://michelf.ca/projects/php-markdown/extra/), plus notes and warnings as `> [!NOTE]`, `> [!TIP]` and `> [!WARNING]`, keys as `<kbd>Ctrl</kbd>`, tabs between `<!-- tabs -->` and `<!-- /tabs -->` with a `#### Name` heading for each, and `{since 2.15}` after a heading for a part added later. `_template.md` shows each of them.
 - Write to the reader, in the present tense: "Click **Publish**." Headings say what the reader does, and steps are numbered, one action each.
 - Names on screen are written as Chyrp shows them, in bold: **Settings → Content**. Chyrp's spelling is American: color, license.
-- A picture goes where a screen is involved, a crop where the reader needs one place on it. Name only the light picture; the dark one is found next to it. A picture taken only at a phone's width has no desktop file: name its `.phone` file. Every picture has alt text.
-- Link to other pages with relative links to the `.md` file, with an anchor where it helps: `[Triggers](develop/triggers.md#responding-to-a-filter)`.
+- The first paragraph under the title says plainly what the page is for. Headings go in order: `##` under the title, `###` under a `##`.
+- A picture goes where a screen is involved, a crop where the reader needs one place on it. Name only the light picture; the dark one is found next to it. A picture taken only at a phone's width has no desktop file: name its `.phone` file. Every picture has alt text that says what it shows, such as "The Write page with the Quote feather", not "Screenshot of the Write page".
+- Link to other pages with relative links to the `.md` file, with an anchor where it helps: `[Triggers](develop/triggers.md#responding-to-a-filter)`. The link text names where it goes, never "here" or "this page".
 - Fenced code blocks name their language: `php`, `twig`, `yaml`, `nginx`, `apache`, `caddy`, `sh`, `sql`.
 - [`tools/check/words.txt`](tools/check/words.txt) lists the words the pages never use.
 
@@ -65,7 +66,9 @@ npm ci
 npm run check
 ```
 
-They check `toc.yaml` and each page's front matter against it; that relative links and their anchors lead somewhere; that every picture exists, has alt text and a dark twin, and is used; that no word from the list appears on a checked page; and the Markdown itself. A link to a page that `toc.yaml` lists but nobody has written yet is a note, not an error.
+They check `toc.yaml` and each page's front matter against it; that relative links and their anchors lead somewhere; that every picture exists, has alt text and a dark twin, and is used; that headings don't skip a level; that no word from the list appears on a checked page; and the Markdown itself. A link to a page that `toc.yaml` lists but nobody has written yet is a note, not an error.
+
+For search results they also check, on every page marked for publishing, that the description has 50 to 160 characters, doesn't start with "This page" or only repeat the title, and that no two pages share a title or a description; that no link's text is empty or says only "here", "this page" or the like; and that no alt text starts with "Screenshot" or "Image of". On pages that aren't published yet these are notes.
 
 `npm run check:release` also fails while a page marked for publishing is missing or wasn't checked against the release in `chyrp-version`.
 

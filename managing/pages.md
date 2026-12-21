@@ -1,6 +1,6 @@
 ---
 title: Manage pages
-description: Find, edit and delete pages, and set their order and nesting in the menu.
+description: Edit and delete Chyrp pages, and drag them into the order and nesting that your site's menu shows.
 checked: 2.17.0
 ---
 

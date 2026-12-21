@@ -1,10 +1,10 @@
 ---
-title: Feathers
-description: What a feather is, how Chyrp loads, enables and disables one, and which of Chyrp's own feathers to learn from.
+title: How feathers work
+description: What a Chyrp feather is, how Chyrp loads, enables and disables one, and which of the feathers that come with Chyrp to learn from.
 checked: 2.17.0
 ---
 
-# Feathers
+# How feathers work
 
 A feather is a type of post. Each one decides which fields the Write page shows, how a post is saved, and what its title, excerpt and feed entry are. The theme decides how the post looks.
 

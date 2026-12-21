@@ -1,6 +1,6 @@
 ---
 title: Change the theme's colors
-description: Copy Stardust+ into a theme of your own and change its colors with the Theme Editor, for light and dark, so upgrades don't undo it.
+description: Copy Stardust+ into a theme of your own and change its light and dark colors in the Theme Editor, so upgrades keep your changes.
 checked: 2.17.0
 ---
 

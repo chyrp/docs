@@ -1,6 +1,6 @@
 ---
 title: What Chyrp is
-description: Learn what posts, pages, feathers, modules and themes are, and what a new Chyrp site starts with.
+description: 'Chyrp is a lightweight PHP blogging engine. Learn its parts: posts, pages, feathers, modules, themes, users and groups.'
 checked: 2.17.0
 ---
 

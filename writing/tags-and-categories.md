@@ -1,6 +1,6 @@
 ---
 title: Tags and categories
-description: Turn on tags and categories, and give a post its tags and its category while you write it.
+description: Turn on tagging and categories in Chyrp, then give each post its tags and its category as you write it.
 checked: 2.17.0
 ---
 

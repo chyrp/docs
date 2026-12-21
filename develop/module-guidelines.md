@@ -1,6 +1,6 @@
 ---
 title: Module guidelines
-description: 'What to get right before you share a module: security, storage, the database, and working with other modules.'
+description: 'Get a Chyrp module ready to share: security, storing data, the database, models, and working alongside other modules.'
 checked: 2.17.0
 ---
 

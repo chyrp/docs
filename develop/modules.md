@@ -1,10 +1,10 @@
 ---
-title: Modules
-description: What a module is, how Chyrp loads, enables and disables one, and which of Chyrp's own modules to learn from.
+title: How modules work
+description: What a Chyrp module is, how Chyrp loads, enables and disables one, and which of the modules that come with Chyrp to learn from.
 checked: 2.17.0
 ---
 
-# Modules
+# How modules work
 
 A module adds a feature to Chyrp: comments, tags, a new page, a setting, another way to write posts. Modules work through [triggers](triggers.md), so they don't change Chyrp's own files.
 

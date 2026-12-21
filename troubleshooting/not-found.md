@@ -1,6 +1,6 @@
 ---
 title: '"Not found" with clean URLs'
-description: Make post and page addresses work after turning on clean URLs, or turn them off again.
+description: Fix Not Found errors on posts and pages after turning on clean URLs in Chyrp, with the rewrite rules for Apache, nginx and Caddy.
 checked: 2.17.0
 ---
 

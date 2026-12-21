@@ -1,6 +1,6 @@
 ---
 title: Choose a feather
-description: Pick the right kind of post for what you share, and turn on the feathers you need.
+description: Pick the feather that fits what you post (text, photo, quote, link, video, audio, chat or file) and turn on the ones you need.
 checked: 2.17.0
 ---
 

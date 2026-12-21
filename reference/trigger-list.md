@@ -1,6 +1,6 @@
 ---
 title: Trigger list
-description: Every trigger Chyrp calls, with its arguments and the file that calls it.
+description: Every trigger Chyrp calls, with the arguments it passes and the file that calls it, for building modules and feathers.
 checked: 2.17.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: User settings
-description: Decide whether visitors can register, whether they confirm their e-mail address first, how avatars look, and which groups new users and guests belong to.
+description: Let visitors register on your Chyrp site, require e-mail activation, set up Gravatar avatars, and choose the default groups.
 checked: 2.17.0
 ---
 

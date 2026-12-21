@@ -1,6 +1,6 @@
 ---
 title: Anatomy of a module
-description: 'Two modules from start to finish: settings, the sidebar, a database table, a permission and pages of their own.'
+description: 'Build two Chyrp modules step by step: settings, the sidebar, a database table, a permission, and pages on the site and in the admin.'
 checked: 2.17.0
 ---
 

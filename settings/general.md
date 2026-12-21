@@ -1,6 +1,6 @@
 ---
 title: General settings
-description: Set your site's name, its addresses, the contact e-mail address, the time zone, the language, the cookie notice and the update check.
+description: Set your Chyrp site's name, description, URL, contact e-mail address, time zone and language, the cookie notice and the update check.
 checked: 2.17.0
 ---
 

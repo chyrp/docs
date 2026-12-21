@@ -1,10 +1,10 @@
 ---
-title: Markdown
-description: Write posts, pages and comments in Markdown, with the Markdown Extra additions.
+title: Markdown module
+description: Write Chyrp posts, pages and comments in Markdown, with the Markdown Extra additions such as tables and footnotes.
 checked: 2.17.0
 ---
 
-# Markdown
+# Markdown module
 
 The Markdown module turns Markdown into HTML when your site shows a post, a page or a comment. You write `**bold**` and `[a link](https://example.com)`; readers see **bold** and [a link](https://example.com). It uses [PHP Markdown Extra](https://michelf.ca/projects/php-markdown/extra/), which adds tables, footnotes and more to plain Markdown.
 

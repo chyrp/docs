@@ -1,6 +1,6 @@
 ---
 title: Let someone write for your site
-description: Make a group for writers, give someone an account in it, and choose whether their posts go live at once or wait for you.
+description: Make a Writers group, give a writer or contributor an account, and decide whether their posts go live at once or wait for review.
 checked: 2.17.0
 ---
 

@@ -19,6 +19,7 @@ const warnings = [];
 const report = (list, file, line, message) => list.push({ file, line, message });
 const error = (file, line, message) => report(errors, file, line, message);
 const warn = (file, line, message) => report(release ? errors : warnings, file, line, message);
+const note = (file, line, message) => report(warnings, file, line, message);
 
 const read = (path) => readFileSync(join(root, path), 'utf8');
 const exists = (path) => existsSync(join(root, path));
@@ -241,7 +242,7 @@ function linksIn(lines) {
     const inline = /(!?)\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*<?([^)\s>]*)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
     lines.forEach((line, i) => {
         for (const m of line.matchAll(inline))
-            found.push({ image: m[1] === '!', text: m[2], target: m[3], line: i + 1 });
+            found.push({ image: m[1] === '!', inline: true, text: m[2], target: m[3], line: i + 1 });
         const def = line.match(/^ {0,3}\[[^\]]+\]:\s*<?(\S+?)>?(?:\s|$)/);
         if (def) found.push({ image: false, text: '', target: def[1], line: i + 1 });
         for (const m of line.matchAll(/<img\b[^>]*>/gi)) {
@@ -281,6 +282,24 @@ function twin(path, part) {
 
 const frontMatterKeys = new Set(['title', 'description', 'since', 'checked']);
 
+// For search results: what a description, a link's text and a picture's alt text may be.
+// Strict on pages marked for publishing, a note on the others.
+const descriptionLength = [50, 160];
+const genericLinkText = /^(here|click here|this|this page|this link|this section|this guide|link|more|read more|learn more|see here|there|page)$/i;
+const genericAlt = /^(an? |the )?(screenshot|screen shot|image of|picture of)\b/i;
+const titles = new Map();
+const descriptions = new Map();
+
+function seen(map, value, path, kind) {
+    const key = value.trim().toLowerCase();
+    const first = map.get(key);
+    if (!first) return map.set(key, path);
+    const strict = tocPages.get(path)?.publish && tocPages.get(first)?.publish;
+    (strict ? error : note)(path, 2, `The ${kind} is the same as on ${first}. Each page needs its own.`);
+}
+
+for (const page of tocPages.values()) if (typeof page.title === 'string') seen(titles, page.title, page.path, 'title');
+
 for (const path of markdownFiles) {
     const text = read(path);
     const isPage = tocPages.has(path);
@@ -305,7 +324,17 @@ for (const path of markdownFiles) {
             else if (data.title !== entry.title) error(path, 2, `The title "${data.title}" isn't the one in toc.yaml, "${entry.title}".`);
             if (typeof data.description !== 'string' || !data.description.trim())
                 error(path, 2, 'The front matter needs a description: one sentence.');
-            else if (data.description.length > 200) error(path, 2, 'The description is longer than 200 characters.');
+            else {
+                const d = data.description.trim();
+                const seo = entry.publish ? error : note;
+                const [min, max] = descriptionLength;
+                if (d.length < min || d.length > max)
+                    seo(path, 2, `The description has ${d.length} characters; search results show ${min} to ${max}.`);
+                if (/^this (page|guide|section|article)\b/i.test(d)) seo(path, 2, 'The description starts with "This page": say what the reader gets instead.');
+                if (typeof data.title === 'string' && d.replace(/\.$/, '').toLowerCase() === data.title.trim().toLowerCase())
+                    seo(path, 2, 'The description only repeats the title.');
+                seen(descriptions, d, path, 'description');
+            }
             if (data.since !== undefined) {
                 const since = String(data.since);
                 if (!/^2\.\d+(\.\d+)?$/.test(since)) error(path, 2, `since "${since}" isn't a Chyrp 2.x version such as 2.15.`);
@@ -332,6 +361,7 @@ for (const path of markdownFiles) {
 
     const lines = proseLines(body);
     const at = (i) => offset + i;
+    const seo = isPage && tocPages.get(path).publish ? error : note;
     const ownAnchors = new Set(headings(body).map((h) => h.anchor));
 
     // Tabs: <!-- tabs --> ... <!-- /tabs -->, a "####" heading for each tab
@@ -366,6 +396,12 @@ for (const path of markdownFiles) {
     for (const link of linksIn(lines)) {
         const line = at(link.line);
         const target = link.target;
+        if (link.inline && !link.image) {
+            // Code in the text is blanked out to spaces, so only a text shorter than a code span is empty.
+            const text = link.text.replace(/[*_]/g, '').trim();
+            if (!text && link.text.length < 2) seo(path, line, `The link to ${target || 'nowhere'} has no text.`);
+            else if (genericLinkText.test(text)) seo(path, line, `The link text "${text}" doesn't say where it goes.`);
+        }
         if (!target) {
             error(path, line, link.image ? 'A picture without a file.' : 'A link without an address.');
             continue;
@@ -385,6 +421,8 @@ for (const path of markdownFiles) {
 
         if (link.image) {
             if (!link.text.trim()) error(path, line, `The picture ${target} has no alt text.`);
+            else if (genericAlt.test(link.text.trim()))
+                seo(path, line, `The alt text of ${target} starts with "${link.text.trim().match(genericAlt)[0]}": say what the picture shows.`);
             // A picture taken only at a phone's width has no desktop file: the page names its .phone file.
             const phoneOnly = /\.phone\.[a-z]+$/i.test(resolved) && !exists(resolved.replace(/\.phone(\.[a-z]+)$/i, '$1'));
             if (/\.dark\.[a-z]+$/i.test(resolved) || (/\.phone\.[a-z]+$/i.test(resolved) && !phoneOnly))

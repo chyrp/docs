@@ -1,10 +1,10 @@
 ---
-title: Text
-description: Write a text post with the Text feather, with or without a title.
+title: Text feather
+description: Write a text post in Chyrp, such as an article, a note or a list, with or without a title, and see how it looks on your site.
 checked: 2.17.0
 ---
 
-# Text
+# Text feather
 
 The Text feather posts writing: an article, a note, a list, a recipe. It is the only feather a new site has turned on. A text post needs nothing but its body.
 

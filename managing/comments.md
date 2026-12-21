@@ -1,6 +1,6 @@
 ---
 title: Moderate comments
-description: Let readers comment, approve or deny what they write, deal with spam, and set how comments work.
+description: Approve, deny, edit and delete comments on a Chyrp site, catch spam with Akismet, and close comments on a single post.
 checked: 2.17.0
 ---
 

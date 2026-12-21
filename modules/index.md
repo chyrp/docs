@@ -1,6 +1,6 @@
 ---
 title: Modules
-description: Find out what each of Chyrp's 18 modules does, turn modules on and off, and keep or delete their data.
+description: All 18 modules that come with Chyrp, what each one adds, and how to turn modules on and off and keep or delete their data.
 checked: 2.17.0
 ---
 

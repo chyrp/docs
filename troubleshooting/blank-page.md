@@ -1,6 +1,6 @@
 ---
 title: A blank page or "500"
-description: Find the error behind a white page or a "500" and fix the cause.
+description: 'Fix a white page or HTTP 500 error in Chyrp: find the PHP error in the log, then fix the module, settings, database or PHP version.'
 checked: 2.17.0
 ---
 

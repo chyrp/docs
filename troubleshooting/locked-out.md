@@ -1,6 +1,6 @@
 ---
 title: Locked out of the admin
-description: Get back into your site's admin after a lost password, a login that doesn't stick, or a lost group.
+description: 'Get back into the Chyrp admin: reset a lost password, set one in the database, and fix logins that don''t stick or accounts that aren''t active.'
 checked: 2.17.0
 ---
 

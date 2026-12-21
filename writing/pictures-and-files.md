@@ -1,6 +1,6 @@
 ---
 title: Add pictures and files
-description: Put pictures into posts, write photo, audio and file posts, and know where uploads go and how large they may be.
+description: Put images in Chyrp posts, make photo, audio, video and file posts, and see where uploads are stored and how large they may be.
 checked: 2.17.0
 ---
 

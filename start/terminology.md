@@ -1,6 +1,6 @@
 ---
 title: Words used in Chyrp
-description: Learn what feathers, modules, themes, pages, posts, groups and the other names in Chyrp mean.
+description: 'A glossary of Chyrp''s terms: feathers, modules, themes, posts, pages, groups, permissions, slugs, routes and the rest.'
 checked: 2.17.0
 ---
 

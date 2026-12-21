@@ -1,6 +1,6 @@
 ---
 title: Triggers
-description: How modules and feathers respond to the triggers and filters Chyrp runs.
+description: How Chyrp modules and feathers respond to triggers and filters, in which order they run, and how to add triggers of your own.
 checked: 2.17.0
 ---
 

@@ -1,10 +1,10 @@
 ---
-title: Comments
-description: Turn on comments, decide who may comment and whether comments wait for your approval, and set up spam filtering.
+title: Comments module
+description: 'Set up Chyrp''s Comment System: who may comment, moderation before comments appear, Akismet spam filtering, trackbacks and pingbacks.'
 checked: 2.17.0
 ---
 
-# Comments
+# Comments module
 
 The Comment System module puts a comment form under your posts. It adds **Settings → Comments**, **Manage → Comments** and **Manage → Spam**, a **Comment Status** for each post, and a feed of each post's comments.
 

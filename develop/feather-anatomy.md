@@ -1,6 +1,6 @@
 ---
 title: Anatomy of a feather
-description: Build a feather for reviews, from its info.yaml to its fields, filters and help.
+description: 'Build a Chyrp feather for reviews step by step: its info.yaml, class, fields, template, filters, triggers and help.'
 checked: 2.17.0
 ---
 

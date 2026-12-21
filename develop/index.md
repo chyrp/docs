@@ -1,6 +1,6 @@
 ---
 title: Extending Chyrp
-description: Choose between a module, a feather and a theme, and find the pages and tools to build one.
+description: 'Build a module, feather or theme for Chyrp: which one to choose, the pages to read in order, and the tools you need.'
 checked: 2.17.0
 ---
 

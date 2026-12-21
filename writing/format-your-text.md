@@ -1,6 +1,6 @@
 ---
 title: Format your text
-description: Format posts with the visual editor, HTML, Markdown or Textile, and turn on curly quotes and emoji.
+description: Format Chyrp posts with the visual editor, HTML, Markdown or Textile, add curly quotes and emoji, and split long posts.
 checked: 2.17.0
 ---
 

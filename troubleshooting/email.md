@@ -1,6 +1,6 @@
 ---
 title: E-mail isn't sent
-description: Find out why Chyrp's e-mails don't arrive and get them delivered.
+description: Why Chyrp's e-mails, such as activation and password resets, don't arrive, and how to fix PHP mail() on shared hosting or your own server.
 checked: 2.17.0
 ---
 

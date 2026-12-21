@@ -1,10 +1,10 @@
 ---
-title: Quote
-description: Post a quote and say who said it.
+title: Quote feather
+description: Post a quotation on your Chyrp site with its source under it, and see how a quote post looks in your theme.
 checked: 2.17.0
 ---
 
-# Quote
+# Quote feather
 
 The Quote feather posts something someone said or wrote, set apart as a quotation, with its source under it.
 

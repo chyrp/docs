@@ -1,10 +1,10 @@
 ---
-title: Shared hosting
-description: Install Chyrp on shared web hosting with a control panel, FTP or a file manager, and a database from the panel.
+title: Install Chyrp on shared hosting
+description: Choose the PHP version, create a database, upload Chyrp with FTP or the file manager, and turn on HTTPS from your host's control panel.
 checked: 2.17.0
 ---
 
-# Shared hosting
+# Install Chyrp on shared hosting
 
 On shared hosting you get web space, PHP and a database through your host's control panel. You need no command line: the panel, an FTP program or the panel's file manager, and your browser are enough. The names of the panel's pages differ from host to host.
 
