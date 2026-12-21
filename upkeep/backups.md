@@ -1,6 +1,6 @@
 ---
 title: Back up your site
-description: Back up a Chyrp site's database and files, on MySQL, MariaDB, PostgreSQL or SQLite, and restore them.
+description: Save and restore a Chyrp site's database (MySQL, MariaDB, PostgreSQL or SQLite) and its files, and check that the backups work.
 checked: 2.17.0
 ---
 

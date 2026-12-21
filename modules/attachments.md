@@ -1,10 +1,10 @@
 ---
-title: Attachments
-description: Set which files other modules may attach to posts and pages, how large they may be, and clean them up.
+title: Attachments module
+description: Choose which file types and sizes modules may attach to Chyrp posts and pages, and see or delete the attached files.
 checked: 2.17.0
 ---
 
-# Attachments
+# Attachments module
 
 The Attachments module keeps track of files that are attached to posts, pages and other things on your site. It doesn't add an upload field by itself: modules that let people attach files use it, and its settings decide which files they accept. None of the other modules that come with Chyrp attach files; turn Attachments on when a module you add asks for it.
 

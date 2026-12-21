@@ -1,6 +1,6 @@
 ---
 title: Install Chyrp
-description: Download Chyrp, check the download, create a database, run the installer and log in to your new site.
+description: Download Chyrp, create a database, upload the files and run the installer, with each of its fields explained and what to do if it stops.
 checked: 2.17.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Anatomy of info.yaml
-description: Every field of the info.yaml file that modules, feathers and themes have.
+description: Every key of the info.yaml file for Chyrp modules, feathers and themes, from name and version to depends and conflicts.
 checked: 2.17.0
 ---
 

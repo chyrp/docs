@@ -1,10 +1,10 @@
 ---
-title: Tags
-description: Tag your posts, give each tag its own page, and rename or remove tags across the site.
+title: Tags module
+description: Tag Chyrp posts and pages with the Tagginator module, give each tag its own page, and rename, delete or add tags across the site.
 checked: 2.17.0
 ---
 
-# Tags
+# Tags module
 
 The Tagginator module lets you give each post as many tags as you like, such as `boats` or `winter walks`. Every tag gets a page listing its posts, and Stardust+ lists your tags in its sidebar. On **Extend → Modules** it is called **Tagginator**.
 

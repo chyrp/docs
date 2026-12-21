@@ -1,6 +1,6 @@
 ---
 title: Add a page to the menu
-description: Write a page, show it in your site's menu, and put it in the right place.
+description: Show a Chyrp page in your site's navigation menu, move it to the right place in the list, and take it out again.
 checked: 2.17.0
 ---
 

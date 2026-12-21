@@ -1,6 +1,6 @@
 ---
 title: Add features with modules and feathers
-description: Enable and disable modules and feathers, keep or delete their data when you disable them, and add ones from elsewhere.
+description: Enable and disable Chyrp modules and feathers, keep or delete their data, avoid modules that conflict, and add ones from elsewhere.
 checked: 2.17.0
 ---
 

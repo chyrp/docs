@@ -1,6 +1,6 @@
 ---
 title: Permissions
-description: Every permission in Chyrp and its modules, what it allows, and which groups have it on a new site.
+description: Every permission in Chyrp and its modules, what it allows, which groups have it on a new site, and how to add your own.
 checked: 2.17.0
 ---
 

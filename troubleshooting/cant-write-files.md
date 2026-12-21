@@ -1,6 +1,6 @@
 ---
 title: Chyrp can't write its files
-description: Give the web server write access to the files and folders Chyrp needs, and no more.
+description: Fix permission errors when Chyrp can't write its settings file, uploads, cache or SQLite database, on shared hosting or your own server.
 checked: 2.17.0
 ---
 

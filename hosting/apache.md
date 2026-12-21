@@ -1,10 +1,10 @@
 ---
-title: Apache
-description: Set up Apache for Chyrp's clean URLs and for uploads that can't run as scripts, with or without .htaccess files.
+title: Run Chyrp on Apache
+description: 'Configure Apache for Chyrp: mod_rewrite and .htaccess for clean URLs, uploads that can''t run as scripts, and setups without .htaccess.'
 checked: 2.17.0
 ---
 
-# Apache
+# Run Chyrp on Apache
 
 Chyrp works on Apache with PHP, as `mod_php` or through PHP-FPM. Three `.htaccess` files do the server's part of the work:
 

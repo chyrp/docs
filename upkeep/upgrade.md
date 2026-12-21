@@ -1,6 +1,6 @@
 ---
 title: Upgrade Chyrp
-description: Upgrade a Chyrp 2.x site to the latest release, step by step, with the upgrader's screens.
+description: 'Update a Chyrp 2.x site to the latest release: back up, replace the files, run the upgrader, or do it all from a terminal.'
 checked: 2.17.0
 ---
 

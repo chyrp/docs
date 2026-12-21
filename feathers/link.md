@@ -1,10 +1,10 @@
 ---
-title: Link
-description: Share a link to another site, with a title and a few words of your own.
+title: Link feather
+description: Share a link to another site as a Chyrp post, with a title and a few words of your own on why it's worth reading.
 checked: 2.17.0
 ---
 
-# Link
+# Link feather
 
 The Link feather posts a link to a page elsewhere, with a title for it and, if you like, a description of why it's worth reading.
 

@@ -1,6 +1,6 @@
 ---
 title: Write a page
-description: Write a page such as About or Contact, place it under another page, and choose who can read it.
+description: Create static pages such as About or Contact in Chyrp, nest a page under another, and choose who can read it.
 checked: 2.17.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Content settings
-description: Choose how many posts a page shows, how readers reach older posts, what your feed holds, where uploads go and how posts are written and published.
+description: Set posts per page, the feed, the uploads folder, trackbacks, pingbacks, XML-RPC, the visual editor and the default post status.
 checked: 2.17.0
 ---
 

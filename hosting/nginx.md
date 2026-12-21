@@ -1,10 +1,10 @@
 ---
-title: nginx
-description: Configure nginx and PHP-FPM for Chyrp, with clean URLs and uploads that can't run as scripts.
+title: Run Chyrp on nginx
+description: 'An nginx server block for Chyrp with PHP-FPM: clean URLs, Chyrp in a subfolder, and uploads that can''t run as scripts.'
 checked: 2.17.0
 ---
 
-# nginx
+# Run Chyrp on nginx
 
 nginx doesn't read `.htaccess` files, so the rules that Apache takes from Chyrp's `.htaccess` files go into the site's nginx configuration. Chyrp needs two things from it:
 

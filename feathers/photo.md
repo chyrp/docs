@@ -1,10 +1,10 @@
 ---
-title: Photo
-description: Post a picture with a caption, with alt text for readers who can't see it.
+title: Photo feather
+description: Post a photo in Chyrp with a caption and alt text, replace the picture later, and fix uploads that fail.
 checked: 2.17.0
 ---
 
-# Photo
+# Photo feather
 
 The Photo feather posts one picture with a caption. Chyrp keeps the picture in your uploads folder and sends smaller copies of it to phones.
 

@@ -1,6 +1,6 @@
 ---
 title: Write a post
-description: Write a post, publish it or save it as a draft, and choose its address, date and status.
+description: Use Chyrp's Write page to publish a post or save a draft, set its address, date and status, and fix what commonly goes wrong.
 checked: 2.17.0
 ---
 

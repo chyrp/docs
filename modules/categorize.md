@@ -1,10 +1,10 @@
 ---
-title: Categorize
-description: Sort your posts into categories, each with its own page, and keep some categories off the home page.
+title: Categorize module
+description: Sort Chyrp posts into categories, give each category its own page, and keep some categories off the home page.
 checked: 2.17.0
 ---
 
-# Categorize
+# Categorize module
 
 The Categorize module puts each post in one category, such as `Boats` or `Kitchen`. Each category gets a page with its posts, and you choose whether its posts also appear on the home page.
 

@@ -1,12 +1,12 @@
 ---
 title: Registration and logging in
-description: Log in with a username or e-mail address, get a new password, and let visitors register, with or without an activation e-mail.
+description: Log in to Chyrp with a username or e-mail address, reset a lost password, and let visitors register, with or without activation.
 checked: 2.17.0
 ---
 
 # Registration and logging in
 
-Everything on this page happens on your site, not in the admin, so it looks the way your theme draws it. The pictures show Stardust+, the theme that comes with Chyrp.
+Logging in, getting a new password and registering all happen on your site, not in the admin, so the forms look the way your theme draws them. The pictures show Stardust+, the theme that comes with Chyrp.
 
 ## Log in
 

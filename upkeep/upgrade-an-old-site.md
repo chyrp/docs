@@ -1,6 +1,6 @@
 ---
 title: Upgrade an old site
-description: Bring a site from Chyrp 1.x or 2.0 to 2.5 up to the current release, with its posts, pages, users and passwords.
+description: Bring a Chyrp 1.x or 2.0–2.5 site up to the current release in one upgrade, with its posts, pages, users, groups and passwords.
 checked: 2.17.0
 ---
 

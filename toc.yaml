@@ -136,7 +136,7 @@ sections:
   - id: people
     title: People
     pages:
-      - title: Users
+      - title: Manage users
         path: people/users.md
         release: R1
         publish: true
@@ -163,7 +163,7 @@ sections:
         path: appearance/change-the-theme.md
         release: R1
         publish: true
-      - title: Stardust+
+      - title: The Stardust+ theme
         path: appearance/stardust.md
         release: R1
         publish: true
@@ -190,19 +190,19 @@ sections:
         path: feathers/index.md
         release: R1
         publish: true
-      - title: Text
+      - title: Text feather
         path: feathers/text.md
         release: R1
         publish: true
-      - title: Photo
+      - title: Photo feather
         path: feathers/photo.md
         release: R1
         publish: true
-      - title: Quote
+      - title: Quote feather
         path: feathers/quote.md
         release: R1
         publish: true
-      - title: Link
+      - title: Link feather
         path: feathers/link.md
         release: R1
         publish: true
@@ -229,35 +229,35 @@ sections:
         path: modules/index.md
         release: R1
         publish: true
-      - title: Comments
+      - title: Comments module
         path: modules/comments.md
         release: R1
         publish: true
-      - title: Tags
+      - title: Tags module
         path: modules/tags.md
         release: R1
         publish: true
-      - title: Categorize
+      - title: Categorize module
         path: modules/categorize.md
         release: R1
         publish: true
-      - title: Markdown
+      - title: Markdown module
         path: modules/markdown.md
         release: R1
         publish: true
-      - title: Attachments
+      - title: Attachments module
         path: modules/attachments.md
         release: R1
         publish: true
-      - title: Sitemap
+      - title: Sitemap module
         path: modules/sitemap.md
         release: R1
         publish: true
-      - title: Theme Editor
+      - title: Theme Editor module
         path: modules/theme-editor.md
         release: R1
         publish: true
-      - title: reCAPTCHA
+      - title: reCAPTCHA module
         path: modules/recaptcha.md
         release: R1
         publish: true
@@ -304,20 +304,20 @@ sections:
   - id: hosting
     title: Hosting
     pages:
-      - title: Apache
+      - title: Run Chyrp on Apache
         path: hosting/apache.md
         release: R1
         publish: true
-      - title: nginx
+      - title: Run Chyrp on nginx
         path: hosting/nginx.md
         release: R1
         publish: true
         was: server-software.md
-      - title: Caddy
+      - title: Run Chyrp on Caddy
         path: hosting/caddy.md
         release: R1
         publish: true
-      - title: Shared hosting
+      - title: Install Chyrp on shared hosting
         path: hosting/shared-hosting.md
         release: R1
         publish: true
@@ -457,7 +457,7 @@ sections:
         path: develop/index.md
         release: R1
         publish: true
-      - title: Modules
+      - title: How modules work
         path: develop/modules.md
         release: R1
         publish: true
@@ -472,7 +472,7 @@ sections:
         release: R1
         publish: true
         was: extending/module-guidelines.md
-      - title: Feathers
+      - title: How feathers work
         path: develop/feathers.md
         release: R1
         publish: true

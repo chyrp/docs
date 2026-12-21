@@ -1,6 +1,6 @@
 ---
 title: Clean URLs and post addresses
-description: Turn on clean URLs, choose what a post's address is made of, and point an address of your own at any part of your site.
+description: Turn on clean URLs in Chyrp, set the permalink pattern for posts, and point addresses of your own at any part of your site.
 checked: 2.17.0
 ---
 

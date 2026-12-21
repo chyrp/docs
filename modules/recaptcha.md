@@ -1,10 +1,10 @@
 ---
-title: reCAPTCHA
-description: Keep bots from registering on your site with Google reCAPTCHA v3.
+title: reCAPTCHA module
+description: 'Stop bots from registering on your Chyrp site with Google reCAPTCHA v3: get the keys, enter them and switch the check on.'
 checked: 2.17.0
 ---
 
-# reCAPTCHA
+# reCAPTCHA module
 
 The reCAPTCHA module checks each registration on your site with Google reCAPTCHA v3. Visitors see no puzzle: Google scores how likely it is that a person filled in the form, and Chyrp turns away registrations that score too low.
 

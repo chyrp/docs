@@ -1,10 +1,10 @@
 ---
-title: Caddy
-description: Run Chyrp on Caddy with PHP-FPM, clean URLs and uploads that can't run as scripts.
+title: Run Chyrp on Caddy
+description: A Caddyfile for Chyrp with PHP-FPM and automatic HTTPS, clean URLs, and uploads that can't run as scripts.
 checked: 2.17.0
 ---
 
-# Caddy
+# Run Chyrp on Caddy
 
 Caddy gets HTTPS certificates by itself, and its `php_fastcgi` directive already sends addresses that aren't files to `index.php`, so clean URLs work without extra rules. What you add is the part Chyrp's `.htaccess` files do on Apache: refusing scripts in `uploads/` and `includes/caches/`.
 

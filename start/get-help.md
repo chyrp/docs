@@ -1,12 +1,12 @@
 ---
 title: Get help
-description: Find answers, ask other Chyrp users, report a bug or report a security problem privately.
+description: Where to find answers about Chyrp, ask other users in the forum, report a bug on GitHub, or report a security problem privately.
 checked: 2.17.0
 ---
 
 # Get help
 
-Where to go depends on what you need.
+Where to go depends on what you need: an answer that is already written, help from other Chyrp users, or a place to report a bug or a security problem.
 
 ## Look it up
 

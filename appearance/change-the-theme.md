@@ -1,6 +1,6 @@
 ---
 title: Change the theme
-description: Add a theme to your site, preview it without visitors seeing it, and switch to it.
+description: Install a new theme on your Chyrp site, preview it before visitors see it, switch to it, or remove it.
 checked: 2.17.0
 ---
 

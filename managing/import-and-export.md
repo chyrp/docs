@@ -1,6 +1,6 @@
 ---
 title: Import and export
-description: Bring posts from another Chyrp site, WordPress, TextPattern or MovableType, and export your own content.
+description: Import posts into Chyrp from another Chyrp site, WordPress, TextPattern or MovableType, and export your posts, pages and users.
 checked: 2.17.0
 ---
 

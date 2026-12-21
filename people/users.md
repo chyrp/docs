@@ -1,10 +1,10 @@
 ---
-title: Users
-description: Add, find, edit and delete the accounts on your site, and decide what happens to a deleted user's posts and pages.
+title: Manage users
+description: Add, find, edit and delete user accounts on a Chyrp site, stop someone from logging in, and keep a deleted user's posts.
 checked: 2.17.0
 ---
 
-# Users
+# Manage users
 
 Everyone who logs in to your site has a user account: you, the people who write with you and, if you allow it, readers who register. Each account belongs to one group, and the group decides what it may do. You manage accounts under **Manage → Users**.
 

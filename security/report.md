@@ -1,6 +1,6 @@
 ---
 title: Report a security problem
-description: Report a security problem in Chyrp privately, so that it can be fixed before anyone can use it.
+description: Report a vulnerability in Chyrp privately through GitHub, and what happens from your report to the fix and the advisory.
 checked: 2.17.0
 ---
 

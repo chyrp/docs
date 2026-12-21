@@ -1,6 +1,6 @@
 ---
 title: Add a page to the menu
-description: One sentence that says what the reader can do after reading the page.
+description: One sentence of 50 to 160 characters that says what the reader gets from the page, in the words people search for.
 # since: 2.15
 checked: 2.17.0
 ---

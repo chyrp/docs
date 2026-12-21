@@ -1,6 +1,6 @@
 ---
 title: Uploads fail or are too large
-description: Fix failed uploads and raise the largest file size your site accepts.
+description: Fix failed uploads in Chyrp and raise the upload size limit in PHP (upload_max_filesize, post_max_size), the web server and Attachments.
 checked: 2.17.0
 ---
 

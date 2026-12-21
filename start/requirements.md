@@ -1,6 +1,6 @@
 ---
 title: Requirements
-description: Check that your server has the PHP version, extensions, database and web server Chyrp needs.
+description: The PHP version and extensions, the database (MySQL, MariaDB, PostgreSQL or SQLite) and the web server Chyrp needs to run.
 checked: 2.17.0
 ---
 

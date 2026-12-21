@@ -1,6 +1,6 @@
 ---
 title: A theme or module broke the site
-description: Switch off a module, feather or theme that breaks your site, even when the admin doesn't load.
+description: Switch off a Chyrp module, feather or theme that breaks your site, even when the admin won't load, and sort out modules that clash.
 checked: 2.17.0
 ---
 

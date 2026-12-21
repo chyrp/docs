@@ -1,6 +1,6 @@
 ---
 title: Making an extension translatable
-description: Mark the text of a module, feather or theme for translation with gettext.
+description: 'Make a Chyrp module, feather or theme translatable with gettext: mark the text, build the .pot file and make a .mo translation.'
 checked: 2.17.0
 ---
 

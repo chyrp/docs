@@ -1,10 +1,10 @@
 ---
-title: Stardust+
-description: Know the parts of Stardust+, the theme that comes with Chyrp, and switch it between light and dark.
+title: The Stardust+ theme
+description: 'The parts of Stardust+, Chyrp''s default theme: the top band, admin bar, posts, sidebar and footer, on phones and in dark mode.'
 checked: 2.17.0
 ---
 
-# Stardust+
+# The Stardust+ theme
 
 Stardust+ is the theme every new Chyrp site starts with. It keeps the look of the original Stardust theme: a black band at the top with the site's name in italics, Palatino headings, dotted grey backgrounds and a black label under each post. It has a dark mode and fits phones.
 

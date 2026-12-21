@@ -1,12 +1,12 @@
 ---
 title: Chyrp documentation
-description: Install, write, manage, upgrade and extend a Chyrp 2.x site.
+description: 'Guides for Chyrp 2.x: install the blogging engine, write and manage posts, change settings and themes, upgrade, and build modules.'
 checked: 2.17.0
 ---
 
 # Chyrp documentation
 
-Welcome. This guide takes you from the download to a running, safe and up-to-date Chyrp site, and on to themes and modules of your own.
+This guide takes you from the download to a running, safe and up-to-date Chyrp site, and on to themes and modules of your own.
 
 ## New to Chyrp
 

@@ -1,6 +1,6 @@
 ---
 title: Filter list
-description: Every filter Chyrp runs, what it changes and the file that runs it.
+description: Every filter Chyrp runs, the value it changes and the file that runs it, for building modules and feathers.
 checked: 2.17.0
 ---
 
