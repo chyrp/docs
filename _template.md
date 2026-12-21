@@ -1,7 +1,7 @@
 ---
 title: Add a page to the menu
 description: One sentence that says what the reader can do after reading the page.
-since: 2.6
+# since: 2.15
 checked: 2.17.0
 ---
 
@@ -12,7 +12,7 @@ Copy this file to the path toc.yaml gives the page, then:
 
 - title: the same as in toc.yaml, and the same as the heading above.
 - description: one sentence, what the reader can do after reading.
-- since: only for a feature added in Chyrp 2.6 or later. Leave the line out otherwise.
+- since: only for a feature added in Chyrp 2.6 or later. Remove the "#" to use it.
 - checked: the Chyrp release you checked every step and picture against.
 
 Delete this comment and every example below that the page doesn't need.
