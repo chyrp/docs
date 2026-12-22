@@ -1,7 +1,7 @@
 ---
 title: Run Chyrp on nginx
 description: 'An nginx server block for Chyrp with PHP-FPM: clean URLs, Chyrp in a subfolder, and uploads that can''t run as scripts.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Run Chyrp on nginx

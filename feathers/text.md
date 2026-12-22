@@ -1,7 +1,7 @@
 ---
 title: Text feather
 description: Write a text post in Chyrp, such as an article, a note or a list, with or without a title, and see how it looks on your site.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Text feather

@@ -1,7 +1,7 @@
 ---
 title: Theme Editor module
 description: Edit a Chyrp theme's Twig templates, CSS, JavaScript and info.yaml in the browser, without FTP.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Theme Editor module

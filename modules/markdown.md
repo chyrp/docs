@@ -1,7 +1,7 @@
 ---
 title: Markdown module
 description: Write Chyrp posts, pages and comments in Markdown, with the Markdown Extra additions such as tables and footnotes.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Markdown module

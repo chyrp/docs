@@ -1,7 +1,7 @@
 ---
 title: A blank page or "500"
 description: 'Fix a white page or HTTP 500 error in Chyrp: find the PHP error in the log, then fix the module, settings, database or PHP version.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # A blank page or "500"
@@ -93,7 +93,7 @@ Save the file and reload the page.
 
 ### PHP is too old
 
-Chyrp 2.17 needs PHP 8.3 or newer. On an older PHP, the page says:
+Chyrp 2.19 needs PHP 8.3 or newer. On an older PHP, the page says:
 
 ```text
 Chyrp requires PHP 8.3 or newer.

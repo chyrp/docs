@@ -1,7 +1,7 @@
 ---
 title: What Chyrp is
 description: 'Chyrp is a lightweight PHP blogging engine. Learn its parts: posts, pages, feathers, modules, themes, users and groups.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # What Chyrp is

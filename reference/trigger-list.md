@@ -1,12 +1,12 @@
 ---
 title: Trigger list
 description: Every trigger Chyrp calls, with the arguments it passes and the file that calls it, for building modules and feathers.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Trigger list
 
-These are the [triggers](../develop/triggers.md) that Chyrp 2.17.0 calls, with the arguments they pass. Triggers that change a value are in the [filter list](filter-list.md).
+These are the [triggers](../develop/triggers.md) that Chyrp 2.19.0 calls, with the arguments they pass. Triggers that change a value are in the [filter list](filter-list.md).
 
 Parts in braces are filled in while Chyrp runs: `admin_{action}` is `admin_manage_posts` on the Manage Posts page. The files are in [Chyrp's repository](https://github.com/chyrp/chyrp).
 

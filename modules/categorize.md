@@ -1,7 +1,7 @@
 ---
 title: Categorize module
 description: Sort Chyrp posts into categories, give each category its own page, and keep some categories off the home page.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Categorize module

@@ -1,7 +1,7 @@
 ---
 title: Change the theme
 description: Install a new theme on your Chyrp site, preview it before visitors see it, switch to it, or remove it.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Change the theme

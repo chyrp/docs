@@ -1,7 +1,7 @@
 ---
 title: Format your text
 description: Format Chyrp posts with the visual editor, HTML, Markdown or Textile, add curly quotes and emoji, and split long posts.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Format your text

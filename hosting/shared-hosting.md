@@ -1,7 +1,7 @@
 ---
 title: Install Chyrp on shared hosting
 description: Choose the PHP version, create a database, upload Chyrp with FTP or the file manager, and turn on HTTPS from your host's control panel.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Install Chyrp on shared hosting

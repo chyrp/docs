@@ -1,7 +1,7 @@
 ---
 title: Chat feather
 description: Post a conversation or chat log in Chyrp, one message per line, with your own lines marked and the speakers' names linked.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Chat feather
@@ -23,7 +23,7 @@ Go to **Extend → Feathers** and click **Enable** next to **Chat**. See [Feathe
 ![The Write page with the Chat feather: the HTML button of Dialogue marked 1, and a conversation typed one message per line.](../images/feathers/chat/feather-chat-form.webp)
 
 > [!WARNING]
-> In 2.17.0 a chat written in the visual editor shows as one line with its HTML in it ([#753](https://github.com/chyrp/chyrp/issues/753)): write it with **HTML** on, as in step 3, or turn off **Enable WYSIWYG Text Editor** in [Settings → Content](../settings/content.md#enable-wysiwyg-text-editor).
+> In 2.19.0 a chat written in the visual editor shows as one line with its HTML in it ([#753](https://github.com/chyrp/chyrp/issues/753)): write it with **HTML** on, as in step 3, or turn off **Enable WYSIWYG Text Editor** in [Settings → Content](../settings/content.md#enable-wysiwyg-text-editor).
 
 ## Write the dialogue
 
@@ -42,7 +42,7 @@ June (me): Which one?
 | An address in brackets after a name, such as `Teo (https://example.com/):` | Links that name to the address. Add it to the name's first line; the later ones follow. You can't combine it with `(me)`. |
 | A time at the start of a line, such as `[19:02]`, `19:02:33` or `(9:15 pm)` | Left out, so you can paste a chat log with its times. |
 
-In 2.17.0 Chyrp splits each line at its last colon ([#753](https://github.com/chyrp/chyrp/issues/753)), so leave colons out of what people say: write `10.30` for a time.
+In 2.19.0 Chyrp splits each line at its last colon ([#753](https://github.com/chyrp/chyrp/issues/753)), so leave colons out of what people say: write `10.30` for a time.
 
 The help icon next to **Dialogue** repeats how to use `(me)` and links.
 
@@ -73,6 +73,6 @@ In the feed, the entry holds the conversation as a list, one message per item. I
 - **The post shows one long line with `<p>` in it.** It was written in the visual editor: edit the post, click **HTML**, put each message on its own line without the `<p>`, `</p>` and `<br>` tags, and click **Save**.
 - **Part of a message shows as the name.** The message has a colon in it: edit the post and take the colon out.
 - **A line is missing.** It had no name with a colon or angle brackets in front. Add the speaker's name.
-- **A name in the title bar has a time in front.** In 2.17.0 a chat without a title keeps the time in its name ([#753](https://github.com/chyrp/chyrp/issues/753)): give the post a **Title**.
+- **A name in the title bar has a time in front.** In 2.19.0 a chat without a title keeps the time in its name ([#753](https://github.com/chyrp/chyrp/issues/753)): give the post a **Title**.
 
 Next: [File feather](file.md)

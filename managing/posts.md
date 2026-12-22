@@ -1,7 +1,7 @@
 ---
 title: Manage posts
 description: Find, search, edit and delete Chyrp posts from Manage → Posts or from the site itself, and change many posts at once.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Manage posts

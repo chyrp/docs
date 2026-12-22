@@ -1,7 +1,7 @@
 ---
 title: Words used in Chyrp
 description: 'A glossary of Chyrp''s terms: feathers, modules, themes, posts, pages, groups, permissions, slugs, routes and the rest.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Words used in Chyrp

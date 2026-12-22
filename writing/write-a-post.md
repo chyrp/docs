@@ -1,7 +1,7 @@
 ---
 title: Write a post
 description: Use Chyrp's Write page to publish a post or save a draft, set its address, date and status, and fix what commonly goes wrong.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Write a post
@@ -32,7 +32,7 @@ If the post's status is one you can't see on the site, Chyrp takes you back to a
 
 | Button | What it does |
 | --- | --- |
-| **Preview →** | Shows a preview above the form. In 2.17.0 it shows the HTML source instead ([#739](https://github.com/chyrp/chyrp/issues/739)): to see the post as readers will, click **Save**, and Chyrp opens the draft on your site. |
+| **Preview →** | Shows a preview above the form. In 2.19.0 it shows the HTML source instead ([#739](https://github.com/chyrp/chyrp/issues/739)): to see the post as readers will, click **Save**, and Chyrp opens the draft on your site. |
 | **Save** (4) | Saves the post as a draft. Only you and the groups that may view drafts see it. See [Drafts, scheduled and private posts](drafts-and-private-posts.md). |
 | **Publish** | Saves the post with the status chosen under **More Options**: **Public** unless you change it. |
 

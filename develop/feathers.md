@@ -1,7 +1,7 @@
 ---
 title: How feathers work
 description: What a Chyrp feather is, how Chyrp loads, enables and disables one, and which of the feathers that come with Chyrp to learn from.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # How feathers work
@@ -28,7 +28,7 @@ Each enabled feather is a tab on the Write page, in the order of the `enabled_fe
 
 ## Feathers that come with Chyrp
 
-Chyrp 2.17.0 comes with eight feathers. Only Text is enabled on a new site. Their code is in [feathers/](https://github.com/chyrp/chyrp/tree/v2.17.0/feathers), and Stardust+, the theme that comes with Chyrp, has a template for each.
+Chyrp 2.19.0 comes with eight feathers. Only Text is enabled on a new site. Their code is in [feathers/](https://github.com/chyrp/chyrp/tree/v2.19.0/feathers), and Stardust+, the theme that comes with Chyrp, has a template for each.
 
 | Feather | Folder | What it posts | Worth reading for |
 | --- | --- | --- | --- |
@@ -60,4 +60,4 @@ The feather's posts stay in the database. They aren't shown on the site, in feed
 
 ## Writing a feather
 
-[Anatomy of a feather](feather-anatomy.md) builds a complete feather. Of the ones that come with Chyrp, [Quote](https://github.com/chyrp/chyrp/blob/v2.17.0/feathers/quote/quote.php) is one of the shortest, and [Photo](https://github.com/chyrp/chyrp/blob/v2.17.0/feathers/photo/photo.php) shows uploads.
+[Anatomy of a feather](feather-anatomy.md) builds a complete feather. Of the ones that come with Chyrp, [Quote](https://github.com/chyrp/chyrp/blob/v2.19.0/feathers/quote/quote.php) is one of the shortest, and [Photo](https://github.com/chyrp/chyrp/blob/v2.19.0/feathers/photo/photo.php) shows uploads.

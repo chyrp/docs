@@ -2,7 +2,7 @@
 title: Add a page to the menu
 description: One sentence of 50 to 160 characters that says what the reader gets from the page, in the words people search for.
 # since: 2.15
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Add a page to the menu

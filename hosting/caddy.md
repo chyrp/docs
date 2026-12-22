@@ -1,7 +1,7 @@
 ---
 title: Run Chyrp on Caddy
 description: A Caddyfile for Chyrp with PHP-FPM and automatic HTTPS, clean URLs, and uploads that can't run as scripts.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Run Chyrp on Caddy

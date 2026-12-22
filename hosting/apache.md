@@ -1,7 +1,7 @@
 ---
 title: Run Chyrp on Apache
 description: 'Configure Apache for Chyrp: mod_rewrite and .htaccess for clean URLs, uploads that can''t run as scripts, and setups without .htaccess.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Run Chyrp on Apache

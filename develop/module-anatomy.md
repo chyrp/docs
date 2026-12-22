@@ -1,7 +1,7 @@
 ---
 title: Anatomy of a module
 description: 'Build two Chyrp modules step by step: settings, the sidebar, a database table, a permission, and pages on the site and in the admin.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Anatomy of a module
@@ -94,7 +94,7 @@ See [Anatomy of info.yaml](info-yaml.md) for everything you can put in it.
     }
 ```
 
-The class is named after the folder, in camel case: `announcement` becomes `Announcement`, and `reading_list` becomes `ReadingList`. It extends [`Modules`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Modules.php).
+The class is named after the folder, in camel case: `announcement` becomes `Announcement`, and `reading_list` becomes `ReadingList`. It extends [`Modules`](https://github.com/chyrp/chyrp/blob/v2.19.0/includes/class/Modules.php).
 
 `settings_nav`, `admin_announcement_settings` and `sidebar` are [triggers](triggers.md). Chyrp runs them at certain points, and every public method with a trigger's name gets called. The [trigger list](../reference/trigger-list.md) and the [filter list](../reference/filter-list.md) show which ones there are.
 
@@ -313,6 +313,8 @@ $books = $sql->select('books',
                       array(':since' => datetime('-1 month')))->fetchAll();
 ```
 
+Where SQL needs a bare number, such as a `LIMIT`, pass a PHP integer, not a string: `(int) $_GET['count']`. On MySQL and MariaDB, Chyrp sends every string as text, also one that looks like a number.
+
 ### The permission
 
 `Group::add_permission()` adds a permission to the list on the page for editing a group. It goes under **Other**, unless its name ends like one of Chyrp's own, such as `_post` or `_comment`. [Permissions](../reference/permissions.md) lists the ones that are there already. Groups that have both **Toggle Extensions** and **Edit Groups** get it right away; for the others, someone has to tick it. `Group::remove_permission()` takes it away from every group. Check it with `Visitor::current()->group->can('manage_books')`, or `$visitor.group.can("manage_books")` in a template. `can()` takes several permissions and is `true` if the group has one of them.
@@ -385,7 +387,7 @@ $books = $sql->select('books',
     }
 ```
 
-A [`Model`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Model.php) is one row of a table. The table's name is the plural of the class: `Book` uses `books`. `new Book(3)` loads the book with ID 3, and `$book->no_results` is `true` if there isn't one. `Book::find()` returns an array of books, newest first. It takes options such as `where`, `order` and `limit`:
+A [`Model`](https://github.com/chyrp/chyrp/blob/v2.19.0/includes/class/Model.php) is one row of a table. The table's name is the plural of the class: `Book` uses `books`. `new Book(3)` loads the book with ID 3, and `$book->no_results` is `true` if there isn't one. `Book::find()` returns an array of books, newest first. It takes options such as `where`, `order` and `limit`:
 
 ```php
 $books = Book::find(array('where' => array('title like' => 'The %'),
@@ -494,7 +496,7 @@ If a new version of your module has to change its table or settings, put an `upg
     Config::fallback('announcement', '');
 ```
 
-In the upgrader, `Config` isn't the class from the settings section. It has `Config::check()`, `Config::get()`, `Config::set()`, `Config::fallback()`, which sets a value only if there isn't one, and `Config::remove()`. Modules aren't loaded either, so you can't use your module's class unless you `require` its file. [Comments](https://github.com/chyrp/chyrp/blob/v2.17.0/modules/comments/upgrades.php) has a longer example.
+In the upgrader, `Config` isn't the class from the settings section. It has `Config::check()`, `Config::get()`, `Config::set()`, `Config::fallback()`, which sets a value only if there isn't one, and `Config::remove()`. Modules aren't loaded either, so you can't use your module's class unless you `require` its file. [Comments](https://github.com/chyrp/chyrp/blob/v2.19.0/modules/comments/upgrades.php) has a longer example.
 
 ## Other files
 

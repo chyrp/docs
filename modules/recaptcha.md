@@ -1,7 +1,7 @@
 ---
 title: reCAPTCHA module
 description: 'Stop bots from registering on your Chyrp site with Google reCAPTCHA v3: get the keys, enter them and switch the check on.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # reCAPTCHA module

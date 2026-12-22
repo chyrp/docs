@@ -1,7 +1,7 @@
 ---
 title: Folders Chyrp writes to
 description: Which files and folders Chyrp writes to, and how to give the web server write permission to those and nothing else, never 777.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Folders Chyrp writes to

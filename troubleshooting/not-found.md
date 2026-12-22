@@ -1,7 +1,7 @@
 ---
 title: '"Not found" with clean URLs'
 description: Fix Not Found errors on posts and pages after turning on clean URLs in Chyrp, with the rewrite rules for Apache, nginx and Caddy.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # "Not found" with clean URLs

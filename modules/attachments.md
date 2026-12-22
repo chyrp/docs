@@ -1,7 +1,7 @@
 ---
 title: Attachments module
 description: Choose which file types and sizes modules may attach to Chyrp posts and pages, and see or delete the attached files.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Attachments module

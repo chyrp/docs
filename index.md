@@ -1,7 +1,7 @@
 ---
 title: Chyrp documentation
 description: 'Guides for Chyrp 2.x: install the blogging engine, write and manage posts, change settings and themes, upgrade, and build modules.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Chyrp documentation

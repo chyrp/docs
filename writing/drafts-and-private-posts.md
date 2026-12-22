@@ -1,7 +1,7 @@
 ---
 title: Drafts, scheduled and private posts
 description: Save a Chyrp post as a draft, schedule it to publish later, or make it private, for registered users only or for chosen groups.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Drafts, scheduled and private posts

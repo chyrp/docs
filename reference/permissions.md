@@ -1,7 +1,7 @@
 ---
 title: Permissions
 description: Every permission in Chyrp and its modules, what it allows, which groups have it on a new site, and how to add your own.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Permissions
@@ -34,7 +34,7 @@ Permissions with "Own" in their name, such as Edit Own Posts, cover what a user 
 
 | Permission | Key | What it allows | On a new site |
 | --- | --- | --- | --- |
-| View Site | `view_site` | See the site and open the admin area at all. Without it, a visitor sees "Access Denied" on every page except those to log in, log out, register and reset a password. | Admin, Member, Friend, Guest |
+| View Site | `view_site` | See the site and open the admin area at all. Without it, a visitor sees "Access Denied" on every page except those to log in, log out, register, activate an account and reset a password. | Admin, Member, Friend, Guest |
 | Change Settings | `change_settings` | Every page under **Settings**, the settings pages of modules, **Import** and **Export** under Manage, and the **Themes** page, where the theme is chosen. Also the notice of a new Chyrp version. | Admin |
 | Toggle Extensions | `toggle_extensions` | The **Extend** tab: enabling and disabling modules and feathers. | Admin |
 

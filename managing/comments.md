@@ -1,7 +1,7 @@
 ---
 title: Moderate comments
 description: Approve, deny, edit and delete comments on a Chyrp site, catch spam with Akismet, and close comments on a single post.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Moderate comments
@@ -77,7 +77,7 @@ Comments marked as spam leave **Manage → Comments** and go to **Manage → Spa
 
 - To rescue a comment, tick it and click **approve**, or **deny** to keep it hidden.
 - To delete some, tick them and click **delete**.
-- To delete all spam at once, click **Delete All**. In 2.17.0 it deletes them without asking first ([#740](https://github.com/chyrp/chyrp/issues/740)).
+- To delete all spam at once, click **Delete All**. In 2.19.0 it deletes them without asking first ([#740](https://github.com/chyrp/chyrp/issues/740)).
 
 ![Manage → Spam with one spam comment and the Delete All button.](../images/managing/comments/manage-spam.webp)
 
@@ -127,6 +127,6 @@ Under **More Options** of the post, set **Comment Status**:
 
 **Every comment goes to Spam.** **Default Comment Status** is set to **Spam**. Set it to **Denied** or **Approved**.
 
-**Search on the Spam page shows ordinary comments.** In 2.17.0, **Search…** on **Manage → Spam** searches the comments that aren't spam ([#740](https://github.com/chyrp/chyrp/issues/740)); look through the spam list itself instead.
+**Search on the Spam page shows ordinary comments.** In 2.19.0, **Search…** on **Manage → Spam** searches the comments that aren't spam ([#740](https://github.com/chyrp/chyrp/issues/740)); look through the spam list itself instead.
 
 Next: [Import and export](import-and-export.md)

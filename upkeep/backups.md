@@ -1,7 +1,7 @@
 ---
 title: Back up your site
 description: Save and restore a Chyrp site's database (MySQL, MariaDB, PostgreSQL or SQLite) and its files, and check that the backups work.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Back up your site

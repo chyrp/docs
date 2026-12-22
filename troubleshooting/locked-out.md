@@ -1,7 +1,7 @@
 ---
 title: Locked out of the admin
 description: 'Get back into the Chyrp admin: reset a lost password, set one in the database, and fix logins that don''t stick or accounts that aren''t active.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Locked out of the admin
@@ -73,7 +73,7 @@ You log in without an error, but the next page shows you as a guest, the login f
 
 ### You're at another address than the site's
 
-Chyrp keeps your login in a cookie for the address you logged in at, then sends you on to the address in its settings. When the two differ, for example `www.example.com` and `blog.example.com`, or an old domain after a move, you arrive logged out.
+Chyrp keeps your login in a cookie for the address you logged in at, then sends you on to the address in its settings. When the two differ, for example `www.example.com` and `blog.example.com`, an old domain after a move, or `https://` and `http://`, you arrive logged out. On HTTPS, the cookie is only sent back over HTTPS.
 
 1. Look at the address bar after you log in.
 2. Log in at exactly that address, by opening its `/?action=login`.
@@ -101,7 +101,7 @@ Chyrp refuses a form sent from a page at an address that isn't the site's own. T
 The message is **Your account isn't active yet.** The account was created with **Activate by email** on, and the activation link was never opened.
 
 - Open the link from the activation e-mail.
-- Or ask an admin to edit the account in **Manage → Users**, tick **Approved?**, choose a **Group** and click **Update**.
+- Or ask an admin to edit the account in **Manage → Users**, tick **Approved?** and click **Update**. The account goes into the default group for new users, unless the admin chooses another **Group**.
 - If it's your only admin account, set it active in the database:
 
 ```sql

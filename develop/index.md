@@ -1,7 +1,7 @@
 ---
 title: Extending Chyrp
 description: 'Build a module, feather or theme for Chyrp: which one to choose, the pages to read in order, and the tools you need.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Extending Chyrp
@@ -35,8 +35,9 @@ Look things up in the reference as you go:
 
 ## What you need
 
-- A Chyrp 2.17.0 site of your own to try things on, not the live one. It runs on PHP 8.3 or newer, with MySQL, MariaDB, PostgreSQL or SQLite. SQLite needs no database server.
+- A Chyrp 2.19.0 site of your own to try things on, not the live one. It runs on PHP 8.3 or newer, with MySQL, MariaDB, PostgreSQL or SQLite. SQLite needs no database server.
 - PHP's errors shown on that site, so you see your mistakes: `display_errors = On` and `error_reporting = E_ALL` in its `php.ini`.
+- Chyrp's debug mode on that site, so deprecated functions raise notices and Stardust+ shows the Admin group each page's database queries and load time. Set the environment variable `CHYRP_DEBUG=1` for PHP: `CHYRP_DEBUG=1 php -S localhost:8080` with PHP's built-in server, `SetEnv CHYRP_DEBUG 1` on Apache, or `fastcgi_param CHYRP_DEBUG 1;` on nginx with PHP-FPM.
 - A clone of [Chyrp's GitHub repository](https://github.com/chyrp/chyrp) for the tools that aren't in the download:
     - `tools/triggers.php` lists the triggers in the code. See [Making this list yourself](../reference/trigger-list.md#making-this-list-yourself).
     - `tools/gettext.php` collects your texts for translators. See [Making the .pot file](translating.md#making-the-pot-file).

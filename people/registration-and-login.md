@@ -1,7 +1,7 @@
 ---
 title: Registration and logging in
 description: Log in to Chyrp with a username or e-mail address, reset a lost password, and let visitors register, with or without activation.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Registration and logging in
@@ -72,11 +72,8 @@ When an activation e-mail never arrives, you can activate the account yourself.
 1. Go to **Manage → Users**.
 2. Click **edit** next to the user.
 3. Tick **Approved?**.
-4. Choose their **Group**, such as **Member**.
+4. Check their **Group**. For an account that was never activated, it shows the **Default User Group** from **Settings → Users**, where the activation link would have put it.
 5. Click **Update**.
-
-> [!WARNING]
-> Always choose the group in step 4: for an account that was never activated, the list shows **Admin**, and **Update** would make the user an administrator.
 
 ## What goes wrong
 

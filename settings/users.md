@@ -1,7 +1,7 @@
 ---
 title: User settings
 description: Let visitors register on your Chyrp site, require e-mail activation, set up Gravatar avatars, and choose the default groups.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # User settings
@@ -68,16 +68,14 @@ To let everyone who registers write posts, choose a group that may do that. It i
 
 What visitors who aren't logged in may do. New sites choose **Guest**, which may view the site.
 
-To make your whole site private, take **View Site** away from the Guest group under **Manage → Groups**. Visitors then see "Access Denied" everywhere except the pages to log in, register and get a new password. See [Groups and permissions](../people/groups.md).
-
-On such a site, the links in activation e-mails lead to "Access Denied" too. Turn **Activate by email** off and approve new accounts yourself.
+To make your whole site private, take **View Site** away from the Guest group under **Manage → Groups**. Visitors then see "Access Denied" everywhere except the pages to log in, register, activate an account and get a new password. See [Groups and permissions](../people/groups.md).
 
 > [!WARNING]
 > Don't choose a group with more permissions, such as Admin, as the "Guest" group: every visitor could then do what that group may do.
 
 ## What goes wrong
 
-**New users can't log in: "Your account isn't active yet."** They haven't followed the activation link, or its e-mail never arrived. Open the user under **Manage → Users**, tick **Approved?** and choose their **Group**, because unactivated accounts are still in the "Guest" group.
+**New users can't log in: "Your account isn't active yet."** They haven't followed the activation link, or its e-mail never arrived. Open the user under **Manage → Users**, tick **Approved?** and click **Update**. The **Group** menu shows the **Default User Group** for such an account, and approving puts it there.
 
 **Registration says "Incorrect captcha code."** The reCAPTCHA keys are wrong or for another domain. Check them under **Settings → reCAPTCHA**, or untick **Enable Recaptcha** until they are right.
 
