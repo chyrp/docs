@@ -189,7 +189,7 @@ export async function open(site, options = {}) {
         } catch {
             // No storage on this page.
         }
-        // Chyrp 2.17.0 shipped with DEBUG on, which shows the admin a panel of database queries.
+        // Chyrp 2.17.0 and older shipped with DEBUG on, which shows the admin a panel of database queries.
         document.addEventListener('DOMContentLoaded', () => {
             const style = document.createElement('style');
             style.textContent = '#debug { display: none !important; }';

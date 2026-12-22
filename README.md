@@ -88,7 +88,7 @@ npm run shots -- --version v2.19.0 --only writing/write-a-post
 
 The tool builds a throwaway Chyrp site of that release on SQLite in a temporary folder, installs it, fills it with Chyrp's sample content as if today were 1 December 2026, and takes each picture light and dark, at a desktop's width and, where asked, a phone's. It writes only the pictures whose pixels changed, prints what it did, and removes the site when it's done. Leave out `--only` to take them all; `--only` takes a page, a section or a picture's id, and can be given more than once. `npm run shots -- --help` lists the other options, among them `--serve`, which keeps the site running while you work out a new entry.
 
-After each Chyrp release a workflow takes the pictures again and opens a pull request with those that changed.
+After each Chyrp release a workflow takes every picture for the release in `chyrp-version` and for the new one, on the same machine, and opens an issue that lists those that changed. Fonts differ from one system to another, so the workflow commits no pictures: retake the listed ones with `npm run shots` on the machine the others were taken on, and look at each.
 
 ## License
 
