@@ -1,6 +1,6 @@
 ---
 title: Install Chyrp
-description: Download Chyrp, create a database, upload the files and run the installer, with each of its fields explained and what to do if it stops.
+description: Download Chyrp or get it with Composer, create a database, upload the files and run the installer, with each field explained.
 checked: 2.19.0
 ---
 
@@ -43,6 +43,16 @@ Compare the long number it prints with the one in `chyrp-2.19.0.zip.sha256`. The
 <!-- /tabs -->
 
 On macOS and Linux, `chyrp-2.19.0.zip: OK` means the download is complete and unchanged. If it says `FAILED`, download the archive again.
+
+### Download with Composer {since 2.19}
+
+If [Composer](https://getcomposer.org) is installed on your server, one command downloads the latest release into a new folder, here `blog`:
+
+```sh
+composer create-project chyrp/chyrp blog
+```
+
+Make that folder your site's web root, or move its contents into the web root. Then go on with [2. Create a database](#2-create-a-database) and skip [3. Upload the files](#3-upload-the-files).
 
 ## 2. Create a database
 
