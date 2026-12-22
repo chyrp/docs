@@ -2,7 +2,7 @@
 /*
  * Takes the documentation's screenshots from a throwaway Chyrp site.
  *
- *   npm run shots -- --version v2.17.0 [--only writing/write-a-post] [--repo ../chyrp]
+ *   npm run shots -- --version v2.19.0 [--only writing/write-a-post] [--repo ../chyrp]
  *
  * Builds a SQLite site from that Chyrp release or commit in a temporary folder,
  * serves it with PHP's built-in server, installs it through the installer,
@@ -23,7 +23,7 @@ import { capture, filename, open, WIDTHS } from './capture.mjs';
 import { checkout, configure, freePort, PASSWORD, seed, serve } from './site.mjs';
 
 const root = new URL('../..', import.meta.url).pathname.replace(/\/$/, '');
-const DEFAULT_VERSION = 'v2.17.0';
+const DEFAULT_VERSION = 'v2.19.0';
 const DEFAULT_DATE = '2026-12-01';
 const DEFAULT_REPO = 'https://github.com/chyrp/chyrp.git';
 // The address the browser and the site use; requests to it go to the local server.
