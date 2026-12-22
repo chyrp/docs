@@ -1,7 +1,7 @@
 ---
 title: Move to a new host or address
 description: Migrate a Chyrp site to another server or domain, or from http to https, and update every link that points to the old address.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Move to a new host or address

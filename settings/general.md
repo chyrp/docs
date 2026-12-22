@@ -1,7 +1,7 @@
 ---
 title: General settings
 description: Set your Chyrp site's name, description, URL, contact e-mail address, time zone and language, the cookie notice and the update check.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # General settings

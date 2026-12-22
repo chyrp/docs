@@ -1,7 +1,7 @@
 ---
 title: Quote feather
 description: Post a quotation on your Chyrp site with its source under it, and see how a quote post looks in your theme.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Quote feather

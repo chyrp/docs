@@ -1,7 +1,7 @@
 ---
 title: Let someone write for your site
 description: Make a Writers group, give a writer or contributor an account, and decide whether their posts go live at once or wait for review.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Let someone write for your site

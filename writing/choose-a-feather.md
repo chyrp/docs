@@ -1,7 +1,7 @@
 ---
 title: Choose a feather
 description: Pick the feather that fits what you post (text, photo, quote, link, video, audio, chat or file) and turn on the ones you need.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Choose a feather

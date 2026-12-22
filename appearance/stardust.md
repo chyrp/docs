@@ -1,7 +1,7 @@
 ---
 title: The Stardust+ theme
 description: 'The parts of Stardust+, Chyrp''s default theme: the top band, admin bar, posts, sidebar and footer, on phones and in dark mode.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # The Stardust+ theme

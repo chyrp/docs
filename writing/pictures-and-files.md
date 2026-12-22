@@ -1,7 +1,7 @@
 ---
 title: Add pictures and files
 description: Put images in Chyrp posts, make photo, audio, video and file posts, and see where uploads are stored and how large they may be.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Add pictures and files

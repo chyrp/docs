@@ -1,7 +1,7 @@
 ---
 title: Requirements
 description: The PHP version and extensions, the database (MySQL, MariaDB, PostgreSQL or SQLite) and the web server Chyrp needs to run.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Requirements

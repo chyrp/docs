@@ -1,7 +1,7 @@
 ---
 title: Upgrade Chyrp
 description: 'Update a Chyrp 2.x site to the latest release: back up, replace the files, run the upgrader, or do it all from a terminal.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Upgrade Chyrp
@@ -14,7 +14,7 @@ This page is for sites on Chyrp 2.6 or newer. For older sites, see [Upgrade an o
 
 The admin checks GitHub for a new release once a day and says so at the top of its pages: "Chyrp vX.Y.Z is available, you have vX.Y.Z." **Learn More** opens the new release's notes, with buttons to download it and to open its release page. The check is on unless you turned off **Check for Updates?** under **Settings → General**.
 
-Your version is at the bottom of every admin page, such as "v2.17.0". All releases are on the [releases page](https://github.com/chyrp/chyrp/releases).
+Your version is at the bottom of every admin page, such as "v2.19.0". All releases are on the [releases page](https://github.com/chyrp/chyrp/releases).
 
 ## Before you start
 
@@ -73,6 +73,7 @@ The line under a failed task says what to do. The common ones:
 
 | The upgrader says | What to do |
 | --- | --- |
+| Connecting to the database... failed! | The upgrader couldn't reach the database and did none of its database tasks. The message under it comes from the database. Check that the database server runs, and the host, user and password under `sql:` in `includes/config.yaml.php`, then run `upgrade.php` again. |
 | These URLs belong to more than one post (by ID). | Two posts have the same slug. Change all but one under **Manage → Posts** (**Edit**, then **More Options**), then run `upgrade.php` again. The same goes for pages under **Manage → Pages**. |
 | These e-mail addresses belong to more than one user. | Change or delete those users under **Manage → Users**, then run `upgrade.php` again. |
 | These logins differ only in letter case. | Change all but one of them under **Manage → Users**, then run `upgrade.php` again. |
@@ -88,12 +89,12 @@ On your own server, the same steps look like this. The example keeps the old sit
 
 ```sh
 cd /var/www
-curl -LO https://github.com/chyrp/chyrp/releases/download/v2.17.0/chyrp-2.17.0.tar.gz
-curl -LO https://github.com/chyrp/chyrp/releases/download/v2.17.0/chyrp-2.17.0.tar.gz.sha256
-sha256sum -c chyrp-2.17.0.tar.gz.sha256
+curl -LO https://github.com/chyrp/chyrp/releases/download/v2.19.0/chyrp-2.19.0.tar.gz
+curl -LO https://github.com/chyrp/chyrp/releases/download/v2.19.0/chyrp-2.19.0.tar.gz.sha256
+sha256sum -c chyrp-2.19.0.tar.gz.sha256
 
 mv chyrp chyrp.old
-tar -xzf chyrp-2.17.0.tar.gz        # unpacks into chyrp/
+tar -xzf chyrp-2.19.0.tar.gz        # unpacks into chyrp/
 
 cp chyrp.old/includes/config.yaml.php chyrp/includes/
 rsync -a --exclude .htaccess chyrp.old/uploads/ chyrp/uploads/

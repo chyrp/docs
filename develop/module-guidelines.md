@@ -1,7 +1,7 @@
 ---
 title: Module guidelines
 description: 'Get a Chyrp module ready to share: security, storing data, the database, models, and working alongside other modules.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Module guidelines
@@ -15,11 +15,11 @@ These are the things to get right before you share a module. [Anatomy of a modul
 - Don't trust anything in `$_GET`, `$_POST`, `$_COOKIE` or `$_FILES`. Check that a value is there and of the kind you expect.
 - Pass values to the database as arrays or parameters, never as part of the SQL.
 - Escape what you print, with `fix($text, true)` in PHP and `| escape` in Twig.
-- To print HTML that visitors wrote, first remove the tags you don't allow with `strip_tags()`, then pass it through `safe_html()`, which removes dangerous attributes and addresses. `safe_html()` alone leaves every tag in place, `<script>` too. The Comments module [does both](https://github.com/chyrp/chyrp/blob/v2.17.0/modules/comments/model.Comment.php).
+- To print HTML that visitors wrote, first remove the tags you don't allow with `strip_tags()`, then pass it through `safe_html()`, which removes dangerous attributes and addresses. `safe_html()` alone leaves every tag in place, `<script>` too. The Comments module [does both](https://github.com/chyrp/chyrp/blob/v2.19.0/modules/comments/model.Comment.php).
 - Accept uploads only with `upload()` and a list of extensions.
 - Fetch addresses that people enter with `get_public_remote()`. It refuses addresses inside the server's own network.
 
-If you find a security problem in Chyrp itself, [report it privately](https://github.com/chyrp/chyrp/blob/v2.17.0/SECURITY.md).
+If you find a security problem in Chyrp itself, [report it privately](https://github.com/chyrp/chyrp/blob/v2.19.0/SECURITY.md).
 
 ## Storing things
 
@@ -54,12 +54,12 @@ If you find a security problem in Chyrp itself, [report it privately](https://gi
 ## Models
 
 - Put each model in `model.Foo.php` in your module's folder, as the modules that come with Chyrp do, and load it with `require_once` at the top of your module's file. Chyrp doesn't load models for you.
-- Extend Chyrp's [`Model`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Model.php) and use its `grab()`, `search()` and `destroy()`.
+- Extend Chyrp's [`Model`](https://github.com/chyrp/chyrp/blob/v2.19.0/includes/class/Model.php) and use its `grab()`, `search()` and `destroy()`.
 - If your model belongs to a post or a user, say so with `$belongs_to`, `$has_many` and `$has_one`. With `public $belongs_to = array('post');` and a `post_id` column, `$book->post` is the post.
 
 ## Code and text
 
-- Follow Chyrp's [coding style](https://github.com/chyrp/chyrp/blob/v2.17.0/STYLE).
+- Follow Chyrp's [coding style](https://github.com/chyrp/chyrp/blob/v2.19.0/STYLE).
 - Describe classes and functions in comments, in the [NaturalDocs](https://www.naturaldocs.org/) format that Chyrp uses.
 - [Make the texts translatable](translating.md).
 - Try the module on the latest PHP version that Chyrp supports, with errors shown.

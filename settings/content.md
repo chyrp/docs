@@ -1,7 +1,7 @@
 ---
 title: Content settings
 description: Set posts per page, the feed, the uploads folder, trackbacks, pingbacks, XML-RPC, the visual editor and the default post status.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Content settings

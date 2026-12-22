@@ -37,7 +37,7 @@ Every page starts with front matter, then a `#` heading with the same title:
 ---
 title: Write a post
 description: Write, preview and publish a post, or keep it as a draft.
-checked: 2.17.0
+checked: 2.19.0
 ---
 ```
 
@@ -83,7 +83,7 @@ To take them, you need [Node.js](https://nodejs.org/) 22 or newer, PHP 8.3 or ne
 ```sh
 npm ci
 npx playwright install chromium
-npm run shots -- --version v2.17.0 --only writing/write-a-post
+npm run shots -- --version v2.19.0 --only writing/write-a-post
 ```
 
 The tool builds a throwaway Chyrp site of that release on SQLite in a temporary folder, installs it, fills it with Chyrp's sample content as if today were 1 December 2026, and takes each picture light and dark, at a desktop's width and, where asked, a phone's. It writes only the pictures whose pixels changed, prints what it did, and removes the site when it's done. Leave out `--only` to take them all; `--only` takes a page, a section or a picture's id, and can be given more than once. `npm run shots -- --help` lists the other options, among them `--serve`, which keeps the site running while you work out a new entry.

@@ -1,7 +1,7 @@
 ---
 title: Install Chyrp
 description: Download Chyrp, create a database, upload the files and run the installer, with each of its fields explained and what to do if it stops.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Install Chyrp
@@ -23,26 +23,26 @@ The `.sha256` file holds the checksum of the archive. Put both files in one fold
 #### macOS
 
 ```sh
-shasum -a 256 -c chyrp-2.17.0.zip.sha256
+shasum -a 256 -c chyrp-2.19.0.zip.sha256
 ```
 
 #### Linux
 
 ```sh
-sha256sum -c chyrp-2.17.0.zip.sha256
+sha256sum -c chyrp-2.19.0.zip.sha256
 ```
 
 #### Windows
 
 ```sh
-certutil -hashfile chyrp-2.17.0.zip SHA256
+certutil -hashfile chyrp-2.19.0.zip SHA256
 ```
 
-Compare the long number it prints with the one in `chyrp-2.17.0.zip.sha256`. They must be the same.
+Compare the long number it prints with the one in `chyrp-2.19.0.zip.sha256`. They must be the same.
 
 <!-- /tabs -->
 
-On macOS and Linux, `chyrp-2.17.0.zip: OK` means the download is complete and unchanged. If it says `FAILED`, download the archive again.
+On macOS and Linux, `chyrp-2.19.0.zip: OK` means the download is complete and unchanged. If it says `FAILED`, download the archive again.
 
 ## 2. Create a database
 

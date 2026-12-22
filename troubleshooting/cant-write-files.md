@@ -1,7 +1,7 @@
 ---
 title: Chyrp can't write its files
 description: Fix permission errors when Chyrp can't write its settings file, uploads, cache or SQLite database, on shared hosting or your own server.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Chyrp can't write its files

@@ -1,7 +1,7 @@
 ---
 title: Manage users
 description: Add, find, edit and delete user accounts on a Chyrp site, stop someone from logging in, and keep a deleted user's posts.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Manage users
@@ -89,7 +89,7 @@ You can't delete the last account that can manage users, so your site always has
 
 **"That username is already in use."** Another account has that username, or uses it as its e-mail address. Choose another.
 
-**"Invalid e-mail address."** Chyrp accepts addresses whose last part has two to four letters, such as `.com` or `.info`. An address at a longer domain ending, such as `.photography`, is refused; use another address.
+**"Invalid e-mail address."** Check the address for typos. Chyrp doesn't take addresses with quotation marks in them, or with an IP address in brackets after the `@`.
 
 **A user sees "Access Denied" after logging in.** Their group is **Banned**, or another group without **View Site**. Check the **Group** on their Edit form.
 

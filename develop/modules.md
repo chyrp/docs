@@ -1,7 +1,7 @@
 ---
 title: How modules work
 description: What a Chyrp module is, how Chyrp loads, enables and disables one, and which of the modules that come with Chyrp to learn from.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # How modules work
@@ -25,7 +25,7 @@ On every request, Chyrp loads the enabled modules in the order they were enabled
 
 ## Modules that come with Chyrp
 
-Chyrp 2.17.0 comes with 18 modules. None of them is enabled on a new site. Their code is in [modules/](https://github.com/chyrp/chyrp/tree/v2.17.0/modules) and shows most of what a module can do.
+Chyrp 2.19.0 comes with 18 modules. None of them is enabled on a new site. Their code is in [modules/](https://github.com/chyrp/chyrp/tree/v2.19.0/modules) and shows most of what a module can do.
 
 | Module | Folder | What it does | Worth reading for |
 | --- | --- | --- | --- |
@@ -71,4 +71,4 @@ The module's files stay where they are. A module that was disabled without delet
 
 ## Writing a module
 
-[Anatomy of a module](module-anatomy.md) goes through two complete modules, and the [Module guidelines](module-guidelines.md) cover what a good one does. [Sitemap](https://github.com/chyrp/chyrp/blob/v2.17.0/modules/sitemap/sitemap.php) and [Attachments](https://github.com/chyrp/chyrp/blob/v2.17.0/modules/attachments/attachments.php) are good ones to read first.
+[Anatomy of a module](module-anatomy.md) goes through two complete modules, and the [Module guidelines](module-guidelines.md) cover what a good one does. [Sitemap](https://github.com/chyrp/chyrp/blob/v2.19.0/modules/sitemap/sitemap.php) and [Attachments](https://github.com/chyrp/chyrp/blob/v2.19.0/modules/attachments/attachments.php) are good ones to read first.

@@ -1,7 +1,7 @@
 ---
 title: Add a page to the menu
 description: Show a Chyrp page in your site's navigation menu, move it to the right place in the list, and take it out again.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Add a page to the menu

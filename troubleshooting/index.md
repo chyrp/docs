@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting
 description: Find the fix when a Chyrp site shows a blank page or Not Found, locks you out, sends no e-mail or turns uploads away.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Troubleshooting

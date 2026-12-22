@@ -1,7 +1,7 @@
 ---
 title: Get help
 description: Where to find answers about Chyrp, ask other users in the forum, report a bug on GitHub, or report a security problem privately.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Get help
@@ -18,7 +18,7 @@ Where to go depends on what you need: an answer that is already written, help fr
 
 Ask in the [Chyrp forum](https://chyrp.net/discuss/). In your question, say:
 
-- Your Chyrp version. It's at the bottom of every admin page, such as "v2.17.0".
+- Your Chyrp version. It's at the bottom of every admin page, such as "v2.19.0".
 - Your PHP version, your database and your web server.
 - What you did, what you expected and what happened instead, with the exact text of any message.
 

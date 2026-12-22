@@ -1,7 +1,7 @@
 ---
 title: Sitemap module
 description: Serve an XML sitemap of your Chyrp site's public posts and pages, and tell Google and other search engines where it is.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Sitemap module

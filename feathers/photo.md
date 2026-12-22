@@ -1,7 +1,7 @@
 ---
 title: Photo feather
 description: Post a photo in Chyrp with a caption and alt text, replace the picture later, and fix uploads that fail.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Photo feather

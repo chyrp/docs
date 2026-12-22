@@ -1,12 +1,12 @@
 ---
 title: Filter list
 description: Every filter Chyrp runs, the value it changes and the file that runs it, for building modules and feathers.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Filter list
 
-These are the filters that Chyrp 2.17.0 runs. [Triggers](../develop/triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
+These are the filters that Chyrp 2.19.0 runs. [Triggers](../develop/triggers.md#responding-to-a-filter) explains how to respond to them. Triggers that don't change a value are in the [trigger list](trigger-list.md).
 
 The first argument is the value to change. Parts in braces are filled in while Chyrp runs: `{model}_grab` is `post_grab` for posts. The files are in [Chyrp's repository](https://github.com/chyrp/chyrp).
 

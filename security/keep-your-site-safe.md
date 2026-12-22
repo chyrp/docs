@@ -1,7 +1,7 @@
 ---
 title: Keep your site safe
 description: 'A security checklist for Chyrp sites: upgrades, install files, uploads, HTTPS, the config file, passwords, groups and extensions.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Keep your site safe
@@ -35,6 +35,8 @@ With HTTPS, passwords and the login cookie travel encrypted.
 1. Get a certificate for your domain. Most hosts give one free, and Caddy gets one by itself.
 2. Under **Settings → General**, change **Chyrp URL**, and **Alternate URL** if you use it, to start with `https://`. See [Move to a new host or address](../upkeep/move.md#only-the-address-changes).
 3. Have the web server send visitors from `http://` to `https://`.
+
+On HTTPS, Chyrp marks the login cookie Secure, so the browser never sends it over plain `http://`. Chyrp knows a visit came over HTTPS from the web server's `HTTPS` setting, or from port 443. Behind a proxy or CDN that reaches your server over plain HTTP, the web server has to set `HTTPS` to `on` for those visits; otherwise the cookie isn't marked Secure.
 
 ## Keep the configuration file private
 

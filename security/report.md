@@ -1,7 +1,7 @@
 ---
 title: Report a security problem
 description: Report a vulnerability in Chyrp privately through GitHub, and what happens from your report to the fix and the advisory.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Report a security problem

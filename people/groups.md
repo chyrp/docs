@@ -1,7 +1,7 @@
 ---
 title: Groups and permissions
 description: The five groups of a new Chyrp site and what each may do; change a group's permissions, and add, rename or delete groups.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Groups and permissions
@@ -77,7 +77,7 @@ A new site has 27 permissions. Modules add their own when you enable them.
 
 | Permission | What it allows |
 | --- | --- |
-| **View Site** | Seeing the site at all. Without it, a group sees "Access Denied" everywhere but the pages to log in, register and get a new password. |
+| **View Site** | Seeing the site at all. Without it, a group sees "Access Denied" everywhere but the pages to log in, register, activate an account and get a new password. |
 | **Change Settings** | Everything under **Settings**, the **Themes** and **Theme Editor** pages, and **Import** and **Export** under **Manage**. Also the notice of a new Chyrp version. **Themes** and **Theme Editor** appear under **Extend**, so the group needs **Toggle Extensions** too to find them. |
 | **Toggle Extensions** | **Extend → Modules** and **Extend → Feathers**: enabling and disabling them. |
 

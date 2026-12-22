@@ -1,7 +1,7 @@
 ---
 title: Import and export
 description: Import posts into Chyrp from another Chyrp site, WordPress, TextPattern or MovableType, and export your posts, pages and users.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Import and export
@@ -62,7 +62,7 @@ If Chyrp says "File does not seem to be a valid WordPress export file, or could 
 
 ## Tumblr
 
-In 2.17.0, the **Tumblr** part of **Manage → Import** can't read Tumblr's posts as Tumblr sends them today and makes empty posts that don't show, so don't use it.
+In 2.19.0, the **Tumblr** part of **Manage → Import** can't read Tumblr's posts as Tumblr sends them today and makes empty posts that don't show, so don't use it.
 
 ## Import from TextPattern or MovableType
 
@@ -75,7 +75,7 @@ These two read the other blog's MySQL database directly, so your Chyrp server ha
 
 TextPattern brings its articles and their comments. MovableType brings entries with their comments and tags, its pages, and its authors, who become users of your site in the default group unless one has your login or an e-mail address your site already has.
 
-If the details are wrong, 2.17.0 stops with a PHP error, "Uncaught mysqli_sql_exception", instead of a message: check them and click **Import** again.
+If the details are wrong, 2.19.0 stops with a PHP error, "Uncaught mysqli_sql_exception", instead of a message: check them and click **Import** again.
 
 ## Pictures from the old site
 

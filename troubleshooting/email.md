@@ -1,7 +1,7 @@
 ---
 title: E-mail isn't sent
 description: Why Chyrp's e-mails, such as activation and password resets, don't arrive, and how to fix PHP mail() on shared hosting or your own server.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # E-mail isn't sent
@@ -14,7 +14,7 @@ Chyrp sends e-mail with PHP's `mail()` function, which hands each message to the
 - **Registration:** a link to activate the account, when **Activate by email** is on in **Settings → Users**.
 - **Comments:** with the Comment System module on, a note to commenters who asked to hear about new comments on a post.
 
-The activation and comment e-mails come from the **Contact E-Mail Address** in **Settings → General**. The Lost Password e-mails name no sender, so the server uses its default address.
+They all come from the **Contact E-Mail Address** in **Settings → General**.
 
 ## What you see
 
@@ -72,7 +72,7 @@ A new server often has no mail program, so `mail()` has nowhere to send to. One 
     account default : relay
     ```
 
-    `from` is the sender for every message. msmtp also adds it as the visible sender to messages that have none, such as the Lost Password e-mails.
+    `from` is the address msmtp sends from. Use the same address as **Contact E-Mail Address** in **Settings → General**, which Chyrp names as the sender of its e-mails: many mail services refuse a message whose sender isn't the account's own address.
 
 3. Put the password into `/etc/msmtp-password`, and let only root and the web server's user read it. msmtp runs as the web server's user, so that user also needs to write its log:
 
@@ -99,7 +99,7 @@ A new server often has no mail program, so `mail()` has nowhere to send to. One 
 
 ## Let people in while e-mail is broken
 
-- **Someone can't activate their account:** go to **Manage → Users**, edit the user, tick **Approved?** (1), choose a **Group** (2) such as Member, and click **Update**. Accounts waiting for activation are in the guest group until then, so choosing a group matters.
+- **Someone can't activate their account:** go to **Manage → Users**, edit the user, tick **Approved?** (1), check the **Group** (2) and click **Update**. For an account waiting for activation, the menu shows the default group for new users, the group its activation link would have put it in.
 - **Someone forgot their password:** edit the user in **Manage → Users**, type a new password in **New Password?** and **Confirm**, click **Update**, and give them the password.
 - **You forgot your own password:** see [Locked out of the admin](locked-out.md).
 - **Stop asking new users to activate by e-mail:** clear **Activate by email** in **Settings → Users** until mail works.

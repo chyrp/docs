@@ -1,7 +1,7 @@
 ---
 title: A tour of your site
 description: 'Find your way around a Chyrp site: the public site, the admin bar, and the Write, Manage, Settings and Extend tabs of the admin.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # A tour of your site

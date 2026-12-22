@@ -1,7 +1,7 @@
 ---
 title: Video feather
 description: Post a YouTube or Vimeo video in Chyrp, or another site's player by its embed code, with a caption under it.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Video feather

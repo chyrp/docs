@@ -1,7 +1,7 @@
 ---
 title: Triggers
 description: How Chyrp modules and feathers respond to triggers and filters, in which order they run, and how to add triggers of your own.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Triggers
@@ -158,4 +158,4 @@ ${ book.title | book_title(book) }
 
 Start the names with your module's name or with what they're about, so that they don't clash with another module's.
 
-The code is in [includes/class/Trigger.php](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Trigger.php).
+The code is in [includes/class/Trigger.php](https://github.com/chyrp/chyrp/blob/v2.19.0/includes/class/Trigger.php).

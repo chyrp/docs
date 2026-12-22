@@ -1,7 +1,7 @@
 ---
 title: Tags module
 description: Tag Chyrp posts and pages with the Tagginator module, give each tag its own page, and rename, delete or add tags across the site.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Tags module

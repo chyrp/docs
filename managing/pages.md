@@ -1,7 +1,7 @@
 ---
 title: Manage pages
 description: Edit and delete Chyrp pages, and drag them into the order and nesting that your site's menu shows.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Manage pages

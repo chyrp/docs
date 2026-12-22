@@ -1,7 +1,7 @@
 ---
 title: Link feather
 description: Share a link to another site as a Chyrp post, with a title and a few words of your own on why it's worth reading.
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Link feather

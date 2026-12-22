@@ -1,7 +1,7 @@
 ---
 title: Anatomy of a feather
 description: 'Build a Chyrp feather for reviews step by step: its info.yaml, class, fields, template, filters, triggers and help.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Anatomy of a feather
@@ -117,7 +117,7 @@ See [Anatomy of info.yaml](info-yaml.md) for everything you can put in it.
     }
 ```
 
-The class is named after the folder, in camel case: `review` becomes `Review`, and `book_review` becomes `BookReview`. Write it exactly like that, capitals included, or the feather's filters won't run. It extends [`Feathers`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Feathers.php) and implements the [`Feather`](https://github.com/chyrp/chyrp/blob/v2.17.0/includes/class/Feather.php) interface, which requires `submit()`, `update()`, `title()`, `excerpt()` and `feed_content()`.
+The class is named after the folder, in camel case: `review` becomes `Review`, and `book_review` becomes `BookReview`. Write it exactly like that, capitals included, or the feather's filters won't run. It extends [`Feathers`](https://github.com/chyrp/chyrp/blob/v2.19.0/includes/class/Feathers.php) and implements the [`Feather`](https://github.com/chyrp/chyrp/blob/v2.19.0/includes/class/Feather.php) interface, which requires `submit()`, `update()`, `title()`, `excerpt()` and `feed_content()`.
 
 ### `submit()`
 

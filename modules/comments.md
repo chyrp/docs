@@ -1,7 +1,7 @@
 ---
 title: Comments module
 description: 'Set up Chyrp''s Comment System: who may comment, moderation before comments appear, Akismet spam filtering, trackbacks and pingbacks.'
-checked: 2.17.0
+checked: 2.19.0
 ---
 
 # Comments module
