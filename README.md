@@ -76,19 +76,29 @@ A picture that [`shots.yaml`](shots.yaml) takes but no page uses yet is a note; 
 
 ### Screenshots
 
-The pictures in `images/` are taken by a tool, not by hand. [`shots.yaml`](shots.yaml) lists them: the page each belongs to, where in Chyrp it is taken, what to click or fill in first, what to crop to and its alt text. The top of the file explains each field.
+The pictures in `images/` are taken by a tool, not by hand, on GitHub's Linux runner. [`shots.yaml`](shots.yaml) lists them: the page each belongs to, where in Chyrp it is taken, what to click or fill in first, what to crop to and its alt text. The top of the file explains each field.
 
-To take them, you need [Node.js](https://nodejs.org/) 22 or newer, PHP 8.3 or newer with the `pdo_sqlite`, `gd` and `mbstring` extensions, and git:
+The tool builds a throwaway Chyrp site of a release on SQLite in a temporary folder, installs it, fills it with Chyrp's sample content as if today were 1 December 2026, and takes each picture light and dark, at a desktop's width and, where asked, a phone's. It writes only the pictures whose pixels changed, and removes the site when it's done. The runner, Node, PHP, the browser and the fonts are fixed, so a picture changes only when Chyrp's screen does.
+
+The [Shots workflow](.github/workflows/shots.yml) runs it:
+
+- **After a Chyrp release.** Chyrp's release script starts the workflow. It takes every picture for the new release, sets `chyrp-version`, commits on the branch `chyrp-X.Y.Z` and opens the pull request "Pages for Chyrp X.Y.Z". The pull request lists the pictures that changed and the pages that show them: read those pages against the new pictures and Chyrp's changelog, fix their text on the same branch, then merge.
+- **On a pull request** that changes `shots.yaml` or the tool. It takes the pictures for `chyrp-version` and keeps those that look different as an artifact, with a list in the run's summary.
+- **By hand**, from the Actions tab (**Shots → Run workflow**). On `main`, for a release, it does the same as after a release; **Retake every picture** writes all of them. On another branch it commits the pictures for that branch's `chyrp-version` to the branch itself: run it there after adding an entry to `shots.yaml`.
+
+#### On your own computer
+
+You need [Node.js](https://nodejs.org/) 22 or newer, PHP 8.3 or newer with the `pdo_sqlite`, `gd` and `mbstring` extensions, and git:
 
 ```sh
 npm ci
 npx playwright install chromium
-npm run shots -- --version v2.19.0 --only writing/write-a-post
+npm run shots -- --only writing/write-a-post
 ```
 
-The tool builds a throwaway Chyrp site of that release on SQLite in a temporary folder, installs it, fills it with Chyrp's sample content as if today were 1 December 2026, and takes each picture light and dark, at a desktop's width and, where asked, a phone's. It writes only the pictures whose pixels changed, prints what it did, and removes the site when it's done. Leave out `--only` to take them all; `--only` takes a page, a section or a picture's id, and can be given more than once. `npm run shots -- --help` lists the other options, among them `--serve`, which keeps the site running while you work out a new entry.
+It takes the pictures for the release in `chyrp-version`; `--version` takes another release or a commit. Leave out `--only` to take them all; `--only` takes a page, a section or a picture's id, and can be given more than once. `npm run shots -- --help` lists the other options, among them `--serve`, which keeps the site running while you work out a new entry.
 
-After each Chyrp release a workflow takes every picture for the release in `chyrp-version` and for the new one, on the same machine, and opens an issue that lists those that changed. Fonts differ from one system to another, so the workflow commits no pictures: retake the listed ones with `npm run shots` on the machine the others were taken on, and look at each.
+Fonts differ from one computer to another, so pictures taken elsewhere don't match those from the runner: commit the runner's. On Ubuntu, [`tools/shots/fonts.sh`](tools/shots/fonts.sh) installs the runner's fonts, and the tool uses them.
 
 ## License
 
