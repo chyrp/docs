@@ -16,7 +16,7 @@ PHP runs as the web server's user, or on many shared hosts as your own account. 
 | `includes/config.yaml.php` | Every change under **Settings**, and turning modules and feathers on and off. | Saving settings says: Could not set "…" configuration setting because … is not writable. |
 | `includes/caches/` | Compiled templates, thumbnails of pictures, and comments marked up with Markdown or Textile. | Pages are slower, thumbnails are made again on every view, and comments are shown as plain text. |
 | `uploads/` | Everything uploaded: photos, audio, files, avatars, and pictures added in the editor. | Uploads fail. |
-| The SQLite database's folder | The database file, and the journal SQLite keeps next to it while writing. | The installer says "SQLite database file could not be created." Later, nothing can be saved. |
+| The SQLite database's folder | The database file, and the files SQLite keeps next to it, with the same name and an ending such as `-wal`, `-shm` or `-journal`. | The installer says "SQLite database file could not be created." Later, nothing can be saved. |
 | Chyrp's main folder | Only `.htaccess`, by the installer and the upgrader. | They ask you to create or change the file yourself. |
 | `themes/` | Only if you edit a theme with the Theme Editor module. | The Theme Editor can't save. |
 

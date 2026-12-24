@@ -53,7 +53,7 @@ sqlite3 /var/lib/chyrp/site.db ".backup 'site-2026-12-21.db'"
 
 `.backup` makes a consistent copy even while the site is in use. The database file's path is in `includes/config.yaml.php` under `sql`, as `database`.
 
-Without the `sqlite3` command, as on most shared hosts, download the database file with FTP or the file manager at a quiet moment.
+Without the `sqlite3` command, as on most shared hosts, download the database file with FTP or the file manager at a quiet moment, together with the `-wal` file next to it if there is one: the latest changes can still be in that file.
 
 <!-- /tabs -->
 
@@ -95,7 +95,7 @@ pg_restore --no-owner -U chyrp -d chyrp chyrp-2026-12-21.dump
 
 #### SQLite
 
-Copy the backup over the database file:
+Delete the `-wal` and `-shm` files next to the database file if there are any, then copy the backup over it:
 
 ```sh
 cp site-2026-12-21.db /var/lib/chyrp/site.db

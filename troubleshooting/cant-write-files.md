@@ -67,7 +67,7 @@ After you change a theme's files by hand and don't see the change, empty this fo
 
 ## The SQLite database
 
-SQLite writes to the database file and creates a temporary journal next to it, so the web server needs write access to both the file and its folder. Keep that folder outside the website's public folder, so nobody can download the database.
+SQLite writes to the database file and keeps other files next to it, such as `site.db-wal` and `site.db-shm`, so the web server needs write access to both the file and its folder. Keep that folder outside the website's public folder, so nobody can download the database or those files.
 
 ```sh
 sudo chown -R www-data /var/lib/chyrp

@@ -44,7 +44,7 @@ On HTTPS, Chyrp marks the login cookie Secure, so the browser never sends it ove
 
 - The file starts with a line of PHP, so opening it in a browser only shows "Access denied." Leave that first line as it is when you edit the file.
 - Never post the file, or the key, in the forum, an issue or a screenshot.
-- Keep a SQLite database outside the web folder, where nobody can download it.
+- Keep a SQLite database outside the web folder, where nobody can download it or the files SQLite keeps next to it.
 - Keep backups out of the web folder too. See [Back up your site](../upkeep/backups.md).
 
 ## Use good passwords
