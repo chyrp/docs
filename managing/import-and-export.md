@@ -75,7 +75,7 @@ These two read the other blog's MySQL database directly, so your Chyrp server ha
 
 TextPattern brings its articles and their comments. MovableType brings entries with their comments and tags, its pages, and its authors, who become users of your site in the default group unless one has your login or an e-mail address your site already has.
 
-If the details are wrong, 2.19.0 stops with a PHP error, "Uncaught mysqli_sql_exception", instead of a message: check them and click **Import** again.
+If the details are wrong, Chyrp says "Could not connect to the specified TextPattern database." or the same for MovableType: check them and click **Import** again.
 
 ## Pictures from the old site
 
