@@ -10,9 +10,13 @@
  * takes every picture in shots.yaml, light and dark, at each width asked for,
  * and writes images/<section>/<page>/<id>[.phone][.dark].webp where the pixels
  * changed. Exits with 1 if any picture failed.
+ *
+ * The pictures in images/ are taken on Linux with the fonts that fonts.sh
+ * installs; elsewhere, or without those fonts, every picture comes out a little
+ * different.
  */
 
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -43,6 +47,7 @@ const help = `Usage: npm run shots -- [options]
   --date <YYYY-MM-DD>     The day the site's content and the browser's clock are set to (default: ${DEFAULT_DATE}).
   --serve                 Build the site, then keep it running for writing the manifest, until Ctrl-C.
   --keep                  Keep the temporary folder with the site and the server's log.
+  --report <file>         Also write what was taken to this file, as JSON.
 
 --chyrp and --page are other names for --version and --only.
 `;
@@ -58,6 +63,7 @@ function options() {
             date: { type: 'string' },
             serve: { type: 'boolean' },
             keep: { type: 'boolean' },
+            report: { type: 'string' },
             help: { type: 'boolean', short: 'h' },
         },
     });
@@ -82,6 +88,7 @@ function options() {
         repo: values.repo || process.env.CHYRP_REPO || DEFAULT_REPO,
         serve: Boolean(values.serve),
         keep: Boolean(values.keep),
+        report: values.report,
     };
 }
 
@@ -148,6 +155,20 @@ function manifest() {
 
 function wanted(entry, only) {
     return !only.length || only.some((what) => what == entry.page || what == entry.page.split('/')[0] || what == entry.id);
+}
+
+/*
+ * Points the browser at the fonts in tools/shots/fonts/ (see fonts.sh), on
+ * Linux, where Chromium finds its fonts through fontconfig.
+ */
+function fonts() {
+    if (process.env.FONTCONFIG_FILE) return;
+    if (process.platform == 'linux' && existsSync(`${root}/tools/shots/fonts`)) {
+        process.env.FONTCONFIG_FILE = `${root}/tools/shots/fonts.conf`;
+        return;
+    }
+    console.log('The pictures in images/ are taken on Linux with the fonts from tools/shots/fonts.sh. ' +
+                'Without them, every picture comes out a little different.');
 }
 
 /* A grey stand-in for Gravatar's "mystery person", so comments look the same offline. */
@@ -217,6 +238,7 @@ async function main() {
     const entries = manifest().filter((entry) => wanted(entry, opts.only));
     if (!entries.length && !opts.serve) throw new Error(`Nothing in shots.yaml matches ${opts.only.join(', ')}.`);
 
+    fonts();
     const temp = mkdtempSync(join(tmpdir(), 'chyrp-shots-'));
     const siteDir = join(temp, 'site');
     let stop = () => {};
@@ -329,6 +351,7 @@ async function main() {
     console.log(`\n${results.new.length} new, ${results.changed.length} changed, ${results.same.length} unchanged, ` +
                 `${results.failed.length} failed, in ${seconds} s.`);
     for (const failure of results.failed) console.log(`  FAILED  ${failure}`);
+    if (opts.report) writeFileSync(opts.report, JSON.stringify({ version: opts.version, ...results }, null, 2) + '\n');
     return results.failed.length ? 1 : 0;
 }
 

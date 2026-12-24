@@ -1,0 +1,48 @@
+# What npm run shots needs on the runner, pinned so that two runs take the same
+# pixels: PHP, Node, the Chromium that the locked Playwright brings, and the
+# fonts from tools/shots/fonts.sh.
+
+name: Set up the screenshots
+description: PHP, Node, Chromium and the fonts for npm run shots
+
+inputs:
+  php-version:
+    description: PHP's version
+    default: "8.4"
+  node-version:
+    description: Node's version
+    default: "24.24.0"
+
+runs:
+  using: composite
+  steps:
+    - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      with:
+        php-version: ${{ inputs.php-version }}
+        # The database drivers a host usually has, so the installer offers what it offers there.
+        extensions: gd, mbstring, pdo_sqlite, pdo_mysql, pdo_pgsql
+        coverage: none
+
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+
+    - name: Install Node packages and Chromium
+      shell: bash
+      run: |
+        npm ci --ignore-scripts
+        npx playwright install --with-deps chromium
+
+    - name: Install the fonts
+      shell: bash
+      run: tools/shots/fonts.sh
+
+    - name: Show the machine
+      shell: bash
+      run: |
+        grep -m1 'model name' /proc/cpuinfo
+        . /etc/os-release && echo "$PRETTY_NAME"
+        php --version | head -1
+        node --version
+        npx playwright --version
