@@ -42,7 +42,8 @@ runs:
       shell: bash
       run: |
         grep -m1 'model name' /proc/cpuinfo
-        . /etc/os-release && echo "$PRETTY_NAME"
+        . /etc/os-release && echo "$PRETTY_NAME, kernel $(uname -r)"
+        df -hT /dev/shm | tail -1
         php --version | head -1
         node --version
         npx playwright --version

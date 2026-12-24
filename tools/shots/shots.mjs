@@ -239,7 +239,11 @@ async function main() {
     if (!entries.length && !opts.serve) throw new Error(`Nothing in shots.yaml matches ${opts.only.join(', ')}.`);
 
     fonts();
-    const temp = mkdtempSync(join(tmpdir(), 'chyrp-shots-'));
+    // Chyrp lists modules, feathers, themes and uploads in the order the folder gives them. On
+    // ext4 that order depends on the disk, so it differs from one runner to the next; in memory
+    // (tmpfs) it follows the order the files were written in.
+    const base = process.platform == 'linux' && existsSync('/dev/shm') ? '/dev/shm' : tmpdir();
+    const temp = mkdtempSync(join(base, 'chyrp-shots-'));
     const siteDir = join(temp, 'site');
     let stop = () => {};
     let browser;
