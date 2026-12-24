@@ -22,7 +22,11 @@ dpkg-query -W $packages
 command rm -rf "$fonts"
 mkdir -p "$fonts"
 dpkg -L $packages \
-    | grep -E '/(Roboto[^/]*\.ttf|P052-[^/]*\.otf|Liberation[^/]*\.ttf|DejaVu[^/]*\.ttf|NotoColorEmoji\.ttf)$' \
+    | grep -E '/(Roboto[^/]*\.ttf|P052-[^/]*\.otf|LiberationMono-[^/]*\.ttf|DejaVu[^/]*\.ttf|NotoColorEmoji\.ttf)$' \
     | while read -r file; do command cp "$file" "$fonts/"; done
 
-FONTCONFIG_FILE="$here/fonts.conf" fc-list : family style | sort
+export FONTCONFIG_FILE="$here/fonts.conf"
+fc-list : family style | sort
+for family in system-ui sans Arial serif Palatino monospace Consolas; do
+    printf '%s: ' "$family"; fc-match "$family"
+done
