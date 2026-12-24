@@ -5,7 +5,7 @@
 
 import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:net';
-import { existsSync, mkdirSync, openSync, readdirSync, renameSync, rmdirSync } from 'node:fs';
+import { existsSync, mkdirSync, openSync, opendirSync, readdirSync, renameSync, rmdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const here = new URL('.', import.meta.url).pathname;
@@ -114,7 +114,15 @@ export function configure(root, settings) {
  * reverse; if the folder still doesn't list them by name, they go in forwards.
  */
 export function alphabetize(root, dirs) {
-    const sorted = (names) => names.join('/') == [...names].sort().join('/');
+    // readdirSync() sorts the names; opendirSync() gives them in the folder's own order.
+    const listed = (dir) => {
+        const handle = opendirSync(dir);
+        const names = [];
+        for (let entry; (entry = handle.readSync()); ) names.push(entry.name);
+        handle.closeSync();
+        return names;
+    };
+    const sorted = (dir) => { const names = listed(dir); return names.join('/') == [...names].sort().join('/'); };
     const rewrite = (dir, names) => {
         const fresh = `${dir}.sorting`;
         mkdirSync(fresh);
@@ -124,9 +132,9 @@ export function alphabetize(root, dirs) {
     };
     for (const dir of dirs.map((dir) => join(root, dir)).filter((dir) => existsSync(dir))) {
         const names = readdirSync(dir).sort();
-        if (sorted(readdirSync(dir))) continue;
+        if (sorted(dir)) continue;
         rewrite(dir, [...names].reverse());
-        if (!sorted(readdirSync(dir))) rewrite(dir, names);
-        if (!sorted(readdirSync(dir))) console.log(`Couldn't list ${dir} by name; its pictures may change from run to run.`);
+        if (!sorted(dir)) rewrite(dir, names);
+        if (!sorted(dir)) console.log(`Couldn't list ${dir} by name; its pictures may change from run to run.`);
     }
 }
