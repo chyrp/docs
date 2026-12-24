@@ -1,18 +1,27 @@
-# Finds the docs' screenshots that a new Chyrp release changes, and opens an
-# issue that lists them. It commits no pictures.
+# Takes the docs' screenshots on GitHub's Linux runner. The pictures in images/
+# all come from here, with the fonts from tools/shots/fonts.sh, so a picture is
+# written only when Chyrp's screen really changed.
 #
-# It takes every picture twice on the same runner: first for the release in
-# chyrp-version, then for the new one. npm run shots writes only the pictures
-# whose pixels changed, so the second run leaves exactly those that the new
-# release changed, without the differences between Linux's fonts and the ones
-# the pictures in images/ were taken with. Retake those with npm run shots on
-# the machine the others came from, and look at each.
+# After a Chyrp release, Chyrp's tools/publish.sh sends a "chyrp-release"
+# repository dispatch. This takes every picture for the new release, writes
+# those that look different, sets chyrp-version, commits on branch chyrp-X.Y.Z
+# and opens the pull request "Pages for Chyrp X.Y.Z", which lists the pages
+# whose screens changed. A second run for the same release adds to it.
 #
-# Chyrp's tools/publish.sh starts it with a "chyrp-release" repository dispatch
-# once a release is on Chyrp's main, for the repositories in its chyrp.notify
-# list. It can also be run by hand from the Actions tab, for a release or a
-# commit. On a pull request that changes the tool or shots.yaml, it takes the
-# pictures for chyrp-version and keeps them as an artifact to look at.
+# By hand, from the Actions tab:
+#   - on main: the same for any release (empty: the one in chyrp-version);
+#     "Retake every picture" writes all of them, even those that look the same.
+#   - on another branch: takes the pictures for its chyrp-version, or for the
+#     release given, and commits them on that branch. For a new entry in
+#     shots.yaml, for example.
+#   - for a Chyrp commit instead of a release: keeps the pictures as an
+#     artifact and commits nothing.
+#
+# Commits pushed by this workflow start no other workflow, so it starts the
+# checks (check.yml) on the branch itself.
+#
+# On a pull request that changes the tool or shots.yaml, it takes the pictures
+# for chyrp-version and keeps those that look different as an artifact.
 
 name: Shots
 
@@ -22,163 +31,212 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Chyrp release (v2.19.0) or commit; empty for the latest release"
+        description: "Chyrp release (v2.20.0) or commit; empty for the one in chyrp-version"
         required: false
+      all:
+        description: "Retake every picture"
+        type: boolean
+        default: false
   pull_request:
     paths:
       - tools/shots/**
       - shots.yaml
       - package.json
       - package-lock.json
+      - .github/actions/shots-setup/**
       - .github/workflows/shots.yml
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: shots-${{ github.ref }}
-  cancel-in-progress: true
-
-env:
-  PHP_VERSION: "8.4"
-  NODE_VERSION: "24"
-  UPSTREAM: chyrp/chyrp
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  shots:
+  preview:
     name: Take the screenshots
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Pick the Chyrp version
+      - uses: ./.github/actions/shots-setup
+
+      - name: Take the screenshots for chyrp-version
+        run: npm run shots
+
+      - name: Collect those that look different
+        id: changed
+        if: always()
+        run: |
+          git add --all images
+          git diff --cached --name-status --no-renames -- images > "$RUNNER_TEMP/changed.txt"
+          mkdir -p "$RUNNER_TEMP/changed"
+          while read -r status file; do
+            [ "$status" = D ] && continue
+            mkdir -p "$RUNNER_TEMP/changed/$(dirname "$file")"
+            cp "$file" "$RUNNER_TEMP/changed/$file"
+          done < "$RUNNER_TEMP/changed.txt"
+          count=$(wc -l < "$RUNNER_TEMP/changed.txt" | tr -d ' ')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Pictures that look different: $count"
+            echo
+            sed -E 's/^A\t/- new: `/; s/^M\t/- changed: `/; s/^D\t/- removed: `/; s/$/`/' "$RUNNER_TEMP/changed.txt"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep them
+        if: always() && steps.changed.outputs.count > 0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shots
+          path: ${{ runner.temp }}/changed/
+
+  release:
+    name: Take the screenshots and commit them
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Pick the Chyrp version and the branch
         id: version
         env:
-          GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           INPUT: ${{ github.event.inputs.version }}
           TAG: ${{ github.event.client_payload.tag }}
         run: |
-          case "$EVENT" in
-            pull_request) wanted="v$(cat chyrp-version)" ;;
-            repository_dispatch) wanted="$TAG" ;;
-            *) wanted="$INPUT" ;;
-          esac
-          [ -n "$wanted" ] || wanted="$(gh api "repos/$UPSTREAM/releases/latest" --jq .tag_name)"
+          if [ "$EVENT" = repository_dispatch ]; then wanted="$TAG"; else wanted="$INPUT"; fi
+          [ -n "$wanted" ] || wanted="$(cat chyrp-version)"
           [[ "$wanted" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && wanted="v$wanted"
 
+          release=
           if [[ "$wanted" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            release=true
-          elif [[ "$wanted" =~ ^[0-9a-f]{7,40}$ ]]; then
-            release=false
-          else
+            release="${wanted#v}"
+          elif [[ ! "$wanted" =~ ^[0-9a-f]{7,40}$ ]]; then
             echo "::error::Unexpected Chyrp version: $wanted"
             exit 1
           fi
-          echo "wanted=$wanted" >> "$GITHUB_OUTPUT"
-          echo "release=$release" >> "$GITHUB_OUTPUT"
-          echo "baseline=v$(cat chyrp-version)" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" != refs/heads/* ]]; then
+            echo "::error::Run this on a branch."
+            exit 1
+          fi
 
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-          # The database drivers a host usually has, so the installer offers what it offers there.
-          extensions: gd, mbstring, pdo_sqlite, pdo_mysql, pdo_pgsql
-          coverage: none
+          # From main, a release gets its own branch and pull request; another branch gets the pictures itself.
+          branch="$GITHUB_REF_NAME"
+          pull=false
+          if [ -n "$release" ] && [ "$branch" = main ]; then
+            branch="chyrp-$release"
+            pull=true
+          fi
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+          {
+            echo "wanted=$wanted"
+            echo "release=$release"
+            echo "branch=$branch"
+            echo "pull=$pull"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Install
+      - name: Check out the branch
+        id: branch
+        if: steps.version.outputs.release != ''
+        env:
+          BRANCH: ${{ steps.version.outputs.branch }}
+          PULL: ${{ steps.version.outputs.pull }}
         run: |
-          npm ci --ignore-scripts
-          npx playwright install --with-deps chromium
+          if [ "$PULL" = true ]; then
+            number=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty' </dev/null)
+            echo "number=$number" >> "$GITHUB_OUTPUT"
+            # An open pull request is added to; otherwise the branch starts again from main.
+            if [ -n "$number" ]; then
+              git checkout -B "$BRANCH" "origin/$BRANCH"
+            else
+              git checkout -B "$BRANCH"
+            fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Take the screenshots for chyrp-version
-        if: github.event_name == 'pull_request'
+      - uses: ./.github/actions/shots-setup
+
+      - name: Take the screenshots
+        id: shots
         env:
           WANTED: ${{ steps.version.outputs.wanted }}
-        run: npm run shots -- --version "$WANTED"
+          ALL: ${{ github.event.inputs.all }}
+        run: |
+          if [ "$ALL" = true ]; then find images -name '*.webp' -delete; fi
+          status=0
+          npm run shots -- --version "$WANTED" --report "$RUNNER_TEMP/report.json" || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
 
-      - name: Keep the pictures
-        if: github.event_name == 'pull_request' && always()
+      - name: Keep the pictures of a commit
+        if: steps.version.outputs.release == ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: shots
+          name: shots-${{ steps.version.outputs.wanted }}
           path: images/
-          if-no-files-found: ignore
 
-      - name: Take the screenshots for both releases
-        id: compare
-        if: github.event_name != 'pull_request'
+      - name: Commit and push
+        id: push
+        if: steps.version.outputs.release != ''
         env:
-          WANTED: ${{ steps.version.outputs.wanted }}
-          BASELINE: ${{ steps.version.outputs.baseline }}
+          RELEASE: ${{ steps.version.outputs.release }}
+          BRANCH: ${{ steps.version.outputs.branch }}
+          NUMBER: ${{ steps.branch.outputs.number }}
+          PULL: ${{ steps.version.outputs.pull }}
         run: |
-          if [ "$WANTED" = "$BASELINE" ]; then
-            echo "::notice::The docs are for Chyrp $WANTED already."
+          echo "$RELEASE" > chyrp-version
+          git add --all images chyrp-version
+          if git diff --cached --quiet; then
+            echo "::notice::Nothing looks different in Chyrp $RELEASE."
             exit 0
           fi
+          git commit --quiet --message "Pictures for Chyrp $RELEASE"
+          if [ "$PULL" = true ] && [ -z "$NUMBER" ]; then
+            git push --force origin "HEAD:refs/heads/$BRANCH"
+          else
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
 
-          # The pictures of the release the docs are for, as this runner renders them.
-          npm run shots -- --version "$BASELINE"
-          git add --all images
-
-          # Against those, the new release writes only what it changed.
-          npm run shots -- --version "$WANTED"
-          {
-            git diff --name-only -- images
-            git ls-files --others --exclude-standard -- images
-          } | sort -u > "$RUNNER_TEMP/changed.txt"
-
-          mkdir -p "$RUNNER_TEMP/changed"
-          while read -r file; do
-            mkdir -p "$RUNNER_TEMP/changed/$(dirname "$file")"
-            cp "$file" "$RUNNER_TEMP/changed/$file"
-          done < "$RUNNER_TEMP/changed.txt"
-          echo "count=$(wc -l < "$RUNNER_TEMP/changed.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
-
-      - name: Keep the changed pictures
-        id: artifact
-        if: steps.compare.outputs.count > 0
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: changed-${{ steps.version.outputs.wanted }}
-          path: ${{ runner.temp }}/changed/
-
-      - name: Open an issue
-        if: steps.compare.outputs.count > 0
+      - name: Open or update the pull request
+        if: steps.version.outputs.pull == 'true' && steps.push.outputs.pushed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-          WANTED: ${{ steps.version.outputs.wanted }}
-          BASELINE: ${{ steps.version.outputs.baseline }}
-          ARTIFACT: ${{ steps.artifact.outputs.artifact-url }}
+          RELEASE: ${{ steps.version.outputs.release }}
+          BRANCH: ${{ steps.version.outputs.branch }}
+          NUMBER: ${{ steps.branch.outputs.number }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          title="Screenshots that Chyrp $WANTED changed"
-          ids=$(sed -E 's#^images/##; s#(\.phone)?(\.dark)?\.webp$##' "$RUNNER_TEMP/changed.txt" | sort -u)
-          only=$(for id in $ids; do printf ' --only %s' "$(basename "$id")"; done)
-          body=$(
-            echo "Compared with Chyrp $BASELINE, these pictures look different in $WANTED, both taken on the same runner by [this run]($RUN):"
-            echo
-            sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/changed.txt"
-            echo
-            echo "The runner's pictures are in [this artifact]($ARTIFACT). To retake them:"
-            echo
-            echo '```sh'
-            echo "npm run shots -- --version $WANTED$only"
-            echo '```'
-            echo
-            echo "Look at each, and fix the text of the pages whose screens changed."
-          )
-
-          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
-          if [ -n "$number" ]; then
-            gh issue comment "$number" --body "$body"
+          node tools/shots/pull-request.mjs "$RELEASE" --branch "$BRANCH" --report "$RUNNER_TEMP/report.json" --run "$RUN" > "$RUNNER_TEMP/body.md"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$NUMBER" ]; then
+            gh pr edit "$NUMBER" --body-file "$RUNNER_TEMP/body.md" </dev/null
           else
-            gh issue create --title "$title" --body "$body"
+            gh pr create --base main --head "$BRANCH" --title "Pages for Chyrp $RELEASE" --body-file "$RUNNER_TEMP/body.md" </dev/null
           fi
+
+      - name: Run the checks on the branch
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          BRANCH: ${{ steps.version.outputs.branch }}
+        run: gh workflow run check.yml --ref "$BRANCH" </dev/null
+
+      - name: Fail if a picture failed
+        if: steps.shots.outputs.status != '0'
+        run: |
+          echo "::error::Some pictures failed; the log of \"Take the screenshots\" lists them."
+          exit 1

@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The shots workflow starts it on the branches it pushes to: its pushes start no workflow.
+  workflow_dispatch:
 
 permissions:
   contents: read
