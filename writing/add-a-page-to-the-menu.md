@@ -18,10 +18,9 @@ This page takes an opening-hours page from start to finish.
 2. Type the **Title**: `Opening hours`. It's also the page's name in the menu, so keep it short.
 3. Write the page in **Body**.
 4. Click **More Options ↓**.
-5. Check that **Show in pages list?** is ticked.
-6. Tick **Allow everyone to view?**. Without it, visitors don't see the page in the menu, and can't open it.
-7. To show it under another page in the menu, choose that page under **Parent**.
-8. Click **Publish**.
+5. Check that **Show in pages list?** and **Allow everyone to view?** are ticked. Without **Allow everyone to view?**, visitors don't see the page in the menu, and can't open it.
+6. To show it under another page in the menu, choose that page under **Parent**.
+7. Click **Publish**.
 
 For every field of the form, see [Write a page](write-a-page.md).
 

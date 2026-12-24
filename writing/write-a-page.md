@@ -1,7 +1,7 @@
 ---
 title: Write a page
 description: Create static pages such as About or Contact in Chyrp, nest a page under another, and choose who can read it.
-checked: 2.19.0
+checked: 2.20.0
 ---
 
 # Write a page
@@ -13,14 +13,9 @@ Pages hold what doesn't belong in the stream of posts: About, opening hours, a l
 1. Click **Write**, then the **Page** tab at the end of the row. On your site, **Add Page** in the admin bar opens the same form.
 2. Type a **Title**.
 3. Write the page in **Body**. The editor's toolbar works as for posts; see [Format your text](format-your-text.md).
-4. Click **More Options ↓**.
-5. Tick **Allow everyone to view?** (1).
-6. Click **Publish**.
+4. Click **Publish**.
 
-Chyrp opens the new page with "Page created!".
-
-> [!NOTE]
-> In 2.19.0, **Allow everyone to view?** starts unticked, so a page published without step 5 shows visitors "Access Denied" ([#738](https://github.com/chyrp/chyrp/issues/738)).
+Chyrp opens the new page with "Page created!". A new page is public: under **More Options ↓**, **Allow everyone to view?** (1) is ticked.
 
 ![The Page form with More Options open: Show in pages list?, Allow everyone to view? (1), Slug and Parent.](../images/writing/write-a-page/write-page-form.webp)
 
@@ -29,7 +24,7 @@ Chyrp opens the new page with "Page created!".
 | Field | What it does | Default |
 | --- | --- | --- |
 | **Show in pages list?** | Lists the page in your theme's pages list, which is the menu in Stardust+. Untick it for a page you link to yourself, such as a thank-you page. | Ticked |
-| **Allow everyone to view?** | Lets everyone who may view the site read the page. Unticked, only groups with **View Pages** can, which on a new site is the Admin group alone. | Unticked in 2.19.0 |
+| **Allow everyone to view?** | Lets everyone who may view the site read the page. Unticked, only groups with **View Pages** can, which on a new site is the Admin group alone. | Ticked |
 | **Slug** | The last part of the page's address. | Made from the title |
 | **Parent** | Another page this one belongs under. **----------** means none. | None |
 

@@ -32,7 +32,7 @@ If the post's status is one you can't see on the site, Chyrp takes you back to a
 
 | Button | What it does |
 | --- | --- |
-| **Preview →** | Shows a preview above the form. In 2.19.0 it shows the HTML source instead ([#739](https://github.com/chyrp/chyrp/issues/739)): to see the post as readers will, click **Save**, and Chyrp opens the draft on your site. |
+| **Preview →** | Shows the formatted post above the form, without saving it. |
 | **Save** (4) | Saves the post as a draft. Only you and the groups that may view drafts see it. See [Drafts, scheduled and private posts](drafts-and-private-posts.md). |
 | **Publish** | Saves the post with the status chosen under **More Options**: **Public** unless you change it. |
 

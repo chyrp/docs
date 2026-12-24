@@ -5,7 +5,7 @@
 
 import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:net';
-import { mkdirSync, openSync } from 'node:fs';
+import { existsSync, mkdirSync, openSync, opendirSync, readdirSync, renameSync, rmdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const here = new URL('.', import.meta.url).pathname;
@@ -104,4 +104,37 @@ export function seed(root, address, date) {
 export function configure(root, settings) {
     const output = run('php', [...php, join(here, 'prepare.php'), 'config', root, JSON.stringify(settings)], { cwd: root });
     return JSON.parse(output);
+}
+
+/*
+ * Until chyrp/chyrp#795: Chyrp lists modules, feathers, themes and uploads in
+ * the order the folder gives them. Writes the entries of each of `dirs` (paths
+ * in the site at `root`) again so that the folder lists them by name, as on a
+ * Mac. In memory (tmpfs) the newest entry comes first, so they go in in
+ * reverse; if the folder still doesn't list them by name, they go in forwards.
+ */
+export function alphabetize(root, dirs) {
+    // readdirSync() sorts the names; opendirSync() gives them in the folder's own order.
+    const listed = (dir) => {
+        const handle = opendirSync(dir);
+        const names = [];
+        for (let entry; (entry = handle.readSync()); ) names.push(entry.name);
+        handle.closeSync();
+        return names;
+    };
+    const sorted = (dir) => { const names = listed(dir); return names.join('/') == [...names].sort().join('/'); };
+    const rewrite = (dir, names) => {
+        const fresh = `${dir}.sorting`;
+        mkdirSync(fresh);
+        for (const name of names) renameSync(join(dir, name), join(fresh, name));
+        rmdirSync(dir);
+        renameSync(fresh, dir);
+    };
+    for (const dir of dirs.map((dir) => join(root, dir)).filter((dir) => existsSync(dir))) {
+        const names = readdirSync(dir).sort();
+        if (sorted(dir)) continue;
+        rewrite(dir, [...names].reverse());
+        if (!sorted(dir)) rewrite(dir, names);
+        if (!sorted(dir)) console.log(`Couldn't list ${dir} by name; its pictures may change from run to run.`);
+    }
 }

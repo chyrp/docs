@@ -4,7 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
-  # The shots workflow starts it on the branches it pushes to: its pushes start no workflow.
+  # The shots workflow starts it on the branches it pushes to: its pushes start no
+  # workflow, and its pull requests' runs wait for a maintainer's approval. A run
+  # started this way reports its result as a commit status, which the pull request shows.
   workflow_dispatch:
 
 permissions:
@@ -19,7 +21,19 @@ jobs:
     name: Links, pictures, front matter and style
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      statuses: write
     steps:
+      - name: Report the check as started
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=pending -f target_url="$RUN"
+          -f context="Links, pictures, front matter and style" -f description="Running" --silent
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -34,3 +48,14 @@ jobs:
 
       - name: Check
         run: npm run check
+
+      - name: Report the result
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$RESULT" = success ]; then state=success; else state=failure; fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state="$state" -f target_url="$RUN" \
+            -f context="Links, pictures, front matter and style" -f description="$RESULT" --silent

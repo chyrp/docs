@@ -24,7 +24,7 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 import YAML from 'yaml';
 import { capture, filename, open, WIDTHS } from './capture.mjs';
-import { checkout, configure, freePort, PASSWORD, seed, serve } from './site.mjs';
+import { alphabetize, checkout, configure, freePort, PASSWORD, seed, serve } from './site.mjs';
 
 const root = new URL('../..', import.meta.url).pathname.replace(/\/$/, '');
 const DEFAULT_VERSION = 'v2.19.0';
@@ -239,7 +239,11 @@ async function main() {
     if (!entries.length && !opts.serve) throw new Error(`Nothing in shots.yaml matches ${opts.only.join(', ')}.`);
 
     fonts();
-    const temp = mkdtempSync(join(tmpdir(), 'chyrp-shots-'));
+    // Chyrp lists modules, feathers, themes and uploads in the order the folder gives them. On
+    // ext4 that order depends on the disk, so it differs from one runner to the next; in memory
+    // (tmpfs) it follows the order the files were written in.
+    const base = process.platform == 'linux' && existsSync('/dev/shm') ? '/dev/shm' : tmpdir();
+    const temp = mkdtempSync(join(base, 'chyrp-shots-'));
     const siteDir = join(temp, 'site');
     let stop = () => {};
     let browser;
@@ -268,6 +272,7 @@ async function main() {
 
     try {
         const commit = checkout(opts.repo, opts.version, siteDir);
+        alphabetize(siteDir, ['modules', 'feathers', 'themes']);
         console.log(`Chyrp ${opts.version} (${commit.slice(0, 12)}) in ${siteDir}`);
 
         const port = await freePort();
@@ -325,6 +330,7 @@ async function main() {
 
         // With --serve the site keeps its local address, so that an ordinary browser can follow its links.
         console.log(seed(siteDir, opts.serve ? url : ADDRESS, opts.date));
+        alphabetize(siteDir, ['uploads']);
         if (opts.serve) {
             console.log(`\nThe site runs at ${url}. Log in as admin or mara with the password "${PASSWORD}". Ctrl-C stops it.`);
             await new Promise(() => {});
