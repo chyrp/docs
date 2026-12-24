@@ -24,7 +24,7 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 import YAML from 'yaml';
 import { capture, filename, open, WIDTHS } from './capture.mjs';
-import { checkout, configure, freePort, PASSWORD, seed, serve } from './site.mjs';
+import { alphabetize, checkout, configure, freePort, PASSWORD, seed, serve } from './site.mjs';
 
 const root = new URL('../..', import.meta.url).pathname.replace(/\/$/, '');
 const DEFAULT_VERSION = 'v2.19.0';
@@ -272,6 +272,7 @@ async function main() {
 
     try {
         const commit = checkout(opts.repo, opts.version, siteDir);
+        alphabetize(siteDir, ['modules', 'feathers', 'themes']);
         console.log(`Chyrp ${opts.version} (${commit.slice(0, 12)}) in ${siteDir}`);
 
         const port = await freePort();
@@ -329,6 +330,7 @@ async function main() {
 
         // With --serve the site keeps its local address, so that an ordinary browser can follow its links.
         console.log(seed(siteDir, opts.serve ? url : ADDRESS, opts.date));
+        alphabetize(siteDir, ['uploads']);
         if (opts.serve) {
             console.log(`\nThe site runs at ${url}. Log in as admin or mara with the password "${PASSWORD}". Ctrl-C stops it.`);
             await new Promise(() => {});
