@@ -45,6 +45,6 @@ Look things up in the reference as you go:
 
 ## Learn from Chyrp's own
 
-Chyrp's 18 modules and eight feathers are built the same way yours will be. The tables on [Modules](modules.md#modules-that-come-with-chyrp) and [Feathers](feathers.md#feathers-that-come-with-chyrp) say which one shows what.
+Chyrp's 17 modules and eight feathers are built the same way yours will be. The tables on [Modules](modules.md#modules-that-come-with-chyrp) and [Feathers](feathers.md#feathers-that-come-with-chyrp) say which one shows what.
 
 Next: [Triggers](triggers.md)

@@ -25,7 +25,7 @@ On every request, Chyrp loads the enabled modules in the order they were enabled
 
 ## Modules that come with Chyrp
 
-Chyrp 2.19.0 comes with 18 modules. None of them is enabled on a new site. Their code is in [modules/](https://github.com/chyrp/chyrp/tree/v2.19.0/modules) and shows most of what a module can do.
+Chyrp 2.21.0 comes with 17 modules. None of them is enabled on a new site. Their code is in [modules/](https://github.com/chyrp/chyrp/tree/v2.21.0/modules) and shows most of what a module can do.
 
 | Module | Folder | What it does | Worth reading for |
 | --- | --- | --- | --- |
@@ -46,7 +46,6 @@ Chyrp 2.19.0 comes with 18 modules. None of them is enabled on a new site. Their
 | Tagginator | `tags` | Adds tags to posts. | Post attributes, a route, admin pages |
 | Textilize | `textilize` | Lets you write posts, pages and comments in Textile. | A text filter |
 | Theme Editor | `theme_editor` | Edits your theme's files in the admin area. | An admin page with its own script |
-| Wordpress Post Types Importer | `wordpresstypeimport` | Imports WordPress links, quotes, videos and images with the matching feather. | Responding to the importer's triggers |
 
 Textilize lists Markdown and SmartyPants under `conflicts` in its `info.yaml`, and they list it, so the Modules page joins them with a red line.
 
