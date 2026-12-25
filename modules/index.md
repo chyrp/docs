@@ -31,7 +31,6 @@ The names are as they appear on **Extend → Modules**.
 | SmartyPants | Turns straight quotes, dashes and three dots into typographic ones | Nothing to set |
 | Submission | Lets visitors send you a text post at `/submit/`, which waits as a draft | **Manage → Groups**: the **Submit Articles** permission |
 | Textilize | Lets you write in Textile instead of Markdown | Nothing to set |
-| Wordpress Post Types Importer | Imports WordPress links, quotes, videos and images with the matching feather | **Manage → Import** |
 
 ## Turn a module on
 

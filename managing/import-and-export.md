@@ -53,7 +53,7 @@ Import groups and users before posts, in one go as above, so the posts find thei
 
 Chyrp says "WordPress content successfully imported!".
 
-- Posts become text posts. With the **Wordpress Post Types Importer** module on, posts with WordPress's Link, Quote, Video and Image formats become posts of the matching feather, if it's turned on. An Image post becomes a photo post only when its picture is copied; see [Pictures from the old site](#pictures-from-the-old-site).
+- Posts with WordPress's Link, Quote, Video and Image formats become link, quote, video and photo posts, if that feather is turned on. A link post needs a link to a web address, a video post an address the Video feather can play, and an Image post a picture that the import copied; see [Pictures from the old site](#pictures-from-the-old-site). Every other post becomes a text post.
 - Published posts become **Public**, private and password-protected ones **Private**, and every other kind, such as drafts, **Draft**. Sticky posts are pinned.
 - WordPress pages become Chyrp pages, without **Show in pages list?**. Tick it for those you want in the menu; see [Add a page to the menu](../writing/add-a-page-to-the-menu.md).
 - Categories, tags and comments come along with their modules on. The category "Uncategorized" is left out.
