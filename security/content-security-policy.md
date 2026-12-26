@@ -2,7 +2,7 @@
 title: A Content Security Policy for Chyrp
 description: Send a Content-Security-Policy that only allows your site's own scripts, and what the reCAPTCHA module and the bookmarklet need.
 since: 2.22
-checked: 2.22.0
+checked: 2.23.0
 ---
 
 # A Content Security Policy for Chyrp
