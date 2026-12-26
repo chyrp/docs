@@ -373,6 +373,10 @@ sections:
         path: security/keep-your-site-safe.md
         release: R1
         publish: true
+      - title: A Content Security Policy for Chyrp
+        path: security/content-security-policy.md
+        release: later
+        publish: false
       - title: Report a security problem
         path: security/report.md
         release: R1
