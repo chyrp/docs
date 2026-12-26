@@ -1,7 +1,7 @@
 ---
 title: Moderate comments
 description: Approve, deny, edit and delete comments on a Chyrp site, catch spam with Akismet, and close comments on a single post.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Moderate comments
@@ -12,7 +12,7 @@ Comments come with the Comment System module. On a new site, every comment waits
 
 1. Go to **Extend → Modules**.
 2. Click **Enable** next to **Comment System**.
-3. Go to **Manage → Groups** and click **edit** next to **Guest**.
+3. Go to **Manage → Users → Groups** and click **edit** next to **Guest**.
 4. Tick **Add Comments**, and click **Update**.
 5. Do the same for **Member** and any other group that may comment.
 
@@ -30,7 +30,7 @@ Comments then show under each post on your site, with a form to add one.
 | Anyone else | **Default Comment Status** under **Settings → Comments**: **Denied** on a new site, which means held back until you approve it. |
 | Anyone, with an Akismet key set and Akismet calling it spam | **Spam** |
 
-Commenters see their own waiting comment; nobody else does. Chyrp doesn't send you an e-mail about new comments, so look at **Manage → Comments** now and then. The number on its tab counts every comment that isn't spam.
+Commenters see their own waiting comment; nobody else does. Chyrp doesn't send you an e-mail about new comments, so look at **Manage → Comments** now and then. The number in brackets on its tab counts every comment that isn't spam, and the number in a circle beside it the spam that is waiting.
 
 ## Approve, deny and delete
 
@@ -38,7 +38,7 @@ Click **Manage**, then **Comments**.
 
 ![Manage → Comments after searching for “boat”: a waiting comment with the status Denied is ticked, and the With selected buttons are below the list.](../images/managing/comments/manage-comments.webp)
 
-Each comment has two rows: the post, author, date and **Status** on top, the beginning of the text below.
+Each comment has two rows: the post, author, date and **Status** on top, the beginning of the text below. The newest comment comes first; click **Post**, **Author**, **Added** or **Status** to sort by that column, and again to reverse it.
 
 1. Tick the box next to each comment you want to act on. The box in the heading ticks them all.
 2. Under **With selected:**, click one:
@@ -49,7 +49,7 @@ Each comment has two rows: the post, author, date and **Status** on top, the beg
 
 Chyrp confirms, for example "Selected comments approved." When a comment is approved, readers who asked to hear about replies on that post get an e-mail.
 
-To find comments, type words from their text under **Search…**.
+To find comments, type words from their text into the search box and press <kbd>Enter</kbd>. What the list is narrowed to shows under it as **Showing only:**; click **×** or **Clear all** to see every comment again. Clicking into the box suggests filters, and the **?** next to it lists them.
 
 ## Edit a comment
 
@@ -73,13 +73,13 @@ On your site, each comment you may change has **Edit** and **Delete** links.
 
 ## Deal with spam
 
-Comments marked as spam leave **Manage → Comments** and go to **Manage → Spam**, whose tab shows how many there are.
+Comments marked as spam leave the list and go to the **Spam** tab at the top of **Manage → Comments**, which shows how many there are.
 
 - To rescue a comment, tick it and click **approve**, or **deny** to keep it hidden.
 - To delete some, tick them and click **delete**.
-- To delete all spam at once, click **Delete All**. In 2.19.0 it deletes them without asking first ([#740](https://github.com/chyrp/chyrp/issues/740)).
+- To delete all spam at once, click **Delete All** above the list, which shows how many there are. In 2.22.0 it deletes them without asking first ([#740](https://github.com/chyrp/chyrp/issues/740)).
 
-![Manage → Spam with one spam comment and the Delete All button.](../images/managing/comments/manage-spam.webp)
+![The Spam tab of Manage → Comments, with one spam comment and the Delete All button.](../images/managing/comments/manage-spam.webp)
 
 ### Let Akismet catch spam
 
@@ -126,7 +126,5 @@ Under **More Options** of the post, set **Comment Status**:
 **A reader's comment doesn't appear.** It's waiting with the status **Denied**, or Akismet filed it under **Spam**. Approve it.
 
 **Every comment goes to Spam.** **Default Comment Status** is set to **Spam**. Set it to **Denied** or **Approved**.
-
-**Search on the Spam page shows ordinary comments.** In 2.19.0, **Search…** on **Manage → Spam** searches the comments that aren't spam ([#740](https://github.com/chyrp/chyrp/issues/740)); look through the spam list itself instead.
 
 Next: [Import and export](import-and-export.md)

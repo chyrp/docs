@@ -1,7 +1,7 @@
 ---
 title: Choose a feather
 description: Pick the feather that fits what you post (text, photo, quote, link, video, audio, chat or file) and turn on the ones you need.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Choose a feather
@@ -53,7 +53,7 @@ For everything on the Extend pages, see [Add features with modules and feathers]
 
 ## Put the feathers in your order
 
-The first tab is the one the **Write** page opens with. To change the order, drag a tab left or right on the **Write** page. The new order is saved at once.
+The first tab is the one the **Write** page opens with. To change the order, drag a tab left or right on the **Write** page. The new order is saved at once. With **Side column** chosen under **Settings → General → Admin Menu**, the feathers are a list in the column beside the **Write** page instead: drag them up or down there.
 
 ## Turn a feather off
 

@@ -120,4 +120,4 @@ UPDATE users SET group_id = (SELECT id FROM groups WHERE name = 'Admin') WHERE l
 
 On MySQL and MariaDB, write the table name as `` `groups` ``, in backticks.
 
-If the Admin group itself lost its permissions, give them back in **Manage → Groups** once you're in. See [Groups and permissions](../people/groups.md).
+If the Admin group itself lost its permissions, give them back in **Manage → Users → Groups** once you're in. See [Groups and permissions](../people/groups.md).

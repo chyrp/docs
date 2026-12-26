@@ -65,7 +65,7 @@ The time is your site's time zone, set under **Settings → General**. When the 
 2. Under **Status**, choose **Private**, **Registered Only**, or a group under **Group**.
 3. Click **Publish**, or **Save** when you edit a post.
 
-Use **Registered Only** for posts that every member may read, and a group for posts meant for a few people. For a group of readers of your own, add a group under **Manage → Groups** and put those users in it; see [Groups and permissions](../people/groups.md).
+Use **Registered Only** for posts that every member may read, and a group for posts meant for a few people. For a group of readers of your own, add a group under **Manage → Users → Groups** and put those users in it; see [Groups and permissions](../people/groups.md).
 
 ## Start every post with another status
 
@@ -77,6 +77,6 @@ Use **Registered Only** for posts that every member may read, and a group for po
 
 **Readers see a "404" for a private post.** They aren't logged in, or their group lacks the permission for that status.
 
-**Someone can't publish, only save.** Their group has **Add Drafts** but not **Add Posts**. Publish their draft for them, or give the group **Add Posts** under **Manage → Groups**.
+**Someone can't publish, only save.** Their group has **Add Drafts** but not **Add Posts**. Publish their draft for them, or give the group **Add Posts** under **Manage → Users → Groups**.
 
 Next: [Add pictures and files](pictures-and-files.md)

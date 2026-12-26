@@ -68,7 +68,7 @@ To let everyone who registers write posts, choose a group that may do that. It i
 
 What visitors who aren't logged in may do. New sites choose **Guest**, which may view the site.
 
-To make your whole site private, take **View Site** away from the Guest group under **Manage → Groups**. Visitors then see "Access Denied" everywhere except the pages to log in, register, activate an account and get a new password. See [Groups and permissions](../people/groups.md).
+To make your whole site private, take **View Site** away from the Guest group under **Manage → Users → Groups**. Visitors then see "Access Denied" everywhere except the pages to log in, register, activate an account and get a new password. See [Groups and permissions](../people/groups.md).
 
 > [!WARNING]
 > Don't choose a group with more permissions, such as Admin, as the "Guest" group: every visitor could then do what that group may do.

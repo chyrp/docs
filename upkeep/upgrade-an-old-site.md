@@ -60,7 +60,7 @@ The upgrader's list is long for an old site: it converts the configuration, the 
 
 1. Log in with your old username and password.
 2. Under **Settings → General**, check **Chyrp URL** and **What time is it?**, and save.
-3. Under **Manage → Groups**, check what each group may do. The upgrader gives new permissions, such as **View Scheduled Posts** and **View Pages**, only to administrators' groups. See [Groups and permissions](../people/groups.md).
+3. Under **Manage → Users → Groups**, check what each group may do. The upgrader gives new permissions, such as **View Scheduled Posts** and **View Pages**, only to administrators' groups. See [Groups and permissions](../people/groups.md).
 4. Under **Settings → Content**, untick **Enable XML-RPC Support** unless you post to your site from an app. Old sites have it on.
 5. Under **Extend → Modules**, enable the modules you used before, such as comments and tags, and run `upgrade.php` again: their own upgrade tasks convert their data. Then delete `upgrade.php`.
 6. Under **Extend → Themes**, choose your theme. A theme made for an old version may need changes first; Stardust+ works right away.

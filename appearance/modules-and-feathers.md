@@ -1,7 +1,7 @@
 ---
 title: Add features with modules and feathers
 description: Enable and disable Chyrp modules and feathers, keep or delete their data, avoid modules that conflict, and add ones from elsewhere.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Add features with modules and feathers
@@ -23,7 +23,7 @@ Both come with Chyrp and wait under **Extend**. Your group needs **Toggle Extens
 
 Chyrp says "… module enabled." and moves it to **Enabled**. On a wide screen you can also drag a module from one side to the other.
 
-Read the messages that come with it. Comment System, Likes, Categorize and Submission remind you to "update the permission settings for each group": their new permissions go only to the Admin group at first. Tick them for the other groups under **Manage → Groups**, or readers can't comment or like. See [Groups and permissions](../people/groups.md#when-you-enable-a-module).
+Read the messages that come with it. Comment System, Likes, Categorize and Submission remind you to "update the permission settings for each group": their new permissions go only to the Admin group at first. Tick them for the other groups under **Manage → Users → Groups**, or readers can't comment or like. See [Groups and permissions](../people/groups.md#when-you-enable-a-module).
 
 Modules that save uploaded files, such as Attachments, warn you if the uploads folder is missing or can't be written to.
 
@@ -75,7 +75,7 @@ Some modules do the same job in different ways and don't work together:
 - **Markdown** and **Textilize** both turn what you write into HTML, each with its own syntax.
 - **SmartyPants** and **Textilize** both turn straight quotes into curly ones.
 
-Chyrp doesn't stop you from enabling both of a pair. Disable one before you enable the other.
+On **Extend → Modules**, a red line joins the two modules of a pair, as between Textilize and Markdown and SmartyPants in the picture above. Chyrp doesn't stop you from enabling both of a pair. Disable one before you enable the other.
 
 ## Add a module or feather from elsewhere
 
@@ -94,7 +94,7 @@ Before you upgrade Chyrp, disable the modules and feathers that didn't come with
 
 ## What goes wrong
 
-**Readers can't comment after you enabled Comments.** Tick **Add Comments** for the Guest and Member groups under **Manage → Groups**.
+**Readers can't comment after you enabled Comments.** Tick **Add Comments** for the Guest and Member groups under **Manage → Users → Groups**.
 
 **Your site shows an error after you enabled a module.** Disable it again under **Extend → Modules**. If the admin doesn't open either, see [A theme or module broke the site](../troubleshooting/broken-extension.md).
 

@@ -1,7 +1,7 @@
 ---
 title: Manage posts
 description: Find, search, edit and delete Chyrp posts from Manage → Posts or from the site itself, and change many posts at once.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Manage posts
@@ -12,29 +12,32 @@ checked: 2.19.0
 
 Click **Manage**. **Posts** is the first tab.
 
-![Manage → Posts: the search box, Browse by month, and the table of posts with their status, author, tags, category and comments.](../images/managing/posts/manage-posts.webp)
+![Manage → Posts: the search box, the ?, “1–25 of 37” with its arrows and the Write button, and the table of posts with their status, author, tags, category and comments.](../images/managing/posts/manage-posts.webp)
+
+Above the list are the search box, a **?** with help on searching, how many posts the page shows, such as "1–25 of 37", with arrows to the previous and next page, and **Write** for a new post. The same count and arrows are under the list when it has more than one page.
 
 | Column | What it shows |
 | --- | --- |
-| **Title** | The post's title, or its first words if it has none. Click it to open the post on your site. |
+| **Title** | The post's title, or its first words if it has none. Click it to open the post on your site, or its edit page if only the admin can show it to you. |
 | **Posted** | The date of its **Timestamp**. Hold the pointer over it for the time. |
 | **Status** | **Public**, **Draft**, **Private**, **Scheduled**, **Registered Only**, or "Group:" and a group's name. |
 | **Author** | Who wrote it. |
 | **Tags**, **Category**, **Comments** | Shown when the Tagginator, Categorize and Comment System modules are on. The number of comments links to them. |
 | **Controls** | **edit** and **delete**, for each post you may change. |
 
-Pinned posts come first, then the rest by date. A scheduled post with a date ahead of today sits near the top.
+The list starts with the newest post first, pinned or not. A scheduled post with a date ahead of today sits at the top.
+
+Click **Title**, **Posted**, **Status** or **Author** at the top of a column to sort by it, and click again to reverse the order. The arrow next to a header shows which column sorts the list. Sorting keeps your search.
 
 Which posts you see depends on your group. Groups with **Edit Posts** or **Delete Posts**, such as Admin, see every post. Writers who may change only their own posts see only theirs. See [Groups and permissions](../people/groups.md).
 
 ## Find a post
 
-Under **Need more detail?**:
+Type words from the post into the search box and press <kbd>Enter</kbd>, or click the magnifier. Chyrp looks in every field of the posts and in their slugs.
 
-- **Search…**: type words from the post, and click **Search →**. Chyrp looks in every field of the posts and in their slugs.
-- **Browse by month:**: choose a month and click **Show →**. Each month shows how many posts it has.
+When you click into the box, it lists filters you can add, such as **Drafts**, **Written by you**, a writer, a feather or a month; typing narrows the list. What the list is narrowed to shows under the search as **Showing only:**, with an **×** on each part to remove it, and **Clear all**.
 
-The list then says **Search Results** instead of **Last 25 Posts**. Empty the box and click **Search →** to see all posts again.
+If nothing matches, the list says "No posts match." with a link to clear the search.
 
 ### Search with keywords
 
@@ -45,11 +48,11 @@ Type `name:value` to match one property of the posts exactly. Combine several wi
 | `status:draft` | Drafts. Also `status:public`, `status:private`, `status:scheduled`, `status:registered_only`. |
 | `author:mara` | Posts by the user whose login is `mara`. `author:me` finds your own. |
 | `feather:photo` | Posts of one feather: `text`, `photo`, `quote`, `link`, `video`, `audio`, `chat`, `file`. |
-| `year:2026`, `month:12`, `day:24` | Posts from that year, month or day of the month. |
+| `year:2026 month:12` | Posts from that month. `year:`, `month:` and `day:` also work alone, and `day:today` and `day:yesterday` find the posts of that day. |
 | `pinned:1` | Pinned posts. |
 | `title:wren` | Posts with that word in a field, here **Title**. Other fields work too, such as `caption:` or `source:`. |
 
-For example, `author:teo status:draft` lists Teo's drafts, and `feather:photo year:2026` this year's photo posts. The **?** next to **Search…** shows a short help.
+For example, `author:teo status:draft` lists Teo's drafts, and `feather:photo year:2026` this year's photo posts. Put quotes around a value with spaces: `title:"two words"`. The **?** next to the search box lists these keywords.
 
 ## Edit a post
 

@@ -6,7 +6,7 @@ checked: 2.19.0
 
 # Permissions
 
-A permission is something a group may do. Every user is in one group, and visitors who aren't logged in are in the guest group. To change what a group may do, go to **Manage → Groups**, click **edit** next to the group and tick or untick its permissions. [Groups and permissions](../people/groups.md) walks through it.
+A permission is something a group may do. Every user is in one group, and visitors who aren't logged in are in the guest group. To change what a group may do, go to **Manage → Users → Groups**, click **edit** next to the group and tick or untick its permissions. [Groups and permissions](../people/groups.md) walks through it.
 
 The page for editing a group sorts the permissions under the headings below, with columns for viewing, adding, editing and deleting. This page lists them in the same order, with the key that modules and themes check with `can()`.
 

@@ -1,7 +1,7 @@
 ---
 title: Let someone write for your site
 description: Make a Writers group, give a writer or contributor an account, and decide whether their posts go live at once or wait for review.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Let someone write for your site
@@ -12,8 +12,8 @@ This page sets up two kinds of writer: one who publishes on their own, and one w
 
 ## Make a Writers group
 
-1. Go to **Manage → Groups**.
-2. Click **New Group**.
+1. Go to **Manage → Users → Groups**.
+2. Click **New Group** above the list.
 3. Type `Writers` as the **Name**.
 4. Under **Site**, tick **View Site**.
 5. Under **Posts**, tick **View Private Posts**, **View Scheduled Posts**, **Add Posts**, **Edit Own Posts** and **Delete Own Posts**.

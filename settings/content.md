@@ -39,7 +39,7 @@ Fewer posts make each page load faster; photo and video posts in particular add 
 
 What happens when a reader reaches the end of a list:
 
-- **Separate pages:** the list ends with links to the next and previous page, and "Page 1 of 8". Each page has its own address, such as `/page/2` with clean URLs.
+- **Separate pages:** the list ends with links to the next and previous page, and "Page 1 of 8". Each page has its own address, such as `/page/2/` with clean URLs.
 - **Load on click:** following the next-page link adds the next posts below the ones already shown, without leaving the page.
 - **Load on scroll:** the next posts are added on their own when the reader nears the bottom.
 

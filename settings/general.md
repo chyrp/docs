@@ -1,14 +1,14 @@
 ---
 title: General settings
 description: Set your Chyrp site's name, description, URL, contact e-mail address, time zone and language, the cookie notice and the update check.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # General settings
 
 **Settings → General** holds what your whole site is: its name, where it lives, who answers e-mail and what time it is there. You need a group with the **Change Settings** permission to open it; the Admin group has it.
 
-![The General settings page with the site name, addresses, time zone, language and the two checkboxes.](../images/settings/general/general-settings.webp)
+![The General settings page with the site name, addresses, time zone, language, the two checkboxes and Admin Menu.](../images/settings/general/general-settings.webp)
 
 Change any field, then click **Update** at the bottom. Chyrp says "Settings updated." and the change applies to the next page anyone opens.
 
@@ -74,6 +74,15 @@ Chyrp uses a cookie to keep people logged in. Whether your site needs to tell vi
 On by default. Once a day, when someone with **Change Settings** opens the admin, Chyrp asks GitHub for the latest release. If it is newer than yours, the admin shows "Chyrp v… is available, you have v…" with a **Learn More** link to the release notes and how to upgrade.
 
 Chyrp never updates itself. Turn this off on a server that can't reach GitHub, or if you follow releases another way. See [Upgrade Chyrp](../upkeep/upgrade.md).
+
+### Admin Menu {since 2.22}
+
+How the admin lists the pages of each section:
+
+- **Tab row**, the default: Manage's pages are a row of tabs above the page, sorted into Content, People, Modules and Data. Spam is a tab of **Comments** and Groups a tab of **Users**. Write, Settings and Extend keep their own row of tabs.
+- **Side column**: Manage's, Settings' and Extend's pages are listed in a column beside the page, and Write's column lists the feathers and **Page**. Spam and Groups are items of their own. Drag the feathers in Write's column to change their order.
+
+The setting is the same for everyone who uses the admin.
 
 ## What goes wrong
 

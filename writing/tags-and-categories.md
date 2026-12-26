@@ -22,7 +22,7 @@ You need a group with **Toggle Extensions**, as the Admin group has.
 1. Click **Extend**, then **Modules**.
 2. Under **Disabled**, click **Enable** next to **Tagginator**, **Categorize**, or both.
 
-The Write page then has **Tags** and **Category** under **More Options**. Turning them on also gives the Admin group the permissions they bring, such as **Manage Categories**. To let other groups use them, tick those permissions under **Manage → Groups**; see [Groups and permissions](../people/groups.md).
+The Write page then has **Tags** and **Category** under **More Options**. Turning them on also gives the Admin group the permissions they bring, such as **Manage Categories**. To let other groups use them, tick those permissions under **Manage → Users → Groups**; see [Groups and permissions](../people/groups.md).
 
 ## Tag a post
 

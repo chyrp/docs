@@ -1,7 +1,7 @@
 ---
 title: Tags module
 description: Tag Chyrp posts and pages with the Tagginator module, give each tag its own page, and rename, delete or add tags across the site.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Tags module
@@ -40,14 +40,14 @@ Stardust+ shows a post's tags under it, after **Tags:**, and the sidebar lists t
 
 Go to **Manage → Tags**.
 
-![Manage → Tags, with all tags at the top and the posts and their tags below.](../images/modules/tags/tags-manage.webp)
+![Manage → Tags, with All Tags at the top, the rename and delete icons of one tag showing, and Post Tags below with the posts and their tags.](../images/modules/tags/tags-manage.webp)
 
-- **All Tags** shows every tag, larger the more posts it has. Point at a tag to see its edit and delete icons.
-- **Post Tags** lists your posts with their tags. **Search…** finds posts by tag or address.
+- **All Tags** shows every tag in name order, in five sizes, larger the more posts it has, with its number of posts. Click a tag to list its posts under **Post Tags**. Point at a tag to see its rename and delete icons; on a touch screen they are next to it.
+- **Post Tags** lists your posts with their tags, 25 at a time, newest first. Click **Post** or **Posted** to sort by that column. The search box finds posts by their text or address, and `tags:boats` finds the posts tagged `boats`; clicking a tag in the list searches for it.
 
 ### Rename a tag
 
-1. Under **All Tags**, point at the tag and click its edit icon.
+1. Under **All Tags**, point at the tag and click its rename icon, the pencil.
 2. Type the new name.
 3. Click **Rename**.
 
@@ -55,13 +55,13 @@ Every post with the tag gets the new name.
 
 ### Delete a tag
 
-Under **All Tags**, point at the tag and click its delete icon. Chyrp removes it from every post at once, without asking first. The posts stay.
+Under **All Tags**, point at the tag and click its delete icon. Chyrp says "Tag deleted." and removes it from every post at once, without asking first. The posts stay.
 
 ### Tag many posts at once
 
-1. Under **Post Tags**, tick the posts.
-2. Type the tag in **Tag Selected Post(s) with:**.
-3. Click **Tag →**.
+1. Under **Post Tags**, tick the posts. The box in the heading ticks them all.
+2. Type the tag in **Tag selected posts with:**.
+3. Click **Tag**.
 
 On a computer you can also drag a tag from **All Tags** onto a post.
 

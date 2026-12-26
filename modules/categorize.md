@@ -13,16 +13,16 @@ Use categories for the few big subjects of your site and [tags](tags.md) for eve
 ## Turn it on
 
 1. Go to **Extend → Modules** and click **Enable** next to **Categorize**.
-2. To let people other than admins add and edit categories, go to **Manage → Groups**, edit their group and tick **Manage Categories**.
+2. To let people other than admins add and edit categories, go to **Manage → Users → Groups**, edit their group and tick **Manage Categories**.
 
 Anyone who can write a post can choose its category. **Manage Categories** is needed only for the list of categories itself.
 
 ## Add a category
 
 1. Go to **Manage → Categories**.
-2. Click **Add Category**.
+2. Click **Add Category** above the list.
 3. Fill in the fields below.
-4. Click **Add**.
+4. Click **Add Category**.
 
 ![The New Category form with its Name, URL and Show on home? fields.](../images/modules/categorize/categorize-new.webp)
 
@@ -51,7 +51,7 @@ Stardust+ shows a post's category under it, linked to the category's page. The s
 
 ## Edit or delete a category
 
-Go to **Manage → Categories**. The list shows each category's name, and a tick under **Shown** when its posts appear on the home page.
+Go to **Manage → Categories**. The list shows each category's name, its address under **URL**, and a tick under **Show on home?** when its posts appear on the home page, 25 categories at a time. Click a column's header to sort by it. The search box finds categories by name; `home:no` lists those kept off the home page, and `url:boats` those whose address has `boats` in it.
 
 - Click **edit** to change its name, address or **Show on home?**, then click **Update**.
 - Click **delete** to delete it. Chyrp deletes it at once, without asking first. Its posts stay, without a category.

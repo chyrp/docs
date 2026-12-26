@@ -38,7 +38,7 @@ You need only the extension for your own database. The installer's **Adapter** m
 
 One of these:
 
-- **MySQL or MariaDB.** Every change to Chyrp is tested on MariaDB 11.8, in its default SQL mode and in a strict one like MySQL 8's. Chyrp stores text as utf8mb4, so emoji and other 4-byte characters work.
+- **MySQL or MariaDB.** Every change to Chyrp is tested on MariaDB 11.8, in its default SQL mode and in a strict one like MySQL 8's. From Chyrp 2.22 on, MySQL 8 works with or without a table prefix. Chyrp stores text as utf8mb4, so emoji and other 4-byte characters work.
 - **PostgreSQL.** Tested on PostgreSQL 19.
 - **SQLite 3.** The whole database is one file, with no database server to run.
 
