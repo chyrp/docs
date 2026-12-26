@@ -1,12 +1,12 @@
 ---
 title: Groups and permissions
 description: The five groups of a new Chyrp site and what each may do; change a group's permissions, and add, rename or delete groups.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Groups and permissions
 
-Chyrp never asks what one person may do; it asks what their group may do. Every user is in exactly one group, and visitors who aren't logged in count as the "Guest" group. A group is a name and a set of permissions, ticked or not. You manage them under **Manage → Groups**.
+Chyrp never asks what one person may do; it asks what their group may do. Every user is in exactly one group, and visitors who aren't logged in count as the "Guest" group. A group is a name and a set of permissions, ticked or not. You manage them under **Manage → Users → Groups**.
 
 ## The groups of a new site
 
@@ -24,15 +24,15 @@ Which group new users join and which group counts for guests, you choose under *
 
 ## See your groups
 
-**Manage → Groups** lists each group with how many members it has. The default group and the guest group say so. Click a group's name to list its members under **Manage → Users**.
+Click **Manage**, then **Users**, then the **Groups** tab. It lists each group with how many members it has, and under **Role** which group is the default for new users and which is for guests. Click the number of members to list them under **Manage → Users**. Click **Name** or **Members** to sort by that column.
 
-![Manage → Groups, a box for each group with its number of members and its edit and delete links.](../images/people/groups/manage-groups.webp)
+![The Groups tab of Manage → Users, with a row for each group, its members and its role, and its edit and delete links.](../images/people/groups/manage-groups.webp)
 
-To find out which group someone is in, type their username into **Search all groups for user…** and click **Search →**.
+To find out which group someone is in, type their username into the search box and press <kbd>Enter</kbd>.
 
 ## Change what a group may do
 
-1. Go to **Manage → Groups**.
+1. Go to **Manage → Users → Groups**.
 2. Click **edit** next to the group.
 3. Tick the permissions the group should have, and untick the others.
 4. Click **Update**.
@@ -51,8 +51,8 @@ Change its **Name** on the same page and click **Update**. Two groups can't have
 
 ## Add a group
 
-1. Go to **Manage → Groups**.
-2. Click **New Group**.
+1. Go to **Manage → Users → Groups**.
+2. Click **New Group** above the list.
 3. Type a **Name**.
 4. Tick its permissions.
 5. Click **Add Group**.
@@ -61,7 +61,7 @@ Then move people into it: edit each user under **Manage → Users** and choose t
 
 ## Delete a group
 
-1. Go to **Manage → Groups**.
+1. Go to **Manage → Users → Groups**.
 2. Click **delete** next to the group.
 3. If the group has members, choose a group under **Move members to**.
 4. If it is the default group, choose a **New default group**; if it is the guest group, a **New "guest" group**.

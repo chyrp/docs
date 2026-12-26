@@ -113,7 +113,7 @@
   as: admin
   url: /admin/?action=manage_posts
   steps:
-    - menu: .menu-button
+    - menu: .menu-toggle
     - wait: 400
   shot: screen
   widths: [phone]
@@ -331,7 +331,7 @@
   as: admin
   url: /admin/?action=delete_post&id=30
   shot: area
-  selector: ["#sub-nav", "#content"]
+  selector: [".menu-row", "#content"]
   alt: The page that asks whether to delete a post, with DESTROY! and Cancel.
 
 # Managing: Manage pages
@@ -350,7 +350,7 @@
   as: admin
   url: /admin/?action=delete_page&id=1
   shot: area
-  selector: ["#sub-nav", "#content"]
+  selector: [".menu-row", "#content"]
   mark: ["#destroy_children"]
   alt: Deleting a page that has child pages, with Delete children? (1), DESTROY! and Cancel.
 
@@ -371,7 +371,7 @@
   steps:
     - check: "#comment_checkbox_32"
   shot: area
-  selector: ["#sub-nav", "#content"]
+  selector: [".menu-row", "#content"]
   alt: Manage → Comments after searching for “boat”, with a waiting comment with the status Denied ticked, and the With selected buttons below the list.
 
 - id: manage-spam
@@ -379,8 +379,8 @@
   as: admin
   url: /admin/?action=manage_spam
   shot: area
-  selector: ["#sub-nav", "#content"]
-  alt: Manage → Spam with one spam comment and the Delete All button.
+  selector: [".menu-row", "#content"]
+  alt: The Spam tab of Manage → Comments, with one spam comment and the Delete All button.
 
 - id: comment-settings
   page: managing/comments
@@ -397,18 +397,31 @@
   page: managing/import-and-export
   as: admin
   url: /admin/?action=import
+  steps:
+    - click: "#import-chyrp summary"
   shot: area
-  selector: ["h2:has(+ #import_chyrp_form)", "#import_chyrp_form"]
+  selector: [".io-intro", ".io-accordion"]
   padding: 16
-  alt: The Chyrp part of Manage → Import, with a field for each file of an export.
+  alt: Manage → Import with a row for each source, and the Chyrp row open with a field for the .zip and one for each file in it.
+
+- id: import-ghost
+  page: managing/import-and-export
+  as: admin
+  url: /admin/?action=import
+  steps:
+    - click: "#import-ghost summary"
+  shot: element
+  selector: "#import-ghost"
+  padding: 16
+  alt: The Ghost row of Manage → Import, open, with the Ghost export file and Old address fields.
 
 - id: export-form
   page: managing/import-and-export
   as: admin
   url: /admin/?action=export
   shot: area
-  selector: ["#sub-nav", "#content"]
-  alt: Manage → Export with Posts, Pages, Groups and Users ticked.
+  selector: [".menu-row", "#content"]
+  alt: Manage → Export with Posts, Pages, Users and Groups ticked, and Your download listing their files above Download .zip.
 
 # Settings: General settings
 
@@ -482,8 +495,8 @@
   as: admin
   url: /admin/?action=manage_groups
   shot: area
-  selector: ["#sub-nav", "#content"]
-  alt: Manage → Groups, with a box for each group saying how many members it has, and its edit and delete links.
+  selector: [".menu-row", "#content"]
+  alt: The Groups tab of Manage → Users, with a row for each group, its members and its role, and its edit and delete links.
 
 - id: edit-group
   page: people/groups
@@ -837,11 +850,11 @@
   as: admin
   url: /admin/?action=manage_tags
   steps:
-    - hover: ".tag_cloud .tag_wrap:first-child"
+    - hover: ".tag-cloud li:first-child"
   shot: area
-  selector: ["#sub-nav", "#post-26"]
+  selector: [".menu-row", ".post_tags tbody tr:nth-child(4)"]
   padding: 16
-  alt: Manage → Tags, with all tags at the top, the edit and delete icons of one tag showing, and the posts and their tags below.
+  alt: Manage → Tags, with All Tags at the top, the rename and delete icons of one tag showing, and Post Tags below with the posts and their tags.
 
 # Modules: Categorize
 
@@ -852,7 +865,7 @@
   steps:
     - fill: { "#name": "Harbour life" }
   shot: area
-  selector: ["#sub-nav", "#content"]
+  selector: [".menu-row", "#content"]
   padding: 16
   alt: The New Category form with its Name, URL and Show on home? fields.
 

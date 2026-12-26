@@ -56,7 +56,7 @@ On HTTPS, Chyrp marks the login cookie Secure, so the browser never sends it ove
 
 ## Give each group only what it needs
 
-Under **Manage → Groups**, check what each group may do, and put people in the group that fits them. See [Groups and permissions](../people/groups.md).
+Under **Manage → Users → Groups**, check what each group may do, and put people in the group that fits them. See [Groups and permissions](../people/groups.md).
 
 - Keep the Admin group to the people who run the site. Its members can change settings, turn modules on and off, and edit the theme with the Theme Editor module.
 - For people who write, use a group that may add and edit its own posts, not one with **Change Settings** or **Toggle Extensions**. See [Let someone write for your site](../people/add-a-writer.md).

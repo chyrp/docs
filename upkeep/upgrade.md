@@ -112,7 +112,7 @@ When the site works, delete `chyrp.old`.
 - **A blank page or an error after copying the files:** run `upgrade.php`. Until it has run, the site may show errors.
 - **"Template Missing":** the theme the site used isn't there. Put your theme's folder back into `themes/`, or choose another theme under **Extend → Themes**.
 - **The admin looks broken:** your browser still has the old styles. Reload the page, or empty the browser's cache.
-- **Groups can't do what they could before:** a release may have added permissions. Tick them under **Manage → Groups**. See [Groups and permissions](../people/groups.md).
+- **Groups can't do what they could before:** a release may have added permissions. Tick them under **Manage → Users → Groups**. See [Groups and permissions](../people/groups.md).
 - **You want the old version back:** restore the backup of the database and the folder, as [Back up your site](backups.md) describes.
 
 Related: [Upgrade an old site](upgrade-an-old-site.md), [Back up your site](backups.md)

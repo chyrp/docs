@@ -1,7 +1,7 @@
 ---
 title: Manage pages
 description: Edit and delete Chyrp pages, and drag them into the order and nesting that your site's menu shows.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Manage pages
@@ -21,7 +21,9 @@ Click **Manage**, then **Pages**.
 | **Author** | The login of whoever wrote it. |
 | **Controls** | **edit** and **delete**. |
 
-To find a page, type words from its title or text under **Search…** and click **Search →**. Keywords such as `author:teo` work as for posts; see [Manage posts](posts.md#search-with-keywords).
+Click **Title**, **Created**, **Last Updated**, **Status** or **Author** to sort the list by that column, and again to reverse it. **Add Page**, above the list, writes a new page.
+
+To find a page, type words from its title or text into the search box and press <kbd>Enter</kbd>. Clicking into the box suggests filters such as **Private** or **Not in the page list**, and keywords such as `author:teo` work as for posts; see [Manage posts](posts.md#find-a-post).
 
 Managing pages needs a group with **Edit Pages** or **Delete Pages**. On a new site, only the Admin group has them.
 

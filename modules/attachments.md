@@ -1,7 +1,7 @@
 ---
 title: Attachments module
 description: Choose which file types and sizes modules may attach to Chyrp posts and pages, and see or delete the attached files.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Attachments module
@@ -30,7 +30,7 @@ To accept larger files than your server allows, raise `upload_max_filesize` and 
 
 ## See and delete attachments
 
-Go to **Manage → Attachments**. The list shows the last 25 attachments, newest first:
+Go to **Manage → Attachments**. The list shows 25 attachments at a time, newest first. Click **File** or **Attached To** to sort by that column.
 
 | Column | What it shows |
 | --- | --- |
@@ -39,7 +39,7 @@ Go to **Manage → Attachments**. The list shows the last 25 attachments, newest
 | **Attached To** | What the file belongs to, such as "Post #12", linked to it. **(missing)** means the item was deleted. |
 | **Controls** | **delete** |
 
-Type part of a file name in the search field and click **Search →** to find older ones.
+Type part of a file name in the search box and press <kbd>Enter</kbd> to find older ones. `entity_type:post` lists the files attached to posts, and `entity_type:page` those attached to pages.
 
 To delete an attachment, click **delete**, then **DESTROY!**. Chyrp deletes the file as well.
 

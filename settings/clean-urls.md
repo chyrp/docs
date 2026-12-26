@@ -33,7 +33,7 @@ The old addresses keep working after the change, so links that others shared bef
 | A sub-page | `/?action=page&url=walks` | `/about/walks/` |
 | A month's archive | `/?action=archive&year=2026&month=12` | `/archive/2026/12/` |
 | A tag | `/?action=tag&name=harbour` | `/tag/harbour/` |
-| Page 2 of the front page | `/?page=2` | `/page/2` |
+| Page 2 of the front page | `/?page=2` | `/page/2/` |
 | The feed | `/?feed` | `/feed/` |
 | Log in | `/?action=login` | `/login/` |
 

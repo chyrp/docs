@@ -1,27 +1,29 @@
 ---
 title: Manage users
 description: Add, find, edit and delete user accounts on a Chyrp site, stop someone from logging in, and keep a deleted user's posts.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Manage users
 
 Everyone who logs in to your site has a user account: you, the people who write with you and, if you allow it, readers who register. Each account belongs to one group, and the group decides what it may do. You manage accounts under **Manage → Users**.
 
-![Manage → Users, listing each user's name, e-mail address, group and the date they joined.](../images/people/users/manage-users.webp)
+![Manage → Users, with its Users and Groups tabs, the search, New User, and each user's name, e-mail address, group and the date they joined.](../images/people/users/manage-users.webp)
 
 You see this page if your group has **Add Users**, **Edit Users** or **Delete Users**. The Admin group has all three.
 
 ## Find a user
 
-The list shows 25 users at a time, in the order they joined, with their name, e-mail address, group and the day they joined. A user with a full name shows it, with their username in brackets.
+The list shows 25 users at a time, in the order they joined, with their name, e-mail address, group and the day they joined. A user with a full name shows it, with their username in brackets. Click **Name**, **E-Mail**, **Group** or **Joined** to sort by that column, and again to reverse it.
 
-Type into **Search…** and click **Search →** to find users by username, full name, e-mail address or website. To list a group's members, search for `group:Member`; the **?** next to **Search…** explains these keywords.
+Type into the search box and press <kbd>Enter</kbd> to find users by username, full name, e-mail address or website. Clicking into the box suggests filters: a group's members, such as `group:Member`, and, when there are any, the users waiting for approval, `approved:0`. The **?** next to the box explains these keywords.
+
+**Groups**, the tab next to **Users**, lists the groups; see [Groups and permissions](groups.md).
 
 ## Add a user
 
 1. Go to **Manage → Users**.
-2. Click **New User**.
+2. Click **New User** above the list.
 3. Fill in the form, as below.
 4. Click **Add User**.
 

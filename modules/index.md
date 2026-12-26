@@ -1,7 +1,7 @@
 ---
 title: Modules
 description: All 17 modules that come with Chyrp, what each one adds, and how to turn modules on and off and keep or delete their data.
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # Modules
@@ -29,7 +29,7 @@ The names are as they appear on **Extend → Modules**.
 | Paging | Splits a long post into pages where you put `<!--page-->` | Nothing to set |
 | Read More | Shows only the start of a post in lists, up to `<!--more-->` | Nothing to set |
 | SmartyPants | Turns straight quotes, dashes and three dots into typographic ones | Nothing to set |
-| Submission | Lets visitors send you a text post at `/submit/`, which waits as a draft | **Manage → Groups**: the **Submit Articles** permission |
+| Submission | Lets visitors send you a text post at `/submit/`, which waits as a draft | **Manage → Users → Groups**: the **Submit Articles** permission |
 | Textilize | Lets you write in Textile instead of Markdown | Nothing to set |
 
 ## Turn a module on
@@ -49,6 +49,8 @@ Some modules show a message when you turn them on, such as "Please remember to u
 Some modules do the same job in different ways and must not be on at the same time:
 
 - **Textilize** conflicts with **Markdown** and with **SmartyPants**.
+
+On **Extend → Modules**, a red line joins modules that conflict, as in the picture above, and a line joins a module to the modules it needs. In a narrow window, where the two lists are one above the other, the lines aren't drawn.
 
 Chyrp doesn't stop you from turning both on, but each text is then marked up twice. Turn one of them off.
 

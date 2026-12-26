@@ -1,7 +1,7 @@
 ---
 title: A tour of your site
 description: 'Find your way around a Chyrp site: the public site, the admin bar, and the Write, Manage, Settings and Extend tabs of the admin.'
-checked: 2.19.0
+checked: 2.22.0
 ---
 
 # A tour of your site
@@ -56,12 +56,12 @@ The admin is at `/admin/` on your site, such as `https://example.com/admin/`. It
 ![The admin on the Write page, with the four tabs (1), View Site (2), the light and dark button (3) and Log Out (4).](../images/start/tour/admin-write.webp)
 
 - **The tabs (1):** Write, Manage, Settings and Extend. Your site's name, on the left, leads back to the site.
-- **The pages of the tab:** each tab has its own row of pages under the tabs, such as Text, Page and the other feathers under Write.
+- **The pages of the tab:** each tab has its own row of pages under the tabs, such as Text, Page and the other feathers under Write. **Settings → General → Admin Menu** can list them in a column beside the page instead; see [General settings](../settings/general.md#admin-menu).
 - **The bar under the tabs:** "Hello," with your name, **View Site ›** (2) to open the site, the light and dark button (3), and **Log Out ›** (4).
 
-On a phone, the pages of the tab are under a **Menu** button.
+On a phone, the pages of the tab are under a **Menu** button. Manage's **Menu** names the page you're on, such as "Content › Posts", and lists its pages in their groups.
 
-![The admin on a phone, with the Menu of the Manage tab open.](../images/start/tour/admin-phone-menu.phone.webp)
+![The admin on a phone, with the Menu of the Manage tab open, listing its pages under Content, People and Data.](../images/start/tour/admin-phone-menu.phone.webp)
 
 Messages appear at the top of the page: what was saved, what went wrong, and a notice when a new Chyrp release is out.
 
@@ -73,11 +73,12 @@ A tab for each feather that is turned on, and **Page**. See [Write a post](../wr
 
 ### Manage
 
-Everything already on the site:
+Everything already on the site, in four groups:
 
-- **Posts**, **Pages**, **Users** and **Groups**.
-- Pages that modules add, such as **Comments**, **Spam**, **Tags**, **Categories** and **Attachments**.
-- **Import** and **Export**, to move posts, pages, users and groups between sites.
+- **Content**: **Posts** and **Pages**, and pages that modules add, such as **Tags**, **Categories**, **Comments** and **Attachments**. **Spam** is a tab of **Comments**.
+- **People**: **Users**, with **Groups** as a tab of it.
+- **Modules**: pages of other modules.
+- **Data**: **Import** and **Export**, to move posts, pages, users and groups between sites.
 
 See [Manage posts](../managing/posts.md), [Manage pages](../managing/pages.md), [Users](../people/users.md) and [Import and export](../managing/import-and-export.md).
 

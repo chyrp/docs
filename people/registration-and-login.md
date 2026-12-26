@@ -49,7 +49,7 @@ By default, only you add accounts. To let visitors make their own:
 3. Decide whether they confirm their address first: tick **Should users activate by email?** for that.
 4. Click **Update**.
 
-Your sidebar now has a **Register** link. New accounts join the **Default User Group**, Member unless you chose another. Before you open registration, check what that group may do under **Manage → Groups**.
+Your sidebar now has a **Register** link. New accounts join the **Default User Group**, Member unless you chose another. Before you open registration, check what that group may do under **Manage → Users → Groups**.
 
 [User settings](../settings/users.md) explains each choice, including reCAPTCHA against bots.
 
