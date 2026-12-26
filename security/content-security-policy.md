@@ -2,6 +2,7 @@
 title: A Content Security Policy for Chyrp
 description: Send a Content-Security-Policy that only allows your site's own scripts, and what the reCAPTCHA module and the bookmarklet need.
 since: 2.22
+checked: 2.22.0
 ---
 
 # A Content Security Policy for Chyrp
@@ -58,6 +59,7 @@ The [reCAPTCHA module](../modules/recaptcha.md) loads Google's script on the reg
 
 ## What the policy doesn't cover
 
-- **The bookmarklet.** The **Chyrp!** link on the bookmarklet page is a `javascript:` address, because that's how a bookmarklet works. It runs on the page you're reading when you click it, so your site's policy doesn't apply to it. A site with a strict policy of its own may stop it from opening.
+- **The bookmarklet.** The **Chyrp!** link next to **Bookmarklet:** on the Write page is a `javascript:` address, because that's how a bookmarklet works. It runs on the page you're reading when you click it, so your site's policy doesn't apply to it. A site with a strict policy of its own may stop it from opening.
+- **The installer.** `install.php` has an inline script that hides the fields SQLite doesn't need when you choose it. Under the policy that script doesn't run and the fields stay; SQLite doesn't use them.
 - **Other themes and modules.** A theme or module that isn't bundled with Chyrp may still print inline scripts or `onclick` attributes. Try the policy in report-only mode after installing one. The fix belongs in the theme or module: move the script into a file and pass values to it in `data-` attributes.
 - **Pages kept by Cacher.** `upgrade.php` clears the pages the Cacher module kept, so none still holds an old inline script. If Cacher keeps its pages in Memcached, click **Clear Cache** under **Settings → Cache** after upgrading.
