@@ -1,7 +1,7 @@
 ---
 title: Import and export
-description: Import posts into Chyrp from another Chyrp site, WordPress, Ghost, Textpattern or Movable Type, and export your posts, pages and users.
-checked: 2.22.0
+description: Import posts into Chyrp from another Chyrp site, WordPress, Ghost, Tumblr, Textpattern or Movable Type, and export your posts, pages and users.
+checked: 2.23.0
 ---
 
 # Import and export
@@ -13,7 +13,7 @@ checked: 2.22.0
 
 ## Before you import
 
-- **Turn on the feathers the posts need.** Posts of a disabled feather are imported but don't show. WordPress, Ghost, Textpattern and Movable Type need Text. See [Choose a feather](../writing/choose-a-feather.md#turn-on-more-feathers).
+- **Turn on the feathers the posts need.** Posts of a disabled feather are imported but don't show. WordPress, Ghost, Textpattern and Movable Type need Text. Tumblr needs Text, Photo, Quote, Link, Video, Audio and Chat. See [Choose a feather](../writing/choose-a-feather.md#turn-on-more-feathers).
 - **Turn on the modules for what comes with the posts.** Comments are imported only with the Comment System on, tags only with Tagginator, categories only with Categorize.
 - **Check the uploads folder.** Chyrp can copy pictures from the old site into it; see [Pictures from the old site](#pictures-from-the-old-site).
 
@@ -39,7 +39,7 @@ What Chyrp does with each:
 - **Groups** with a name your site already has are left out.
 - **Users** with a login your site already has are left out. Their passwords come along, so they log in as before. A user whose e-mail address is already taken is imported without one.
 - **Posts** keep their feather, status, dates and pinning. Each goes to the user with the same login, or to you. A post whose address is taken gets a number added to it.
-- **Pages** keep their order and visibility. Their parents are found by their number on the old site, so check the nesting under **Manage → Pages** afterwards.
+- **Pages** keep their order, their visibility and their parent page. A page whose parent isn't in the file is imported at the top level, and so is every sub-page from an export made before Chyrp 2.23: check the nesting under **Manage → Pages** afterwards.
 
 Import groups and users before posts, in one go as above, so the posts find their authors.
 
@@ -81,9 +81,21 @@ Chyrp says how many posts and pages came in, such as "Imported 12 posts and 3 pa
 - Each author becomes you if the e-mail address is yours, the user with the same e-mail address, or a new user in the default group. New users get a random password; they set their own with **Lost Password?**.
 - Pictures aren't copied: they stay on the old site, so keep it online if you want them to show.
 
-## Tumblr
+## Import from Tumblr
 
-In 2.22.0, the **Tumblr** row of **Manage → Import** can't read Tumblr's posts as Tumblr sends them today and makes empty posts that don't show, so don't use it.
+Chyrp reads the posts of a public Tumblr blog from Tumblr itself. You need no file, only the blog's address.
+
+1. Go to **Manage → Import** and click **Tumblr**.
+2. Fill in **Tumblr address**, such as `example.tumblr.com`.
+3. Click **Import from Tumblr**.
+
+Chyrp says "Tumblr content successfully imported!". A large blog takes a while: Chyrp fetches the posts 50 at a time.
+
+- Text, photo, quote, link, video and chat posts become posts of the same feather. Each is **Public** and keeps its date.
+- A photo is copied into your uploads folder. If it can't be, the post becomes a text post with a link to the picture on Tumblr.
+- Audio posts, and posts of kinds Chyrp has no feather for, are left out.
+
+If Chyrp says "Content could not be retrieved from the given URL.", the address is wrong or the blog isn't public.
 
 ## Import from Textpattern or Movable Type
 
@@ -95,7 +107,7 @@ These two read the other blog's MySQL database directly, so your Chyrp server ha
 4. Fill in **Old address of uploaded files** if the posts have pictures.
 5. Click **Import from Textpattern** or **Import from Movable Type**.
 
-Textpattern brings its articles and their comments. Movable Type brings entries with their comments and tags, its pages, and its authors, who become users of your site in the default group unless one has your login or an e-mail address your site already has.
+Textpattern brings its articles and their comments. Movable Type brings entries with their comments and tags, its pages, and its authors. An author with your login, full name, website or e-mail address becomes you, and one whose e-mail address another user of your site has becomes that user. The others become new users in the default group. If another user already has an author's login, the author gets the same login with a number, such as `anna-2`, and the message after the import names them.
 
 If the details are wrong, Chyrp says "Could not connect to the specified TextPattern database." or the same for MovableType: check them and import again.
 
@@ -122,7 +134,7 @@ Your browser downloads a zip file named after your site and the date, such as `P
 | --- | --- |
 | `posts.atom` | Every post, with its feather's fields, tags and, with the Comment System on, its comments. |
 | `pages.atom` | Every page, with its order and parent. |
-| `groups.yaml` | The groups and their permissions. |
+| `groups.yaml` | The groups and their permissions, in alphabetical order, so two exports of the same groups give the same file. |
 | `users.yaml` | The users, with their hashed passwords. |
 
 > [!WARNING]

@@ -1,7 +1,7 @@
 ---
 title: Manage users
 description: Add, find, edit and delete user accounts on a Chyrp site, stop someone from logging in, and keep a deleted user's posts.
-checked: 2.22.0
+checked: 2.23.0
 ---
 
 # Manage users

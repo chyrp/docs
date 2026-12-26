@@ -75,9 +75,11 @@ The Attachments module keeps files that other modules attach to their content, w
 
 ## What goes wrong
 
-**"Invalid Extension"** The file type isn't one the feather takes, such as a WebP picture in a photo post. Save it as JPEG or PNG and upload that.
+**"Invalid Extension"** The file type isn't one the feather takes, such as a HEIC picture in a photo post. Save it as JPEG or PNG and upload that.
 
-**"Couldn't upload photo."** No file was chosen, or the file was larger than the server allows. Check the size shown next to the field.
+**"Couldn't upload photo."** No picture was chosen.
+
+**"A file is larger than 2M, the most this server accepts."** The picture is larger than the server allows. The message names the limit, the same size as next to the field.
 
 **"Access Denied" with "Invalid security key." after uploading a large file.** The whole form was larger than `post_max_size`, so the server dropped it. Upload a smaller file, or ask your host to raise the limit.
 

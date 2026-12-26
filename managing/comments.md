@@ -1,7 +1,7 @@
 ---
 title: Moderate comments
 description: Approve, deny, edit and delete comments on a Chyrp site, catch spam with Akismet, and close comments on a single post.
-checked: 2.22.0
+checked: 2.23.0
 ---
 
 # Moderate comments

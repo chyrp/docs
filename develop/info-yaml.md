@@ -83,7 +83,7 @@ In a module or feather, every key is a property of the object, including keys yo
 ## Writing YAML
 
 - Indent with spaces, not tabs.
-- Put a value in quotes if it contains a colon followed by a space: `description: 'Two lists: books and films.'`. Inside single quotes, write an apostrophe twice.
+- Put a value in quotes if it contains a colon followed by a space: `description: 'Two lists: books and films.'`. Inside single quotes, write an apostrophe twice. Without the quotes, YAML doesn't read the value as text, and the Extend pages leave out a `name`, `version`, `url`, `description` or `help` that isn't text. A module or feather without a name is listed under its folder's name.
 - Put versions with two numbers in quotes. Without them, `version: 2.0` is read as a number and shown as 2. `2.0.1` is fine as it is.
 - `true`, `false`, `yes` and `no` without quotes are read as true and false.
 

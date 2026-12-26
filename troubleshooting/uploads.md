@@ -12,11 +12,12 @@ Three limits decide how large a file you can upload: two in PHP, and one in the 
 
 | Message | Cause | Fix |
 | --- | --- | --- |
-| `Couldn't upload photo.` (or `Couldn't upload file.`, `Couldn't upload audio file.`) | The file is larger than PHP's `upload_max_filesize`. | [Raise PHP's limits](#raise-phps-limits) |
+| `Couldn't upload file.` or `Couldn't upload audio file.` | The file is larger than PHP's `upload_max_filesize`. | [Raise PHP's limits](#raise-phps-limits) |
+| `A file is larger than 2M, the most this server accepts.`, for a photo | The photo is larger than PHP's `upload_max_filesize`, which the message names. | [Raise PHP's limits](#raise-phps-limits) |
 | **Access Denied** with `Invalid security key.`, right after you upload | The whole form, file included, is larger than PHP's `post_max_size`. PHP then drops everything in the form, including its security key. | [Raise PHP's limits](#raise-phps-limits) |
 | `413 Request Entity Too Large` on a plain page, or the browser's own page for error 413 | The web server refused the upload before PHP saw it. | [Raise the web server's limit](#raise-the-web-servers-limit) |
 | `Attachments can be at most 10 MB.` | The file is larger than the Attachments module's own limit. | [Raise the Attachments limit](#raise-the-attachments-limit) |
-| **Invalid Extension** with `Only *.jpg, *.jpeg, *.png, *.gif, and *.bmp files are accepted.` (the list depends on the feather) | The feather doesn't take this type of file. | [Use a type the feather takes](#use-a-type-the-feather-takes) |
+| **Invalid Extension** with `Only *.jpg, *.jpeg, *.png, *.gif, *.webp, and *.bmp files are accepted.` (the list depends on the feather) | The feather doesn't take this type of file. | [Use a type the feather takes](#use-a-type-the-feather-takes) |
 | **Invalid Extension** with `Files of this type can't be uploaded.` | The file could run as a script on the server, such as a `.php` file. | Chyrp never accepts these. Put the file in a `.zip` archive to share it. |
 | `Couldn't upload file. CHMOD uploads/ to 777 and try again.` | Chyrp can't write to the uploads folder. | [Chyrp can't write its files](cant-write-files.md#the-uploads-folder) |
 
@@ -87,7 +88,7 @@ The Attachments module has its own largest size, 10 MB at first.
 
 Each feather takes its own types of file:
 
-- **Photo:** JPEG (`.jpg`, `.jpeg`), PNG, GIF and BMP. To post a WebP or HEIC picture, save it as JPEG or PNG first, or post it with the File feather.
+- **Photo:** JPEG (`.jpg`, `.jpeg`), PNG, GIF, WebP and BMP. To post a HEIC or TIFF picture, save it as JPEG or PNG first, or post it with the File feather.
 - **File:** documents (PDF, text, office and OpenDocument files, EPUB), archives (`.zip`, `.gz`, `.tar.gz`, `.7z`, `.rar` and others), pictures including WebP and TIFF, common audio and video files, and `.ics`, `.vcf` and `.json`. Put anything else in a `.zip` archive.
 
 See [Feathers](../feathers/index.md) for the others.

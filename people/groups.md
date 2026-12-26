@@ -1,7 +1,7 @@
 ---
 title: Groups and permissions
 description: The five groups of a new Chyrp site and what each may do; change a group's permissions, and add, rename or delete groups.
-checked: 2.22.0
+checked: 2.23.0
 ---
 
 # Groups and permissions
