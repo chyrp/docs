@@ -8,6 +8,8 @@ checked: 2.19.0
 
 Installing takes about ten minutes: download Chyrp, put its files on your web space, create a database and fill in one form. Check the [Requirements](requirements.md) first.
 
+To install from a terminal instead of the form, see [Install and upgrade from the command line](command-line.md). To run Chyrp in a container, see [Run Chyrp with Docker](../hosting/docker.md).
+
 ## 1. Download Chyrp
 
 1. Open the [releases page](https://github.com/chyrp/chyrp/releases) on GitHub.

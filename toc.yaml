@@ -23,6 +23,10 @@ sections:
         path: start/install.md
         release: R1
         publish: true
+      - title: Install and upgrade from the command line
+        path: start/command-line.md
+        release: R1
+        publish: true
       - title: A tour of your site
         path: start/tour.md
         release: R1
@@ -315,6 +319,10 @@ sections:
         was: server-software.md
       - title: Run Chyrp on Caddy
         path: hosting/caddy.md
+        release: R1
+        publish: true
+      - title: Run Chyrp with Docker
+        path: hosting/docker.md
         release: R1
         publish: true
       - title: Install Chyrp on shared hosting
