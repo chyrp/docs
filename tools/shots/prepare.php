@@ -95,15 +95,10 @@ foreach ($pdo->query("SELECT name FROM sqlite_master WHERE type = 'table'")->fet
 $joined = $fixed->modify('-200 days')->format('Y-m-d').' 09:00:00';
 $pdo->exec('UPDATE "'.$sql->prefix.'users" SET joined_at = '.$pdo->quote($joined));
 
-# A scheduled post must stay ahead of the real clock, or Chyrp publishes it on the next request.
-$now = gmdate('Y-m-d H:i:s');
-foreach ($pdo->query('SELECT id, created_at FROM "'.$sql->prefix.'posts" WHERE status = \'scheduled\'')->fetchAll() as $post) {
-    $when = new DateTimeImmutable($post['created_at'], new DateTimeZone('UTC'));
-    while ($when->format('Y-m-d H:i:s') <= $now)
-        $when = $when->modify('+1 year');
-
-    $update = $pdo->prepare('UPDATE "'.$sql->prefix.'posts" SET created_at = :when, updated_at = :when WHERE id = :id');
-    $update->execute(array(':when' => $when->format('Y-m-d H:i:s'), ':id' => $post['id']));
-}
+# The seed's scheduled post is the New Year's Day swim. It goes to the first 1 January after
+# both that day and the real clock: Chyrp publishes a scheduled post once its time has passed.
+$when = (max((int) $fixed->format('Y'), (int) gmdate('Y')) + 1).'-01-01 11:00:00';
+$update = $pdo->prepare('UPDATE "'.$sql->prefix.'posts" SET created_at = :when, updated_at = :when WHERE status = \'scheduled\'');
+$update->execute(array(':when' => $when));
 
 echo "Moved $moved dates by $shift, to $value.\n";
