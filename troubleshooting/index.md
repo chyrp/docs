@@ -31,7 +31,7 @@ Find what you see in the list below and follow the link. Each page starts with t
 ## Mail and files
 
 - Lost Password, activation or comment e-mails don't arrive: [E-mail isn't sent](email.md).
-- **Couldn't upload photo.**, **Invalid security key.** after an upload, or **413 Request Entity Too Large**: [Uploads fail or are too large](uploads.md).
+- **Couldn't upload file.**, **A file is larger than 2M, the most this server accepts.**, **Invalid security key.** after an upload, or **413 Request Entity Too Large**: [Uploads fail or are too large](uploads.md).
 - A message tells you to **CHMOD** a folder, or says a file **is not writable**: [Chyrp can't write its files](cant-write-files.md).
 
 ## Still stuck

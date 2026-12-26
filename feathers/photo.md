@@ -28,7 +28,7 @@ A new site has only the Text feather. Go to **Extend → Feathers** and click **
 | Field | What it does |
 | --- | --- |
 | **Title** (optional) | Makes the post's address and names the post in the feed and in **Manage → Posts**. Stardust+ doesn't show it on the post. |
-| **Photo** | The picture: a JPG, JPEG, PNG, GIF or BMP file. The note beside it shows the largest file your server accepts. |
+| **Photo** | The picture: a JPG, JPEG, PNG, GIF, WebP or BMP file. The note beside it shows the largest file your server accepts. |
 | **Caption** (optional) | Text under the picture. It has the same formatting as a text post's body. |
 
 Below the buttons, **More Options ↓** has three fields only the Photo feather adds:
@@ -55,8 +55,9 @@ In the feed, the entry has the picture at up to 500 by 500 pixels, then the capt
 
 ## If something goes wrong
 
-- **"Only \*.jpg, \*.jpeg, \*.png, \*.gif, and \*.bmp files are accepted."** The Photo feather takes only those types. Save a WebP or HEIC picture as JPG or PNG first; most photo apps can export it.
-- **"Couldn't upload photo."** No picture arrived. Either none was chosen, or it was larger than your server allows: see [Uploads fail or are too large](../troubleshooting/uploads.md).
+- **"Only \*.jpg, \*.jpeg, \*.png, \*.gif, \*.webp, and \*.bmp files are accepted."** The Photo feather takes only those types, when you post a photo and when you change it. Save a HEIC or TIFF picture as JPG or PNG first; most photo apps can export it.
+- **"A file is larger than 2M, the most this server accepts."** The picture is larger than your server allows, and the message says how large a file may be. Make the picture smaller, or raise the limit: see [Uploads fail or are too large](../troubleshooting/uploads.md).
+- **"Couldn't upload photo."** No picture was chosen. Choose one under **Photo**, or fill in **From URL?**.
 - **"Couldn't copy the file. Files can only be copied from public web addresses."** The address in **From URL?** isn't a public picture. Open it in a browser to check, or download the picture and choose the file instead.
 - **The picture doesn't show.** Chyrp couldn't write it to the uploads folder, or your server can't read it. See [Chyrp can't write its files](../troubleshooting/cant-write-files.md).
 

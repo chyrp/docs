@@ -1,7 +1,7 @@
 ---
 title: What Chyrp is
 description: 'Chyrp is a lightweight PHP blogging engine. Learn its parts: posts, pages, feathers, modules, themes, users and groups.'
-checked: 2.19.0
+checked: 2.23.0
 ---
 
 # What Chyrp is
@@ -37,7 +37,7 @@ A new site has only Text turned on. You turn on the others under **Extend → Fe
 
 ## Modules: extra features
 
-A **module** adds a feature: comments, tags, categories, Markdown, a sitemap, likes and more. Chyrp comes with 18 modules, and a new site has none of them turned on, so you choose exactly the parts your site uses. You turn them on under **Extend → Modules**. See [Add features with modules and feathers](../appearance/modules-and-feathers.md) and the [Modules](../modules/index.md) overview.
+A **module** adds a feature: comments, tags, categories, Markdown, a sitemap, likes and more. Chyrp comes with 17 modules, and a new site has none of them turned on, so you choose exactly the parts your site uses. You turn them on under **Extend → Modules**. See [Add features with modules and feathers](../appearance/modules-and-feathers.md) and the [Modules](../modules/index.md) overview.
 
 ## Themes: how the site looks
 

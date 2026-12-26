@@ -87,6 +87,7 @@ sql:
 ```
 
 - **MySQL, MariaDB or PostgreSQL:** check that the database server is running and that `host`, `username`, `password` and `database` match what your host or database panel shows. A host that moved your database to another server gives you a new `host`.
+- **A database server on a port of its own:** add a line `port:` under `sql:` with the number, such as `port: 3307`. MySQL and MariaDB use it from Chyrp 2.23 on; before, only PostgreSQL did.
 - **SQLite:** `database` is the full path of the database file. After a move to another server or folder, change it to the new path. The web server must be able to write to the file and to its folder; see [Chyrp can't write its files](cant-write-files.md#the-sqlite-database).
 
 Save the file and reload the page.

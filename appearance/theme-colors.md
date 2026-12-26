@@ -47,6 +47,7 @@ Colors are written as `#` and six hexadecimal digits, as most color pickers show
 | --- | --- | --- | --- |
 | `--header-bg` | The top band | `#111` | `#0c0c0c` |
 | `--header-text` | The site's name in the top band | `#eee` | the same |
+| `--header-description` | The line under the site's name | `#b58cae` | the same |
 | `--heading` | The main heading of each page | `#344469` | `#bcc7ea` |
 | `--plum` | Subheadings, the sidebar's headings, buttons | `#664761` | `#b58cae` |
 | `--on-plum` | The text on buttons | `#fff` | `#111` |
@@ -60,8 +61,6 @@ Colors are written as `#` and six hexadecimal digits, as most color pickers show
 | `--chat-them`, `--chat-me` | The two speakers in Chat posts | `#2d3879`, `#ab2f26` | `#9fb0f0`, `#f0968c` |
 
 The list in the file has a few more, for buttons, form fields and labels; their names say what they are for.
-
-The line under the site's name has a fixed color, not a name. To change it, find `body > header .site_description` further down in `stardust.css` and change `color: #664761;` there.
 
 ## Change the dark colors too
 

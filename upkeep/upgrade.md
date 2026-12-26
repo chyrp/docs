@@ -105,6 +105,15 @@ rm chyrp/install.php
 
 Then copy `.htaccess`, if you have one, and your own themes, modules and feathers from `chyrp.old`, give the web server its folders back as in [Folders Chyrp writes to](../hosting/writable-folders.md), and open `upgrade.php`.
 
+From Chyrp 2.23 on, you can run the upgrader in the terminal too, as the web server's user, without the security key:
+
+```sh
+cd chyrp
+sudo -u www-data php upgrade.php
+```
+
+See [Install and upgrade from the command line](../start/command-line.md#upgrade). A site in Docker upgrades itself when you pull a newer image: see [Run Chyrp with Docker](../hosting/docker.md#upgrade).
+
 When the site works, delete `chyrp.old`.
 
 ## If something goes wrong
