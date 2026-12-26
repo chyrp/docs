@@ -1,12 +1,12 @@
 ---
 title: Modules
-description: All 18 modules that come with Chyrp, what each one adds, and how to turn modules on and off and keep or delete their data.
+description: All 17 modules that come with Chyrp, what each one adds, and how to turn modules on and off and keep or delete their data.
 checked: 2.19.0
 ---
 
 # Modules
 
-A module adds a feature to your site: comments, tags, a sitemap, Markdown. Chyrp comes with 18 of them, and a new site has none turned on. Turn on the ones you want and leave the rest off.
+A module adds a feature to your site: comments, tags, a sitemap, Markdown. Chyrp comes with 17 of them, and a new site has none turned on. Turn on the ones you want and leave the rest off.
 
 ## The modules that come with Chyrp
 
